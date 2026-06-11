@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Release manager csv.pyp" />
+    <Item>
+        <TextId>1</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>6</TextId>
+        <Text>Release ID</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>7</TextId>
+        <Text>Release description</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>9</TextId>
+        <Text>Release status</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>15</TextId>
+        <Text>Apply changes</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>35</TextId>
+        <Text>Bid item</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>36</TextId>
+        <Text>Release ID</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>37</TextId>
+        <Text>Release description</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>38</TextId>
+        <Text>New description</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>39</TextId>
+        <Text>Release status</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>40</TextId>
+        <Text>New status</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>41</TextId>
+        <Text>New ID</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>42</TextId>
+        <Text>Delete</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>43</TextId>
+        <Text>Confirm delete</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>51</TextId>
+        <Text>Apply changes</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>56</TextId>
+        <Text>New bid item</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>57</TextId>
+        <Text>Bid item</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

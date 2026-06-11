@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <LanguageFile>.\Button</LanguageFile>
+    <Script>
+        <Name>.\NodeTutorialButtonUSR.py</Name>
+        <Uuid>0daf7def-db25-4862-a687-64fe1f4b162a</Uuid>
+        <Title>Input control for a tutorial button</Title>
+        <TextId>1001</TextId>
+        <Version>1.0</Version>
+    </Script>
+    <Page>
+        <Name>__OUT_WITH_CONTROL__</Name>
+        <Parameter>
+            <Name>TutorialLink</Name>
+            <Text>Hyperlink to the tutorial</Text>
+            <TextId>1004</TextId>
+            <Value></Value>
+            <ValueType>String</ValueType>
+            <Visible>False</Visible>
+            <VisibleInPalette>False</VisibleInPalette>
+            <Persistent>No</Persistent>
+            <VisibleAttributeShown>False</VisibleAttributeShown>
+        </Parameter>
+        <Parameter>
+            <Name>TutorialRow</Name>
+            <Text>More information:</Text>
+            <TextId>1002</TextId>
+            <ValueType>Row</ValueType>
+            <Parameter>
+                <Name>Tutorial</Name>
+                <Text>Tutorial</Text>
+                <TextId>1003</TextId>
+                <EventId>1</EventId>
+                <ValueType>Button</ValueType>
+            </Parameter>
+            <Parameter>
+                <Name>InfoPicture</Name>
+                <Text>Add the info text</Text>
+                <TextId>1005</TextId>
+                <Value>\Bitmaps\info_16.png</Value>
+                <ValueType>Picture</ValueType>
+            </Parameter>
+        </Parameter>
+    </Page>
+    <Page>
+        <Name>__HiddenPage__</Name>
+        <Parameter>
+            <Name>Executed</Name>
+            <Value>False</Value>
+            <ValueType>CheckBox</ValueType>
+        </Parameter>
+    </Page>
+</Element>

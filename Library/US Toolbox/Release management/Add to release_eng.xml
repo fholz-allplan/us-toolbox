@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Add to release csv.pyp" />
+    <Item>
+        <TextId>3</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>8</TextId>
+        <Text>Release selection</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>9</TextId>
+        <Text>Release properties</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>10</TextId>
+        <Text>Confirm selection</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>11</TextId>
+        <Text>Select reinforcement</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>12</TextId>
+        <Text>Release ID</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>15</TextId>
+        <Text>Release description</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>16</TextId>
+        <Text>Release status</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>17</TextId>
+        <Text>Apply</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>20</TextId>
+        <Text>Bid item</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

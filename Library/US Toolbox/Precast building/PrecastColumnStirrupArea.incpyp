@@ -1,0 +1,44 @@
+<Parameter>
+  <Name>Separator1</Name>
+  <ValueType>Separator</ValueType>
+  <Visible>StirrupAreaCount >= #</Visible>
+</Parameter>
+<Parameter>
+      <Name>ZoneNumberLabel</Name>
+      <Text> </Text>
+      <Value>Zone #</Value>
+      <ValueType>Text</ValueType>
+      <Visible>StirrupAreaCount >= #</Visible>
+</Parameter>
+<Parameter>
+  <Name>StirrupAreaBarDiameter</Name>
+  <Text>Bar diameter</Text>
+  <Value>-1</Value>
+  <ValueType>ReinfBarDiameter</ValueType>
+  <MinValue>0</MinValue>
+  <Visible>StirrupAreaCount >= #</Visible>
+</Parameter>
+<Parameter>
+  <Name>StirrupAreaBendingRoller</Name>
+  <Text>Bending roller</Text>
+  <Value>-1</Value>
+  <ValueType>ReinfBendingRoller</ValueType>
+  <Visible>StirrupAreaCount >= #</Visible>
+</Parameter>
+<Parameter>
+  <Name>StirrupAreaBarSpacing</Name>
+  <Text>Bar spacing</Text>
+  <Value>101.6</Value>
+  <ValueType>Length</ValueType>
+  <MinValue>StirrupAreaBarDiameter#</MinValue>
+  <Visible>StirrupAreaCount >= #</Visible>
+</Parameter>
+<Parameter>
+  <Name>StirrupAreaSize</Name>
+  <Text>Length</Text>
+  <Value>0</Value>
+  <ValueType>Length</ValueType>
+  <MinValue>0</MinValue>
+  <Visible>StirrupAreaCount >= #</Visible>
+  <Enable># != max(1, StirrupAreaCount - 1)</Enable>
+</Parameter>

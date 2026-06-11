@@ -1,0 +1,28 @@
+<Parameter>
+  <Name>ConcreteCoverLeftLedge</Name>
+  <Text>Concrete cover left</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCoverLedge == True</Visible>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverRightLedge</Name>
+  <Text>Concrete cover right</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCoverLedge == True</Visible>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverTopLedge</Name>
+  <Text>Concrete cover top</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCoverLedge == True</Visible>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverBottomLedge</Name>
+  <Text>Concrete cover bottom</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCoverLedge == True</Visible>
+</Parameter>

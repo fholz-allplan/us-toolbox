@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+  <LanguageFile>translation</LanguageFile>
+  <Script>
+      <Name></Name>
+      <GeometryExpand>0</GeometryExpand>
+      <Title>Dap reinf</Title>
+      <Version>1.0</Version>
+      <ReadLastInput>False</ReadLastInput>
+  </Script>
+	<Page>
+		<Name>DapReinfPage</Name>
+		<Text>Dap reinf</Text>
+
+    <Parameter>
+      <Name>DapStirrupsExpander</Name>
+      <Text>Stirrups</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+
+      <Parameter>
+        <Name>Stirrup_Diameter</Name>
+        <Text>Bar diameter</Text>
+        <Value>10</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Stirrup_Distance</Name>
+        <Text>Spacing</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      #include ConcreteCover_Dap.incpyp;
+    </Parameter>
+
+    <Parameter>
+      <Name>OpenStirrupsHorizontalExpander</Name>
+      <Text>Open stirrups horizontal</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+
+      <Parameter>
+        <Name>Slip_In_Bracket_Hor_Diameter</Name>
+        <Text>Bar diameter</Text>
+        <Value>10</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Slip_In_Bracket_Hor_Distance</Name>
+        <Text>Spacing</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Slip_In_Bracket_Hor_Length</Name>
+        <Text>Segment length from support</Text>
+        <Value>406.4</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>OpenStirrupsVerticalExpander</Name>
+      <Text>Open stirrups vertical</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+
+      <Parameter>
+        <Name>Slip_In_Bracket_Ver_Diameter</Name>
+        <Text>Bar diameter</Text>
+        <Value>10</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Slip_In_Bracket_Ver_Piece</Name>
+        <Text>Number</Text>
+        <Value>2</Value>
+        <ValueType>Integer</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Slip_In_Bracket_Ver_Length_Top</Name>
+        <Text>Segment length at top</Text>
+        <Value>406.4</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Slip_In_Bracket_Ver_Length_Bottom</Name>
+        <Text>Segment length at bottom</Text>
+        <Value>406.4</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+    </Parameter>
+	</Page>
+</Element>

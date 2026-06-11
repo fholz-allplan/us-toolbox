@@ -1,0 +1,1 @@
+# Initial development – Allbau Software GmbH, http://www.allplan-tools.de

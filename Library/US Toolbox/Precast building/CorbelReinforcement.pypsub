@@ -1,0 +1,1297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+  <LanguageFile>translation</LanguageFile>
+  <Script>
+      <Name></Name>
+      <GeometryExpand>0</GeometryExpand>
+      <Title>Corbel reinforcement</Title>
+      <Version>1.0</Version>
+      <ReadLastInput>False</ReadLastInput>
+  </Script>
+  <Page>
+    <Name>CorbelReinforcementPage</Name>
+    <Text>Corbel reinforcement</Text>
+
+    <!-- Hidden values -->
+    <Parameter>
+      <Name>CorbelCheckedleft</Name>
+      <Text>Used to show left corbel reinf settings</Text>
+      <Value>True</Value>
+      <ValueType>CheckBox</ValueType>
+      <Visible>False</Visible>
+    </Parameter>
+    <Parameter>
+      <Name>CorbelCheckedright</Name>
+      <Text>Used to show right corbel reinf settings</Text>
+      <Value>True</Value>
+      <ValueType>CheckBox</ValueType>
+      <Visible>False</Visible>
+    </Parameter>
+    <Parameter>
+      <Name>CorbelCheckedbottom</Name>
+      <Text>Used to show bottom corbel reinf settings</Text>
+      <Value>True</Value>
+      <ValueType>CheckBox</ValueType>
+      <Visible>False</Visible>
+    </Parameter>
+    <Parameter>
+      <Name>CorbelCheckedtop</Name>
+      <Text>Used to show top corbel reinf settings</Text>
+      <Value>True</Value>
+      <ValueType>CheckBox</ValueType>
+      <Visible>False</Visible>
+    </Parameter>
+
+    <!-- End of Hidden values -->
+    <Parameter>
+      <Name>SettingsExpander</Name>
+      <Text>Settings</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      
+      <Parameter>
+        <Name>SteelGrade</Name>
+        <Text>Steel grade</Text>
+        <Value>-1</Value>
+        <ValueType>ReinfSteelGrade</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>UseDifferentCover</Name>
+        <Text>Use different concrete cover</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverLeft</Name>
+        <Text>Concrete cover - left</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCover == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverRight</Name>
+        <Text>Concrete cover - right</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCover == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverFront</Name>
+        <Text>Concrete cover - front</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCover == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverBack</Name>
+        <Text>Concrete cover - back</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCover == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverTop</Name>
+        <Text>Concrete cover - top</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCover == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverBottom</Name>
+        <Text>Concrete cover - bottom</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCover == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Separator1</Name>
+        <ValueType>Separator</ValueType>
+      </Parameter>      
+      <Parameter>
+        <Name>UseDifferentReinforcementSettings</Name>
+        <Text>Use different reinforcement settings</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+      
+      <Parameter>
+        <Name>Separator1</Name>
+        <ValueType>Separator</ValueType>
+        <Visible>UseDifferentReinforcementSettings == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>MainReinforcementCheckbox</Name>
+        <Text>Main reinforcement</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>UseDifferentReinforcementSettings == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>WebLoopsHorizontalCheckbox</Name>
+        <Text>Web loops - horizontal</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>UseDifferentReinforcementSettings == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ErectionBarsVerticalCheckbox</Name>
+        <Text>Erection bars - vertical</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>UseDifferentReinforcementSettings == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ErectionBarsVerticalCantileverCheckbox</Name>
+        <Text>Erection bars - vertical in cantilever direction</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>UseDifferentReinforcementSettings == False</Visible>
+      </Parameter>   
+    </Parameter>
+    #include PrecastColumnCorbelReinfCheckBoxes.incpyp;Left,left
+    #include PrecastColumnCorbelReinfCheckBoxes.incpyp;Right,right
+    #include PrecastColumnCorbelReinfCheckBoxes.incpyp;Top,top
+    #include PrecastColumnCorbelReinfCheckBoxes.incpyp;Bottom,bottom
+    
+    <!-- General reinf settings -->
+
+    <Parameter>
+      <Name>MainReinforcementExpander</Name>
+      <Text>Main reinforcement</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>MainReinforcementCheckbox == True and UseDifferentReinforcementSettings == False</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;MainReinforcement
+
+      <Parameter>
+        <Name>Loop_Pices</Name>
+        <Enable>True</Enable>
+        <Text>Number of loop rows</Text>
+        <Value>1</Value>
+        <ValueList>1|2|3|4</ValueList>
+        <ValueType>IntegerComboBox</ValueType>
+        <Visible>True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Distance_Between_Loops</Name>
+        <Visible>Loop_Pices > 1</Visible>
+        <Text>Loop row spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_Level_Visible</Name>
+        <Text>Loop_Pices_Level_Visible</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_Level</Name>
+        <Enable>True</Enable>
+        <Text>Number of loops per row</Text>
+        <Value>1</Value>
+        <ValueType>Integer</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Space_Loops</Name>
+        <Enable>True</Enable>
+        <Text>Loop spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Anchorage_Length_Loop</Name>
+        <Text>Anchorage length</Text>
+        <Value>914.4</Value>
+        <ImperialValue>3'</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Loop</Name>
+        <Text>Bar diameter</Text>
+        <Value>12</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row1</Name>
+        <Text>Bending pin 1+4</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop1</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop4</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+      <Parameter>
+        <Name>Row2</Name>
+        <Text>Bending pin 2+3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop2</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop3</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>WebLoopsHorizontalExpander</Name>
+      <Text>Web loops - horizontal</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>WebLoopsHorizontalCheckbox == True and UseDifferentReinforcementSettings == False</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;WebLoopsHorizontal
+      <Parameter>
+        <Name>Distance_Stir_Hor</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_Hor</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_Hor</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalExpander</Name>
+      <Text>Erection bars - vertical</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCheckbox == True and UseDifferentReinforcementSettings == False</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVertical
+      <Parameter>
+        <Name>Distance_Stir_Ver</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_Ver</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_Ver</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalCantileverExpander</Name>
+      <Text>Erection bars - vertical in cantilever direction</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCantileverCheckbox == True and UseDifferentReinforcementSettings == False</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalCantilever
+      <Parameter>
+        <Name>SideLengthStartMountStir</Name>
+        <Text>Segment extension at start</Text>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>SideLengthEndMountStir</Name>
+        <Text>Segment extension at end</Text>
+        <Value>254.</Value>
+        <ImperialValue>10"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>BarDiameter_Stir_Ver_Structural</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row3</Name>
+        <Text>Bending pin 1-3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural1</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural2</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural3</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+
+    </Parameter>
+
+    <!-- Left Corbel -->
+
+    <Parameter>
+      <Name>MainReinforcementExpanderLeft</Name>
+      <Text>Main reinforcement - left corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>MainReinforcementCheckboxLeft == True and UseDifferentReinforcementSettings == True and CorbelCheckedleft == True</Visible>
+
+      <Parameter>
+        <Name>Separator</Name>
+        <ValueType>Separator</ValueType>
+        <Visible>UseDifferentCover == True</Visible>
+      </Parameter>
+          
+          #include PrecastColumnConcreteCover.incpyp;MainReinforcementLeft
+
+      <Parameter>
+        <Name>Loop_PicesLeft</Name>
+        <Enable>True</Enable>
+        <Text>Number of loop rows</Text>
+        <Value>1</Value>
+        <ValueList>1|2|3|4</ValueList>
+        <ValueType>IntegerComboBox</ValueType>
+        <Visible>True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Distance_Between_LoopsLeft</Name>
+        <Visible>Loop_Pices > 1</Visible>
+        <Text>Loop row spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_Level_VisibleLeft</Name>
+        <Text>Loop_Pices_Level_Visible</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_LevelLeft</Name>
+        <Enable>True</Enable>
+        <Text>Number of loops per row</Text>
+        <Value>1</Value>
+        <ValueType>Integer</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Space_LoopsLeft</Name>
+        <Enable>True</Enable>
+        <Text>Loop spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Anchorage_Length_LoopLeft</Name>
+        <Text>Anchorage length</Text>
+        <Value>914.4</Value>
+        <ImperialValue>3'</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_LoopLeft</Name>
+        <Text>Bar diameter</Text>
+        <Value>12</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row1</Name>
+        <Text>Bending pin 1+4</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop1Left</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop4Left</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+      <Parameter>
+        <Name>Row2</Name>
+        <Text>Bending pin 2+3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop2Left</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop3Left</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>WebLoopsHorizontalExpanderLeft</Name>
+      <Text>Web loops - horizontal - left corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>WebLoopsHorizontalCheckboxLeft == True and UseDifferentReinforcementSettings == True and CorbelCheckedleft == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;WebLoopsHorizontalLeft
+      <Parameter>
+        <Name>Distance_Stir_HorLeft</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_HorLeft</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_HorLeft</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalExpanderLeft</Name>
+      <Text>Erection bars - vertical - left corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCheckboxLeft == True and UseDifferentReinforcementSettings == True and CorbelCheckedleft == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalLeft
+      <Parameter>
+        <Name>Distance_Stir_VerLeft</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_VerLeft</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_VerLeft</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalCantileverExpanderLeft</Name>
+      <Text>Erection bars - vertical in cantilever direction - left corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCantileverCheckboxLeft == True and UseDifferentReinforcementSettings == True and CorbelCheckedleft == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalCantileverLeft
+      <Parameter>
+        <Name>SideLengthStartMountStirLeft</Name>
+        <Text>Segment extension at start</Text>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>SideLengthEndMountStirLeft</Name>
+        <Text>Segment extension at end</Text>
+        <Value>254.</Value>
+        <ImperialValue>10"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>BarDiameter_Stir_Ver_StructuralLeft</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row3</Name>
+        <Text>Bending pin 1-3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural1Left</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_StructuralLeft</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural2Left</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_StructuralLeft</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural3Left</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+
+    </Parameter>
+
+    <!-- Right -->
+
+    <Parameter>
+      <Name>MainReinforcementExpanderRight</Name>
+      <Text>Main reinforcement - right corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>MainReinforcementCheckboxRight == True and UseDifferentReinforcementSettings == True and CorbelCheckedright == True</Visible>
+
+      <Parameter>
+        <Name>Separator</Name>
+        <ValueType>Separator</ValueType>
+        <Visible>UseDifferentCover == True</Visible>
+      </Parameter>
+          
+          #include PrecastColumnConcreteCover.incpyp;MainReinforcementRight
+
+      <Parameter>
+        <Name>Loop_PicesRight</Name>
+        <Enable>True</Enable>
+        <Text>Number of loop rows</Text>
+        <Value>1</Value>
+        <ValueList>1|2|3|4</ValueList>
+        <ValueType>IntegerComboBox</ValueType>
+        <Visible>True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Distance_Between_LoopsRight</Name>
+        <Visible>Loop_Pices > 1</Visible>
+        <Text>Loop row spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_Level_VisibleRight</Name>
+        <Text>Loop_Pices_Level_Visible</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_LevelRight</Name>
+        <Enable>True</Enable>
+        <Text>Number of loops per row</Text>
+        <Value>1</Value>
+        <ValueType>Integer</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Space_LoopsRight</Name>
+        <Enable>True</Enable>
+        <Text>Loop spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Anchorage_Length_LoopRight</Name>
+        <Text>Anchorage length</Text>
+        <Value>914.4</Value>
+        <ImperialValue>3'</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_LoopRight</Name>
+        <Text>Bar diameter</Text>
+        <Value>12</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row1</Name>
+        <Text>Bending pin 1+4</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop1Right</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop4Right</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+      <Parameter>
+        <Name>Row2</Name>
+        <Text>Bending pin 2+3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop2Right</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop3Right</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>WebLoopsHorizontalExpanderRight</Name>
+      <Text>Web loops - horizontal - right corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>WebLoopsHorizontalCheckboxRight == True and UseDifferentReinforcementSettings == True and CorbelCheckedright == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;WebLoopsHorizontalRight
+      <Parameter>
+        <Name>Distance_Stir_HorRight</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_HorRight</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_HorRight</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalExpanderRight</Name>
+      <Text>Erection bars - vertical - right corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCheckboxRight == True and UseDifferentReinforcementSettings == True and CorbelCheckedright == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalRight
+      <Parameter>
+        <Name>Distance_Stir_VerRight</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_VerRight</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_VerRight</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalCantileverExpanderRight</Name>
+      <Text>Erection bars - vertical in cantilever direction - right corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCantileverCheckboxRight == True and UseDifferentReinforcementSettings == True and CorbelCheckedright == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalCantileverRight
+      <Parameter>
+        <Name>SideLengthStartMountStirRight</Name>
+        <Text>Segment extension at start</Text>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>SideLengthEndMountStirRight</Name>
+        <Text>Segment extension at end</Text>
+        <Value>254.</Value>
+        <ImperialValue>10"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>BarDiameter_Stir_Ver_StructuralRight</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row3</Name>
+        <Text>Bending pin 1-3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural1Right</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural2Right</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural3Right</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+
+    </Parameter>
+
+    <!-- Top -->
+
+    <Parameter>
+      <Name>MainReinforcementExpanderTop</Name>
+      <Text>Main reinforcement - top corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>MainReinforcementCheckboxTop == True and UseDifferentReinforcementSettings == True and CorbelCheckedtop == True</Visible>
+
+      <Parameter>
+        <Name>Separator</Name>
+        <ValueType>Separator</ValueType>
+        <Visible>UseDifferentCover == True</Visible>
+      </Parameter>
+          
+          #include PrecastColumnConcreteCover.incpyp;MainReinforcementTop
+
+      <Parameter>
+        <Name>Loop_PicesTop</Name>
+        <Enable>True</Enable>
+        <Text>Number of loop rows</Text>
+        <Value>1</Value>
+        <ValueList>1|2|3|4</ValueList>
+        <ValueType>IntegerComboBox</ValueType>
+        <Visible>True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Distance_Between_LoopsTop</Name>
+        <Visible>Loop_Pices > 1</Visible>
+        <Text>Loop row spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_Level_VisibleTop</Name>
+        <Text>Loop_Pices_Level_Visible</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_LevelTop</Name>
+        <Enable>True</Enable>
+        <Text>Number of loops per row</Text>
+        <Value>1</Value>
+        <ValueType>Integer</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Space_LoopsTop</Name>
+        <Enable>True</Enable>
+        <Text>Loop spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Anchorage_Length_LoopTop</Name>
+        <Text>Anchorage length</Text>
+        <Value>914.4</Value>
+        <ImperialValue>3'</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_LoopTop</Name>
+        <Text>Bar diameter</Text>
+        <Value>12</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row1</Name>
+        <Text>Bending pin 1+4</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop1Top</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop4Top</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+      <Parameter>
+        <Name>Row2</Name>
+        <Text>Bending pin 2+3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop2Top</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop3Top</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>WebLoopsHorizontalExpanderTop</Name>
+      <Text>Web loops - horizontal - top corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>WebLoopsHorizontalCheckboxTop == True and UseDifferentReinforcementSettings == True and CorbelCheckedtop == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;WebLoopsHorizontalTop
+      <Parameter>
+        <Name>Distance_Stir_HorTop</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_HorTop</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_HorTop</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalExpanderTop</Name>
+      <Text>Erection bars - vertical - top corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCheckboxTop == True and UseDifferentReinforcementSettings == True and CorbelCheckedtop == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalTop
+      <Parameter>
+        <Name>Distance_Stir_VerTop</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_VerTop</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_VerTop</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalCantileverExpanderTop</Name>
+      <Text>Erection bars - vertical in cantilever direction - top corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCantileverCheckboxTop == True and UseDifferentReinforcementSettings == True and CorbelCheckedtop == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalCantileverTop
+      <Parameter>
+        <Name>SideLengthStartMountStirTop</Name>
+        <Text>Segment extension at start</Text>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>SideLengthEndMountStirTop</Name>
+        <Text>Segment extension at end</Text>
+        <Value>254.</Value>
+        <ImperialValue>10"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>BarDiameter_Stir_Ver_StructuralTop</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row3</Name>
+        <Text>Bending pin 1-3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural1Top</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural2Top</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural3Top</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+
+    </Parameter>
+
+    <!-- Bottom -->
+
+    <Parameter>
+      <Name>MainReinforcementExpanderBottom</Name>
+      <Text>Main reinforcement - bottom corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>MainReinforcementCheckboxBottom == True and UseDifferentReinforcementSettings == True and CorbelCheckedbottom == True</Visible>
+
+      <Parameter>
+        <Name>Separator</Name>
+        <ValueType>Separator</ValueType>
+        <Visible>UseDifferentCover == True</Visible>
+      </Parameter>
+          
+          #include PrecastColumnConcreteCover.incpyp;MainReinforcementBottom
+
+      <Parameter>
+        <Name>Loop_PicesBottom</Name>
+        <Enable>True</Enable>
+        <Text>Number of loop rows</Text>
+        <Value>1</Value>
+        <ValueList>1|2|3|4</ValueList>
+        <ValueType>IntegerComboBox</ValueType>
+        <Visible>True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Distance_Between_LoopsBottom</Name>
+        <Visible>Loop_Pices > 1</Visible>
+        <Text>Loop row spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_Level_VisibleBottom</Name>
+        <Text>Loop_Pices_Level_Visible</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Loop_Pices_LevelBottom</Name>
+        <Enable>True</Enable>
+        <Text>Number of loops per row</Text>
+        <Value>1</Value>
+        <ValueType>Integer</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Space_LoopsBottom</Name>
+        <Enable>True</Enable>
+        <Text>Loop spacing</Text>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>Loop_Pices_Level_Visible</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>Anchorage_Length_LoopBottom</Name>
+        <Text>Anchorage length</Text>
+        <Value>914.4</Value>
+        <ImperialValue>3'</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_LoopBottom</Name>
+        <Text>Bar diameter</Text>
+        <Value>12</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row1</Name>
+        <Text>Bending pin 1+4</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop1Bottom</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop4Bottom</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+      <Parameter>
+        <Name>Row2</Name>
+        <Text>Bending pin 2+3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop2Bottom</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Loop</TextInc>
+          <Name>BendingRoller_Loop3Bottom</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>WebLoopsHorizontalExpanderBottom</Name>
+      <Text>Web loops - horizontal - bottom corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>WebLoopsHorizontalCheckboxBottom == True and UseDifferentReinforcementSettings == True and CorbelCheckedbottom == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;WebLoopsHorizontalBottom
+      <Parameter>
+        <Name>Distance_Stir_HorBottom</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_HorBottom</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_HorBottom</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalExpanderBottom</Name>
+      <Text>Erection bars - vertical - bottom corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCheckboxBottom == True and UseDifferentReinforcementSettings == True and CorbelCheckedbottom == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalBottom
+      <Parameter>
+        <Name>Distance_Stir_VerBottom</Name>
+        <Text>Stirrup spacing</Text>
+        <Value>101.6</Value>
+        <ImperialValue>4"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BarDiameter_Stir_VerBottom</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRoller_Stir_VerBottom</Name>
+        <Text>Bending pin diameter</Text>
+        <Value>4</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>ErectionBarsVerticalCantileverExpanderBottom</Name>
+      <Text>Erection bars - vertical in cantilever direction - bottom corbel</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Visible>ErectionBarsVerticalCantileverCheckboxBottom == True and UseDifferentReinforcementSettings == True and CorbelCheckedbottom == True</Visible>
+
+      #include PrecastColumnConcreteCover.incpyp;ErectionBarsVerticalCantileverBottom
+      <Parameter>
+        <Name>SideLengthStartMountStirBottom</Name>
+        <Text>Segment extension at start</Text>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>SideLengthEndMountStirBottom</Name>
+        <Text>Segment extension at end</Text>
+        <Value>254.</Value>
+        <ImperialValue>10"</ImperialValue>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>BarDiameter_Stir_Ver_StructuralBottom</Name>
+        <Text>Bar diameter</Text>
+        <Value>8</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Row3</Name>
+        <Text>Bending pin 1-3</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural1Bottom</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural2Bottom</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+        <Parameter>
+          <TextInc>_Stir_Ver_Structural</TextInc>
+          <Name>BendingRoller_Stir_Ver_Structural3Bottom</Name>
+          <Text> </Text>
+          <Value>4</Value>
+          <ValueType>ReinfBendingRoller</ValueType>
+        </Parameter>
+      </Parameter>
+
+    </Parameter>
+
+  </Page>
+</Element>

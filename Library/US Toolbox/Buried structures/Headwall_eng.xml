@@ -1,0 +1,400 @@
+<Element>
+    <StringTable>String table</StringTable>
+
+    <Item>
+        <TextId>1000</TextId>
+        <Text>Headwall</Text>
+    </Item>
+    <Item>
+        <TextId>1001</TextId>
+        <Text>Main page</Text>
+    </Item>
+    <Item>
+        <TextId>1002</TextId>
+        <Text>Support</Text>
+    </Item>
+    <Item>
+        <TextId>1003</TextId>
+        <Text>First time user?</Text>
+    </Item>
+    <Item>
+        <TextId>1004</TextId>
+        <Text>Tutorial video</Text>
+    </Item>
+    <Item>
+        <TextId>1005</TextId>
+        <Text>Got some ideas?</Text>
+    </Item>
+    <Item>
+        <TextId>1006</TextId>
+        <Text>Suggestion box</Text>
+    </Item>
+    <Item>
+        <TextId>1007</TextId>
+        <Text>Create PythonPart</Text>
+    </Item>
+    <Item>
+        <TextId>1008</TextId>
+        <Text>Include reinforcements</Text>
+    </Item>
+    <Item>
+        <TextId>1009</TextId>
+        <Text>Create drawings</Text>
+    </Item>
+    <Item>
+        <TextId>1010</TextId>
+        <Text>Hidden testing value</Text>
+    </Item>
+    <Item>
+        <TextId>1011</TextId>
+        <Text>Geometry</Text>
+    </Item>
+    <Item>
+        <TextId>1012</TextId>
+        <Text>Height</Text>
+    </Item>
+    <Item>
+        <TextId>1013</TextId>
+        <Text>Back wall width</Text>
+    </Item>
+    <Item>
+        <TextId>1014</TextId>
+        <Text>Slab width</Text>
+    </Item>
+    <Item>
+        <TextId>1015</TextId>
+        <Text>Floor length</Text>
+    </Item>
+    <Item>
+        <TextId>1016</TextId>
+        <Text>Slab thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1017</TextId>
+        <Text>Wall thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1018</TextId>
+        <Text>Slope length</Text>
+    </Item>
+    <Item>
+        <TextId>1019</TextId>
+        <Text>Slope height</Text>
+    </Item>
+    <Item>
+        <TextId>1020</TextId>
+        <Text>Apron height</Text>
+    </Item>
+    <Item>
+        <TextId>1021</TextId>
+        <Text>Apron thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1022</TextId>
+        <Text>Pipe side diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1023</TextId>
+        <Text>Stream side diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1024</TextId>
+        <Text>Hole up</Text>
+    </Item>
+    <Item>
+        <TextId>1025</TextId>
+        <Text>Stepped</Text>
+    </Item>
+    <Item>
+        <TextId>1026</TextId>
+        <Text>Step depth</Text>
+    </Item>
+    <Item>
+        <TextId>1027</TextId>
+        <Text>Reinforcements</Text>
+    </Item>
+    <Item>
+        <TextId>1028</TextId>
+        <Text>General values</Text>
+    </Item>
+    <Item>
+        <TextId>1029</TextId>
+        <Text>Concrete grade</Text>
+    </Item>
+    <Item>
+        <TextId>1030</TextId>
+        <Text>Steel grade</Text>
+    </Item>
+    <Item>
+        <TextId>1031</TextId>
+        <Text>Bending roller</Text>
+    </Item>
+    <Item>
+        <TextId>1032</TextId>
+        <Text>Wall bar</Text>
+    </Item>
+    <Item>
+        <TextId>1033</TextId>
+        <Text>Bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1034</TextId>
+        <Text>Spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1035</TextId>
+        <Text>Inside cover</Text>
+    </Item>
+    <Item>
+        <TextId>1036</TextId>
+        <Text>Edge cover</Text>
+    </Item>
+    <Item>
+        <TextId>1037</TextId>
+        <Text>Back wall bar</Text>
+    </Item>
+    <Item>
+        <TextId>1038</TextId>
+        <Text>Top cover</Text>
+    </Item>
+    <Item>
+        <TextId>1039</TextId>
+        <Text>Bottom cover</Text>
+    </Item>
+    <Item>
+        <TextId>1040</TextId>
+        <Text>Side edge cover</Text>
+    </Item>
+    <Item>
+        <TextId>1041</TextId>
+        <Text>Hole cover</Text>
+    </Item>
+    <Item>
+        <TextId>1042</TextId>
+        <Text>Horizontal top spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1043</TextId>
+        <Text>Horizontal bottom spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1044</TextId>
+        <Text>Vertical spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1045</TextId>
+        <Text>Slab bar</Text>
+    </Item>
+    <Item>
+        <TextId>1046</TextId>
+        <Text>Spacing along wall</Text>
+    </Item>
+    <Item>
+        <TextId>1047</TextId>
+        <Text>Floor cover</Text>
+    </Item>
+    <Item>
+        <TextId>1048</TextId>
+        <Text>Corner bar</Text>
+    </Item>
+    <Item>
+        <TextId>1049</TextId>
+        <Text>Start cover</Text>
+    </Item>
+    <Item>
+        <TextId>1050</TextId>
+        <Text>End cover</Text>
+    </Item>
+    <Item>
+        <TextId>1051</TextId>
+        <Text>Length in wall</Text>
+    </Item>
+    <Item>
+        <TextId>1052</TextId>
+        <Text>Length in slab</Text>
+    </Item>
+    <Item>
+        <TextId>1053</TextId>
+        <Text>Corner bar back wall</Text>
+    </Item>
+    <Item>
+        <TextId>1054</TextId>
+        <Text>Length in back wall</Text>
+    </Item>
+    <Item>
+        <TextId>1055</TextId>
+        <Text>Cross bars</Text>
+    </Item>
+    <Item>
+        <TextId>1056</TextId>
+        <Text>Top placement</Text>
+    </Item>
+    <Item>
+        <TextId>1057</TextId>
+        <Text>Bottom placement</Text>
+    </Item>
+    <Item>
+        <TextId>1058</TextId>
+        <Text>Back wall cover</Text>
+    </Item>
+    <Item>
+        <TextId>1059</TextId>
+        <Text>Hook length in wall</Text>
+    </Item>
+    <Item>
+        <TextId>1060</TextId>
+        <Text>Distance between ends of placements</Text>
+    </Item>
+    <Item>
+        <TextId>1061</TextId>
+        <Text>Style</Text>
+    </Item>
+    <Item>
+        <TextId>1062</TextId>
+        <Text>Layer</Text>
+    </Item>
+    <Item>
+        <TextId>1063</TextId>
+        <Text>Pen</Text>
+    </Item>
+    <Item>
+        <TextId>1064</TextId>
+        <Text>Pen by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1065</TextId>
+        <Text>Linetype</Text>
+    </Item>
+    <Item>
+        <TextId>1066</TextId>
+        <Text>Linetype by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1067</TextId>
+        <Text>Color</Text>
+    </Item>
+    <Item>
+        <TextId>1068</TextId>
+        <Text>Color by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1069</TextId>
+        <Text>Use global settings for pen, linetype, color</Text>
+    </Item>
+    <Item>
+        <TextId>1070</TextId>
+        <Text>Views</Text>
+    </Item>
+    <Item>
+        <TextId>1071</TextId>
+        <Text>Create sections</Text>
+    </Item>
+    <Item>
+        <TextId>1072</TextId>
+        <Text> </Text>
+    </Item>
+    <Item>
+        <TextId>1073</TextId>
+        <Text>Plan View</Text>
+    </Item>
+    <Item>
+        <TextId>1074</TextId>
+        <Text>Front View</Text>
+    </Item>
+    <Item>
+        <TextId>1075</TextId>
+        <Text>Side View</Text>
+    </Item>
+    <Item>
+        <TextId>1076</TextId>
+        <Text>Labels offset</Text>
+    </Item>
+    <Item>
+        <TextId>1077</TextId>
+        <Text>Dimensions offset</Text>
+    </Item>
+    <Item>
+        <TextId>1078</TextId>
+        <Text>PP front width</Text>
+    </Item>
+    <Item>
+        <TextId>1079</TextId>
+        <Text>PP back width</Text>
+    </Item>
+    <Item>
+        <TextId>1080</TextId>
+        <Text>Wall length without slope</Text>
+    </Item>
+    <Item>
+        <TextId>1081</TextId>
+        <Text>Slab bar spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1082</TextId>
+        <Text>Wall bar spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1083</TextId>
+        <Text>Wall height without slope</Text>
+    </Item>
+    <Item>
+        <TextId>1084</TextId>
+        <Text>Apron free height</Text>
+    </Item>
+    <Item>
+        <TextId>1085</TextId>
+        <Text>Dim from slab to slope</Text>
+    </Item>
+    <Item>
+        <TextId>1086</TextId>
+        <Text>Back wall thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1087</TextId>
+        <Text>Reinforcement Callouts</Text>
+    </Item>
+    <Item>
+        <TextId>1088</TextId>
+        <Text>Position number</Text>
+    </Item>
+    <Item>
+        <TextId>1089</TextId>
+        <Text>Diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1090</TextId>
+        <Text>Distance</Text>
+    </Item>
+    <Item>
+        <TextId>1091</TextId>
+        <Text>Bending shape</Text>
+    </Item>
+    <Item>
+        <TextId>1092</TextId>
+        <Text>Side wall bar label</Text>
+    </Item>
+    <Item>
+        <TextId>1093</TextId>
+        <Text>Label offset</Text>
+    </Item>
+    <Item>
+        <TextId>1094</TextId>
+        <Text>Back wall bar label</Text>
+    </Item>
+    <Item>
+        <TextId>1095</TextId>
+        <Text>Slab bar label</Text>
+    </Item>
+    <Item>
+        <TextId>1096</TextId>
+        <Text>Corner bar label</Text>
+    </Item>
+    <Item>
+        <TextId>1097</TextId>
+        <Text>Corner back wall bar label</Text>
+    </Item>
+    <Item>
+        <TextId>1098</TextId>
+        <Text>Cross bar label</Text>
+    </Item>
+</Element>

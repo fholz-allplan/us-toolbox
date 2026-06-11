@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Headwall2.pyp" />
+    <Item>
+        <TextId>1</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>22</TextId>
+        <Text>Wing walls</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>23</TextId>
+        <Text>Floor</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>24</TextId>
+        <Text>Opening</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>25</TextId>
+        <Text>Culvert</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>26</TextId>
+        <Text>Pipe</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>27</TextId>
+        <Text>Headwall</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>28</TextId>
+        <Text>Unassigned</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>29</TextId>
+        <Text>Length Input</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>30</TextId>
+        <Text>End height</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>31</TextId>
+        <Text>Slab thickness</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>32</TextId>
+        <Text>Inner diameter</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>34</TextId>
+        <Text>Outter diameter</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>35</TextId>
+        <Text>Wall angle</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>36</TextId>
+        <Text>Flat at top of slop</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>37</TextId>
+        <Text>Clear height</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>38</TextId>
+        <Text>Wall thickness</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>39</TextId>
+        <Text>Clear span</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>40</TextId>
+        <Text>Chamfer</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>41</TextId>
+        <Text>Start height</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>42</TextId>
+        <Text>Opening Type</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>43</TextId>
+        <Text>Step depth</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>44</TextId>
+        <Text>Headwall height</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>45</TextId>
+        <Text>Headwall width</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>46</TextId>
+        <Text>Headwall depth</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>47</TextId>
+        <Text>Apron length</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>48</TextId>
+        <Text>Apron height</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>49</TextId>
+        <Text>Include apron</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>50</TextId>
+        <Text>Opening count</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>51</TextId>
+        <Text>Opening spacing</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>52</TextId>
+        <Text>Slab length</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>53</TextId>
+        <Text>Pipe depth opening</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>54</TextId>
+        <Text>Culvert</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>55</TextId>
+        <Text>Pipe</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

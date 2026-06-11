@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Lifter adjustment.pyp" />
+    <Item>
+        <TextId>2</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>8</TextId>
+        <Text>Main adjustment</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>9</TextId>
+        <Text>Counter-balance adjustments selection</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>10</TextId>
+        <Text>Confirm locations before executing</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>14</TextId>
+        <Text>Filter</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>16</TextId>
+        <Text>Intro</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>17</TextId>
+        <Text>Intro</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>18</TextId>
+        <Text>Select lifter to move</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>19</TextId>
+        <Text>New lifter location</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>20</TextId>
+        <Text>Draw line over lifters to counter-balance adjustment</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>22</TextId>
+        <Text>Execute</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>23</TextId>
+        <Text>Select lifter</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>24</TextId>
+        <Text>New location</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>25</TextId>
+        <Text>Select point</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>26</TextId>
+        <Text>SmartSymbol</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>27</TextId>
+        <Text>Fixtures</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>28</TextId>
+        <Text>Continue</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>29</TextId>
+        <Text>Watch tutorial video</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

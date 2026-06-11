@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Layout frame.pyp" />
+    <Item>
+        <TextId>1</TextId>
+        <Text>Main page</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>19</TextId>
+        <Text>Page properties</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>20</TextId>
+        <Text>Page sizes</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>21</TextId>
+        <Text>Scales</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>22</TextId>
+        <Text>Settings</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>25</TextId>
+        <Text>Format</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>26</TextId>
+        <Text>Page sizes in list</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>29</TextId>
+        <Text>Page size</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>31</TextId>
+        <Text>Scales in list</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>32</TextId>
+        <Text>Item number</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>33</TextId>
+        <Text>Scale</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>34</TextId>
+        <Text>Scale</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>35</TextId>
+        <Text>Orientation</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>36</TextId>
+        <Text>Include border</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>37</TextId>
+        <Text>Border width</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>39</TextId>
+        <Text>Portrait</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>40</TextId>
+        <Text>Landscape</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>41</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>42</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>43</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>44</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Automatic marking.pyp" />
+    <Item>
+        <TextId>22</TextId>
+        <Text>Select objects</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>23</TextId>
+        <Text>Marking</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>24</TextId>
+        <Text>Sorting</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>25</TextId>
+        <Text>Main Page</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>34</TextId>
+        <Text>Filters</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>35</TextId>
+        <Text>Vertex gravity point tracing</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>36</TextId>
+        <Text>Filters</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>39</TextId>
+        <Text>Confirm settings before continuing</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>40</TextId>
+        <Text>Prefix</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>41</TextId>
+        <Text>First mark</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>42</TextId>
+        <Text>Combine identical</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>43</TextId>
+        <Text>Attribute number</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>44</TextId>
+        <Text>Sort direction</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>46</TextId>
+        <Text>Execute</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>47</TextId>
+        <Text>Suffix</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>48</TextId>
+        <Text>Left to right</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>49</TextId>
+        <Text>Top to bottom</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>50</TextId>
+        <Text>Right to left</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>51</TextId>
+        <Text>Bottom to top</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>52</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>53</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

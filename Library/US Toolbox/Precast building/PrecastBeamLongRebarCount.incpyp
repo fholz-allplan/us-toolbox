@@ -1,0 +1,160 @@
+<Parameter>
+  <Name>Expander#</Name>
+  <Text>Rebar #</Text>
+  <ValueType>Expander</ValueType>
+  <Visible>RebarsCount >= #</Visible>
+  <Parameter>
+    <Name>LongRebarSize</Name>
+    <Text>Bar diameter</Text>
+    <Value>-1</Value>
+    <ValueType>ReinfBarDiameter</ValueType>
+  </Parameter>
+  <Parameter>
+    <Name>LongRebarConcreteGrade</Name>
+    <Text>Concrete grade</Text>
+    <Value>-1</Value>
+    <ValueType>ReinfConcreteGrade</ValueType>
+  </Parameter>
+  <Parameter>
+    <Name>LongRebarX</Name>
+    <Text>X</Text>
+    <Value>50.8</Value>
+    <ValueType>Length</ValueType>
+    <MinValue>0</MinValue>
+  </Parameter>
+  <Parameter>
+    <Name>LongRebarY</Name>
+    <Text>Y</Text>
+    <Value>50.8</Value>
+    <ValueType>Length</ValueType>
+    <MinValue>0</MinValue>
+  </Parameter>
+  <Parameter>
+    <Name>LongRebarLengthTypeComboBox</Name>
+    <Text>Length Type</Text>
+    <Value>Full Length</Value>
+    <ValueList>Full Length|Centered L|Known L,C|Known L,D|Known C,D</ValueList>
+    <ValueType>StringComboBox</ValueType>
+  </Parameter>
+  
+  <Parameter>
+    <Name>TextRow2</Name>
+    <Text> </Text>
+    <ValueType>Row</ValueType>
+    <Parameter>
+      <Name>L</Name>
+      <Value>L</Value>
+      <ValueType>Text</ValueType>
+    </Parameter>
+    <Parameter>
+      <Name>C</Name>
+      <Value>C</Value>
+      <ValueType>Text</ValueType>
+    </Parameter>
+    <Parameter>
+      <Name>D</Name>
+      <Value>D</Value>
+      <ValueType>Text</ValueType>
+    </Parameter>
+  </Parameter>
+  <Parameter>
+    <Name>DataRow2</Name>
+    <Text>  </Text>
+    <ValueType>Row</ValueType>
+    <Enabled>False</Enabled>
+    <Parameter>
+      <Name>LongRebarL</Name>
+      <Text>Length</Text>
+      <Value>50.8</Value>
+      <ValueType>Length</ValueType>
+      <Enable>LongRebarLengthTypeComboBox# == 'Centered L' or LongRebarLengthTypeComboBox# == "Known L,C" or LongRebarLengthTypeComboBox# == "Known L,D"</Enable>
+    </Parameter>
+    <Parameter>
+      <Name>LongRebarC</Name>
+      <Text>Length</Text>
+      <Value>50.8</Value>
+      <ValueType>Length</ValueType>
+      <Enable>LongRebarLengthTypeComboBox# == "Known L,C" or LongRebarLengthTypeComboBox# == "Known C,D"</Enable>
+    </Parameter>
+    <Parameter>
+      <Name>LongRebarD</Name>
+      <Text>Length</Text>
+      <Value>50.8</Value>
+      <ValueType>Length</ValueType>
+      <Enable>LongRebarLengthTypeComboBox# == "Known L,D" or LongRebarLengthTypeComboBox# == "Known C,D"</Enable>
+    </Parameter>
+  </Parameter>
+  
+  <!--TODO(or not): Change to Images-->
+  <Parameter>
+    <Name>LongRebarLocationComboBox</Name>
+    <Text>Location</Text>
+    <Value>BottomLeft and BottomRight</Value>
+    <ValueList>BottomLeft|TopLeft|BottomRight|TopRight|BottomLeft and BottomRight|TopLeft and TopRight|BottomLeft and TopLeft|TopRight and BottomRight|AllSides</ValueList>
+    <ValueType>StringComboBox</ValueType>
+  </Parameter>
+  <Parameter>
+    <Name>Picture1</Name>
+    <Value>PrecastBeam_LongRebar_BottomLeft.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "BottomLeft"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>Picture2</Name>
+    <Value>PrecastBeam_LongRebar_TopLeft.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "TopLeft"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>Picture3</Name>
+    <Value>PrecastBeam_LongRebar_BottomRight.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "BottomRight"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>Picture4</Name>
+    <Value>PrecastBeam_LongRebar_TopRight.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "TopRight"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>Picture5</Name>
+    <Value>PrecastBeam_LongRebar_BottomLeft and BottomRight.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "BottomLeft and BottomRight"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>Picture6</Name>
+    <Value>PrecastBeam_LongRebar_TopLeft and TopRight.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "TopLeft and TopRight"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>Picture7</Name>
+    <Value>PrecastBeam_LongRebar_BottomLeft and TopLeft.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "BottomLeft and TopLeft"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>Picture8</Name>
+    <Value>PrecastBeam_LongRebar_TopRight and BottomRight.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "TopRight and BottomRight"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>Picture9</Name>
+    <Value>PrecastBeam_LongRebar_AllSides.png</Value>
+    <Orientation>Right</Orientation>
+    <ValueType>Picture</ValueType>
+    <Visible>LongRebarLocationComboBox# == "AllSides"</Visible>
+  </Parameter>
+
+</Parameter>

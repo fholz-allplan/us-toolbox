@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Pipe and boot.pyp" />
+    <Item>
+        <TextId>14</TextId>
+        <Text>Pipe</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>15</TextId>
+        <Text>Boot</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>16</TextId>
+        <Text>Cut pipe end</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>17</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>18</TextId>
+        <Text>Diameter</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>19</TextId>
+        <Text>Wall thickness</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>21</TextId>
+        <Text>Include boot</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>22</TextId>
+        <Text>Diameter</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>24</TextId>
+        <Text>Thickness</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>27</TextId>
+        <Text>Pipe length</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>28</TextId>
+        <Text>Cut depth</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>29</TextId>
+        <Text>Boot Color</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>30</TextId>
+        <Text>Cut pipe end</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>31</TextId>
+        <Text>Cut rotation</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>32</TextId>
+        <Text>Width</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>44</TextId>
+        <Text>Wide mouth</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>45</TextId>
+        <Text>Include pipe</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

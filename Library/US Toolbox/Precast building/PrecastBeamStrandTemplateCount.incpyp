@@ -1,0 +1,25 @@
+<Parameter>
+  <Name>Expander#</Name>
+  <Text>Rebar #</Text>
+  <ValueType>Expander</ValueType>
+  <Visible>StrandRowsCount >= #</Visible>
+  <Parameter>
+    <Name>StrandRow</Name>
+    <Text>Row</Text>
+    <Value>1</Value>
+    <ValueType>Integer</ValueType>
+    <MinValue>1</MinValue>
+  </Parameter>
+  <Parameter>
+    <Name>StrandColumns</Name>
+    <Text>Columns</Text>
+    <Value>1-15</Value>
+    <ValueType>String</ValueType>
+  </Parameter>
+  <Parameter>
+    <Name>StrandSize</Name>
+    <Text>Bar diameter</Text>
+    <Value>-1</Value>
+    <ValueType>ReinfBarDiameter</ValueType>
+  </Parameter>
+</Parameter>

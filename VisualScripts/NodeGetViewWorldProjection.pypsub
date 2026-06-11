@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <LanguageFile>.\Modify</LanguageFile>
+    <Script>
+        <Name>.\NodeGetViewWorldProjection.py</Name>
+        <Uuid>a79dbb3db80345de849e31aca7f3b0e5</Uuid>
+        <Title>Get view to world projection</Title>
+        <Version>1.0</Version>
+    </Script>
+    <Page>
+        <Name>__OUT__</Name>
+        <Parameter>
+            <Name>ViewWorldProjection</Name>
+            <Text>View to world projection</Text>
+            <Value></Value>
+            <ValueType>object</ValueType>
+        </Parameter>
+    </Page>
+    <Page>
+        <Name>__HiddenPage__</Name>
+        <Parameter>
+            <Name>Executed</Name>
+            <Value>False</Value>
+            <ValueType>CheckBox</ValueType>
+        </Parameter>
+    </Page>
+</Element>

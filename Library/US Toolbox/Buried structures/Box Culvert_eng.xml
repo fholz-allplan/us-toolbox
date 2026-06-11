@@ -1,0 +1,408 @@
+<Element>
+    <StringTable>String table</StringTable>
+
+    <Item>
+        <TextId>1000</TextId>
+        <Text>Box Culvert</Text>
+    </Item>
+    <Item>
+        <TextId>1001</TextId>
+        <Text>Support</Text>
+    </Item>
+    <Item>
+        <TextId>1002</TextId>
+        <Text>First time user?</Text>
+    </Item>
+    <Item>
+        <TextId>1003</TextId>
+        <Text>Tutorial video</Text>
+    </Item>
+    <Item>
+        <TextId>1004</TextId>
+        <Text>Got some ideas?</Text>
+    </Item>
+    <Item>
+        <TextId>1005</TextId>
+        <Text>Suggestion box</Text>
+    </Item>
+    <Item>
+        <TextId>1006</TextId>
+        <Text>Eriksson Culvert link</Text>
+    </Item>
+    <Item>
+        <TextId>1007</TextId>
+        <Text>File</Text>
+    </Item>
+    <Item>
+        <TextId>1008</TextId>
+        <Text> </Text>
+    </Item>
+    <Item>
+        <TextId>1009</TextId>
+        <Text>Update</Text>
+    </Item>
+    <Item>
+        <TextId>1010</TextId>
+        <Text>Save</Text>
+    </Item>
+    <Item>
+        <TextId>1011</TextId>
+        <Text>Select...</Text>
+    </Item>
+    <Item>
+        <TextId>1012</TextId>
+        <Text>Special values</Text>
+    </Item>
+    <Item>
+        <TextId>1013</TextId>
+        <Text>Volume</Text>
+    </Item>
+    <Item>
+        <TextId>1014</TextId>
+        <Text>ft³</Text>
+    </Item>
+    <Item>
+        <TextId>1015</TextId>
+        <Text>Surface</Text>
+    </Item>
+    <Item>
+        <TextId>1016</TextId>
+        <Text>ft²</Text>
+    </Item>
+    <Item>
+        <TextId>1017</TextId>
+        <Text>Density</Text>
+    </Item>
+    <Item>
+        <TextId>1018</TextId>
+        <Text>lb/ft³</Text>
+    </Item>
+    <Item>
+        <TextId>1019</TextId>
+        <Text>Weight</Text>
+    </Item>
+    <Item>
+        <TextId>1020</TextId>
+        <Text>lb</Text>
+    </Item>
+    <Item>
+        <TextId>1021</TextId>
+        <Text>Geometry</Text>
+    </Item>
+    <Item>
+        <TextId>1022</TextId>
+        <Text>Create PythonPart</Text>
+    </Item>
+    <Item>
+        <TextId>1023</TextId>
+        <Text>Create views</Text>
+    </Item>
+    <Item>
+        <TextId>1024</TextId>
+        <Text>Clear span</Text>
+    </Item>
+    <Item>
+        <TextId>1025</TextId>
+        <Text>Clear height</Text>
+    </Item>
+    <Item>
+        <TextId>1026</TextId>
+        <Text>Segment length</Text>
+    </Item>
+    <Item>
+        <TextId>1027</TextId>
+        <Text>Skew angle</Text>
+    </Item>
+    <Item>
+        <TextId>1028</TextId>
+        <Text>Top slab thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1029</TextId>
+        <Text>Bottom slab thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1030</TextId>
+        <Text>Wall thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1031</TextId>
+        <Text>Haunch thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1032</TextId>
+        <Text>Bell</Text>
+    </Item>
+    <Item>
+        <TextId>1033</TextId>
+        <Text>Spigot</Text>
+    </Item>
+    <Item>
+        <TextId>1034</TextId>
+        <Text>Joint width</Text>
+    </Item>
+    <Item>
+        <TextId>1035</TextId>
+        <Text>Joint depth</Text>
+    </Item>
+    <Item>
+        <TextId>1036</TextId>
+        <Text>Slope</Text>
+    </Item>
+    <Item>
+        <TextId>1037</TextId>
+        <Text>Headwall</Text>
+    </Item>
+    <Item>
+        <TextId>1038</TextId>
+        <Text>Headwall width</Text>
+    </Item>
+    <Item>
+        <TextId>1039</TextId>
+        <Text>Headwall height</Text>
+    </Item>
+    <Item>
+        <TextId>1040</TextId>
+        <Text>Reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1041</TextId>
+        <Text>Include reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1042</TextId>
+        <Text>General</Text>
+    </Item>
+    <Item>
+        <TextId>1043</TextId>
+        <Text>Use mesh</Text>
+    </Item>
+    <Item>
+        <TextId>1044</TextId>
+        <Text>Сast-in-place zone</Text>
+    </Item>
+    <Item>
+        <TextId>1045</TextId>
+        <Text>Zone length</Text>
+    </Item>
+    <Item>
+        <TextId>1046</TextId>
+        <Text>Concrete grade</Text>
+    </Item>
+    <Item>
+        <TextId>1047</TextId>
+        <Text>Steel grade</Text>
+    </Item>
+    <Item>
+        <TextId>1048</TextId>
+        <Text>Sheet diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1049</TextId>
+        <Text>Exterior concrete cover</Text>
+    </Item>
+    <Item>
+        <TextId>1050</TextId>
+        <Text>Interior concrete cover</Text>
+    </Item>
+    <Item>
+        <TextId>1051</TextId>
+        <Text>Top slab exterior concrete cover</Text>
+    </Item>
+    <Item>
+        <TextId>1052</TextId>
+        <Text>Sheet spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1053</TextId>
+        <Text>Bending roller</Text>
+    </Item>
+    <Item>
+        <TextId>1054</TextId>
+        <Text>Sheet configuration</Text>
+    </Item>
+    <Item>
+        <TextId>1055</TextId>
+        <Text>Exterior configuration</Text>
+    </Item>
+    <Item>
+        <TextId>1056</TextId>
+        <Text>Exterior 2-sheet</Text>
+    </Item>
+    <Item>
+        <TextId>1057</TextId>
+        <Text>Exterior 4-sheet</Text>
+    </Item>
+    <Item>
+        <TextId>1058</TextId>
+        <Text>Exterior 8-sheet</Text>
+    </Item>
+    <Item>
+        <TextId>1059</TextId>
+        <Text>Interior configuration</Text>
+    </Item>
+    <Item>
+        <TextId>1060</TextId>
+        <Text>Interior 2-sheet</Text>
+    </Item>
+    <Item>
+        <TextId>1061</TextId>
+        <Text>Interior 4-sheet</Text>
+    </Item>
+    <Item>
+        <TextId>1062</TextId>
+        <Text>Reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1063</TextId>
+        <Text>Mesh Group</Text>
+    </Item>
+    <Item>
+        <TextId>1064</TextId>
+        <Text>Top slab interior - A100</Text>
+    </Item>
+    <Item>
+        <TextId>1065</TextId>
+        <Text>Mesh Type</Text>
+    </Item>
+    <Item>
+        <TextId>1066</TextId>
+        <Text>Bottom slab interior - A200</Text>
+    </Item>
+    <Item>
+        <TextId>1067</TextId>
+        <Text>Top slab exterior – A300</Text>
+    </Item>
+    <Item>
+        <TextId>1068</TextId>
+        <Text>Bottom slab exterior – A400</Text>
+    </Item>
+    <Item>
+        <TextId>1069</TextId>
+        <Text>Exterior wall - A1/A2</Text>
+    </Item>
+    <Item>
+        <TextId>1070</TextId>
+        <Text>Interior wall - B1</Text>
+    </Item>
+    <Item>
+        <TextId>1071</TextId>
+        <Text>Reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1072</TextId>
+        <Text>Bottom slab interrior - A200</Text>
+    </Item>
+    <Item>
+        <TextId>1073</TextId>
+        <Text>Top slab exterior - A300</Text>
+    </Item>
+    <Item>
+        <TextId>1074</TextId>
+        <Text>Bottom slab exterior - A400</Text>
+    </Item>
+    <Item>
+        <TextId>1075</TextId>
+        <Text>Corner/Exterior wall – A1, A2, B2</Text>
+    </Item>
+    <Item>
+        <TextId>1076</TextId>
+        <Text>Exterior reinforcement – A1, A2, B2, A300, A400</Text>
+    </Item>
+    <Item>
+        <TextId>1077</TextId>
+        <Text>Top corner - A1</Text>
+    </Item>
+    <Item>
+        <TextId>1078</TextId>
+        <Text>Bottom corner - A2</Text>
+    </Item>
+    <Item>
+        <TextId>1079</TextId>
+        <Text>Wall interior – B1</Text>
+    </Item>
+    <Item>
+        <TextId>1080</TextId>
+        <Text>Wall exterior - B2</Text>
+    </Item>
+    <Item>
+        <TextId>1081</TextId>
+        <Text>Top Interior reinforcement – A100, B1</Text>
+    </Item>
+    <Item>
+        <TextId>1082</TextId>
+        <Text>Bottom Interior reinforcement – A200, B1</Text>
+    </Item>
+    <Item>
+        <TextId>1083</TextId>
+        <Text>Longitudinal exterior - C1</Text>
+    </Item>
+    <Item>
+        <TextId>1084</TextId>
+        <Text>Top slab longitudinal interior - C100</Text>
+    </Item>
+    <Item>
+        <TextId>1085</TextId>
+        <Text>Bottom slab longitudinal interior - C200</Text>
+    </Item>
+    <Item>
+        <TextId>1086</TextId>
+        <Text>Exterior lap length</Text>
+    </Item>
+    <Item>
+        <TextId>1087</TextId>
+        <Text>Exterior hook length</Text>
+    </Item>
+    <Item>
+        <TextId>1088</TextId>
+        <Text>Vertical leg at top - A1</Text>
+    </Item>
+    <Item>
+        <TextId>1089</TextId>
+        <Text>Vertical leg at bottom - A2</Text>
+    </Item>
+    <Item>
+        <TextId>1090</TextId>
+        <Text>Horizontal leg at top – A1</Text>
+    </Item>
+    <Item>
+        <TextId>1091</TextId>
+        <Text>Horizontal leg at bottom – A2</Text>
+    </Item>
+    <Item>
+        <TextId>1092</TextId>
+        <Text>Interior bar overlap</Text>
+    </Item>
+    <Item>
+        <TextId>1200</TextId>
+        <Text>Bar configuration</Text>
+    </Item>
+    <Item>
+        <TextId>1201</TextId>
+        <Text>Exterior configuration</Text>
+    </Item>
+    <Item>
+        <TextId>1202</TextId>
+        <Text>Exterior 2-bar</Text>
+    </Item>
+    <Item>
+        <TextId>1203</TextId>
+        <Text>Exterior 4-bar</Text>
+    </Item>
+    <Item>
+        <TextId>1204</TextId>
+        <Text>Exterior 8-bar</Text>
+    </Item>
+    <Item>
+        <TextId>1205</TextId>
+        <Text>Interior configuration</Text>
+    </Item>
+    <Item>
+        <TextId>1206</TextId>
+        <Text>Interior 2-bar</Text>
+    </Item>
+    <Item>
+        <TextId>1207</TextId>
+        <Text>Interior 4-bar</Text>
+    </Item>
+</Element>

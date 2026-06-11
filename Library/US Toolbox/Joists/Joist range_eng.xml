@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Joist range.pyp" />
+    <Item>
+        <TextId>5</TextId>
+        <Text>Placemeent</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>6</TextId>
+        <Text>Flange</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>7</TextId>
+        <Text>Web</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>8</TextId>
+        <Text>Main input</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>11</TextId>
+        <Text>Bottom flange</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>12</TextId>
+        <Text>Format properties</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>13</TextId>
+        <Text>Format props</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>26</TextId>
+        <Text>Joist rotation</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>27</TextId>
+        <Text>Joist spacining</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>28</TextId>
+        <Text>Placement line 1</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>29</TextId>
+        <Text>Placement line 2</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>30</TextId>
+        <Text>Width</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>31</TextId>
+        <Text>Thickness</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>32</TextId>
+        <Text>Bottom cord holdback</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>33</TextId>
+        <Text>Joist depth</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>34</TextId>
+        <Text>Max top spacing</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>35</TextId>
+        <Text>Web holdback</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>36</TextId>
+        <Text>Placement line 1</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>37</TextId>
+        <Text>Placement line 2</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>38</TextId>
+        <Text>Joist spacing</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>39</TextId>
+        <Text>Distance before first joist</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>41</TextId>
+        <Text>Joist spacing along</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>42</TextId>
+        <Text>Joist rotation</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>43</TextId>
+        <Text>Rotation angle</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>44</TextId>
+        <Text>horizontal</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>45</TextId>
+        <Text>Placing line 1</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>46</TextId>
+        <Text>Placement line 1</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>47</TextId>
+        <Text>User defined</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

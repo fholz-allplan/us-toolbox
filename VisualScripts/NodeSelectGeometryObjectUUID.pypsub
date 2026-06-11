@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <LanguageFile>.\ObjectAccess</LanguageFile>
+    <Script>
+        <Name>.\NodeSelectGeometryObjectUUID.py</Name>
+        <Uuid>cepdfwrtvvcpswbdbvttpaqueaysuees</Uuid>
+        <Title>Select a geometry object</Title>
+        <TextId>1221</TextId>
+        <Version>1.0</Version>
+        <Interactor>True</Interactor>
+    </Script>
+    <Page>
+        <Name>__OUT_WITH_CONTROL__</Name>
+        <Parameter>
+            <Name>AssociativeObject</Name>
+            <Text>Object filter</Text>
+            <TextId>1230</TextId>
+            <Value>True</Value>
+            <ValueType>CheckBox</ValueType>
+            <VisibleAttributeShown>False</VisibleAttributeShown>
+            <Visible>False</Visible>
+        </Parameter>
+        <Parameter>
+            <Name>ObjectCount</Name>
+            <Text>Number of objects to select (0=undefined)</Text>
+            <TextId>1229</TextId>
+            <Value>0</Value>
+            <ValueType>Integer</ValueType>
+            <Visible>False</Visible>
+            <VisibleAttributeShown>False</VisibleAttributeShown>
+        </Parameter>
+        <Parameter>
+            <Name>Row</Name>
+            <Text> </Text>
+            <TextId>1223</TextId>
+            <ValueType>Row</ValueType>
+            <Parameter>
+                <Name>Reset</Name>
+                <Text>Start</Text>
+                <TextId>1225</TextId>
+                <EventId>1000</EventId>
+                <ValueType>Button</ValueType>
+            </Parameter>
+        </Parameter>
+        <Parameter>
+            <Name>ObjectListGroup</Name>
+            <ValueType>ListGroup</ValueType>
+
+            <Parameter>
+                <Name>ObjectType</Name>
+                <Text>Object type</Text>
+                <TextId>1227</TextId>
+                <Value>[_]</Value>
+                <ValueType>list{String}</ValueType>
+                <Enable>False</Enable>
+            </Parameter>
+            <Parameter>
+                <Name>ShowObject</Name>
+                <Text>Show the object</Text>
+                <TextId>1222</TextId>
+                <Value>[_]</Value>
+                <ValueType>list{CheckBox}</ValueType>
+            </Parameter>
+            <Parameter>
+                <Name>Row1</Name>
+                <Text></Text>
+                <ValueType>Row</ValueType>
+                <Parameter>
+                    <Name>Object</Name>
+                    <Text>Selected Object</Text>
+                    <TextId>1224</TextId>
+                    <Value>[_]</Value>
+                    <ValueType>list{$GeometryObject}</ValueType>
+                    <Visible>ShowObject[$list_row]</Visible>
+                    <Enable>False</Enable>
+                </Parameter>
+            </Parameter>
+        </Parameter>		
+        <Parameter>
+            <Name>AssociativeObjectUUID</Name>
+            <Value>[_]</Value>
+            <ValueType>list{String}</ValueType>
+        </Parameter>
+    </Page>
+    <Page>
+        <Name>__OUT__</Name>
+    </Page>
+    <Page>
+        <Name>__HiddenPage__</Name>
+        <Parameter>
+            <Name>CreateModelObjects</Name>
+            <Value>False</Value>
+            <ValueType>CheckBox</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>CreateModelPreviewObjects</Name>
+            <Value>True</Value>
+            <ValueType>CheckBox</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>DisplayText</Name>
+            <Value>Select the object {1226}</Value>
+            <ValueType>DisplayText</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>Executed</Name>
+            <Value>False</Value>
+            <ValueType>CheckBox</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>UseModelGeometry</Name>
+            <Value>[_]</Value>
+            <ValueType>list{CheckBox}</ValueType>
+        </Parameter>
+    </Page>
+</Element>

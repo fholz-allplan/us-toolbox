@@ -1,0 +1,63 @@
+<Parameter>
+  <Name>Expander#</Name>
+  <Text>Hole #</Text>
+  <ValueType>Expander</ValueType>
+  <Visible>HolesCount >= #</Visible>
+  
+  <Parameter>
+    <Name>HoleType</Name>
+    <Text>Hole type</Text>
+    <Value>Round</Value>
+    <ValueList>Round|Rectangular</ValueList>
+    <ValueType>StringComboBox</ValueType>
+  </Parameter>
+  
+  <Parameter>
+    <Name>HoleDiameter</Name>
+    <Text>Hole diameter</Text>
+    <Value>0.0</Value>
+    <ValueType>Length</ValueType>
+    <MinValue>0.</MinValue>
+    <Visible>HoleType# == "Round"</Visible>
+  </Parameter>
+  
+  <Parameter>
+    <Name>HoleWidth</Name>
+    <Text>Hole width</Text>
+    <Value>0.0</Value>
+    <ValueType>Length</ValueType>
+    <MinValue>0.</MinValue>
+    <Visible>HoleType# == "Rectangular"</Visible>
+  </Parameter>
+  <Parameter>
+    <Name>HoleHeight</Name>
+    <Text>Hole height</Text>
+    <Value>0.0</Value>
+    <ValueType>Length</ValueType>
+    <MinValue>0.</MinValue>
+    <Visible>HoleType# == "Rectangular"</Visible>
+  </Parameter>
+
+  <Parameter>
+    <Name>HoleUp</Name>
+    <Text>Hole up</Text>
+    <Value>457.2</Value>
+    <ValueType>Length</ValueType>
+  </Parameter>
+
+  <Parameter>
+    <Name>HoleOffsetHorizontal</Name>
+    <Text>Hole offset horizontal</Text>
+    <Value>0.0</Value>
+    <ValueType>Length</ValueType>
+  </Parameter>
+
+  <Parameter>
+    <Name>HoleLocation</Name>
+    <Text>Hole location</Text>
+    <Value>Front</Value>
+    <ValueList>Front|Back|Left|Right</ValueList>
+    <ValueType>StringComboBox</ValueType>
+  </Parameter>
+
+</Parameter>

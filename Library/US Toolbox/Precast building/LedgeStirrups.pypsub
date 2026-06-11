@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+  <LanguageFile>translation</LanguageFile>
+  <Script>
+      <Name></Name>
+      <GeometryExpand>0</GeometryExpand>
+      <Title>Ledge stirrups</Title>
+      <Version>1.0</Version>
+      <ReadLastInput>False</ReadLastInput>
+  </Script>
+	 <Page>
+    <Name>Page2</Name>
+    <Text>Ledge Stirrups</Text>
+
+    <Parameter>
+      <Name>Expander2</Name>
+      <Text>Reinforcement</Text>
+      <ValueType>Expander</ValueType>
+
+      <Parameter>
+        <Name>ConcreteGradeLedge</Name>
+        <Text>Concrete grade</Text>
+        <Value>4</Value>
+        <ValueType>ReinfConcreteGrade</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>SteelGradeLedge</Name>
+        <Text>Steel grade</Text>
+        <Value>4</Value>
+        <ValueType>ReinfSteelGrade</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>DiameterLedge</Name>
+        <Text>Bar diameter</Text>
+        <Value>10.0</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>BendingRollerLedge</Name>
+        <Text>Bending roller</Text>
+        <Value>4.0</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>HookLengthLedge</Name>
+        <Text>Hook length</Text>
+        <Value>0.</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>TwoStirrupsConnectionTypeRow</Name>
+        <Text>Connection type at 2 ledge location</Text>
+        <ValueType>Row</ValueType>
+        <Parameter>
+          <Name>TwoStirrupsConnectionType</Name>
+          <Value>0</Value>
+          <ValueList>0|1</ValueList>
+          <ValueList2>separate_stirrups.png|single_stirrup.png</ValueList2>
+          <ValueType>PictureButtonList</ValueType>
+        </Parameter>
+      </Parameter>
+      <Parameter>
+        <Name>OffsetByLengthLedge</Name>
+        <Text>Offset at 2 ledge location</Text>
+        <Value>0.</Value>
+        <ValueType>Length</ValueType>
+        <Visible>TwoStirrupsConnectionType == 0</Visible>>
+      </Parameter>
+
+      <Parameter>
+        <Name>Separator1</Name>
+        <ValueType>Separator</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>UseDifferentCoverLedge</Name>
+        <Text>Use different concrete cover</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverLeftLedge</Name>
+        <Text>Concrete cover left</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCoverLedge == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverRightLedge</Name>
+        <Text>Concrete cover right</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCoverLedge == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverTopLedge</Name>
+        <Text>Concrete cover top</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCoverLedge == False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>ConcreteCoverBottomLedge</Name>
+        <Text>Concrete cover bottom</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Visible>UseDifferentCoverLedge == False</Visible>
+      </Parameter>
+
+      <Parameter>
+        <Name>Separator2</Name>
+        <ValueType>Separator</ValueType>
+      </Parameter>
+      
+      <Parameter>
+        <Name>StirrupTypeLedge</Name>
+        <Text>Stirrup type</Text>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Parameter>
+          <Name>RadioButton1</Name>
+          <Text>Normal</Text>
+          <Value>0</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+          <Name>RadioButton2</Name>
+          <Text>Column</Text>
+          <Value>1</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+          <Name>RadioButton3</Name>
+          <Text>Torsion</Text>
+          <Value>2</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+          <Name>RadioButton4</Name>
+          <Text>Open stirrup (up)</Text>
+          <Value>3</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+          <Name>RadioButton5</Name>
+          <Text>Open stirrup (down)</Text>
+          <Value>4</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+      </Parameter>
+    </Parameter>
+    <Parameter>
+      <Name>Expander3</Name>
+      <Text>Area 1</Text>
+      <ValueType>Expander</ValueType>
+
+
+      <Parameter>
+        <Name>ConcreteCoverStartLedge</Name>
+        <Text>Concrete cover start</Text>
+        <Value>50.8</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>LedgePlaceArea1</Name>
+        <Text>Area 1</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>LengthArea1Ledge</Name>
+        <Text>Length</Text>
+        <Value>406.4</Value>
+        <ValueType>Length</ValueType>
+        <Enable>LedgePlaceArea1 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>SpacingArea1Ledge</Name>
+        <Text>Spacing</Text>
+        <Value>76.2</Value>
+        <ValueType>Length</ValueType>
+        <Enable>LedgePlaceArea1 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>DiameterArea1Ledge</Name>
+        <Text>Bar diameter</Text>
+        <Value>8.0</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+        <Enable>LedgePlaceArea1 == True</Enable>
+      </Parameter>
+      #include PrecastBeamConcreteCover.incpyp;1
+    </Parameter>
+
+    <Parameter>
+      <Name>Expander4</Name>
+      <Text>Area 2</Text>
+      <ValueType>Expander</ValueType>
+
+
+      <Parameter>
+        <Name>LedgePlaceArea2</Name>
+        <Text>Area 2</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>LengthArea2Ledge</Name>
+        <Text>Length</Text>
+        <Value>406.4</Value>
+        <ValueType>Length</ValueType>
+        <Enable>LedgePlaceArea2 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>SpacingArea2Ledge</Name>
+        <Text>Spacing</Text>
+        <Value>152.4</Value>
+        <ValueType>Length</ValueType>
+        <Enable>LedgePlaceArea2 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>DiameterArea2Ledge</Name>
+        <Text>Bar diameter</Text>
+        <Value>8.0</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+        <Enable>LedgePlaceArea2 == True</Enable>
+      </Parameter>
+      #include PrecastBeamConcreteCover.incpyp;2
+    </Parameter>
+
+    <Parameter>
+      <Name>Expander5</Name>
+      <Text>Area 3</Text>
+      <ValueType>Expander</ValueType>
+
+
+      <Parameter>
+        <Name>LedgePlaceArea3</Name>
+        <Text>Area 3</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>SpacingArea3Ledge</Name>
+        <Text>Spacing</Text>
+        <Value>254.0</Value>
+        <ValueType>Length</ValueType>
+        <Enable>LedgePlaceArea3 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>DiameterArea3Ledge</Name>
+        <Text>Bar diameter</Text>
+        <Value>8.0</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+        <Enable>LedgePlaceArea3 == True</Enable>
+      </Parameter>
+      #include PrecastBeamConcreteCover.incpyp;3
+    </Parameter>
+
+
+    <Parameter>
+      <Name>Expander6</Name>
+      <Text>Area 4</Text>
+      <ValueType>Expander</ValueType>
+
+
+      <Parameter>
+        <Name>SameAsLeftEndLedge</Name>
+        <Text>Same as left end</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>LedgePlaceArea4</Name>
+        <Text>Area 4</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+        <Enable>SameAsLeftEndLedge == False</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>LengthArea4Ledge</Name>
+        <Text>Length</Text>
+        <Value>406.4</Value>
+        <ValueType>Length</ValueType>
+        <Enable>SameAsLeftEndLedge == False and LedgePlaceArea4 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>SpacingArea4Ledge</Name>
+        <Text>Spacing</Text>
+        <Value>152.4</Value>
+        <ValueType>Length</ValueType>
+        <Enable>SameAsLeftEndLedge == False and LedgePlaceArea4 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>DiameterArea4Ledge</Name>
+        <Text>Bar diameter</Text>
+        <Value>8.0</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+        <Enable>SameAsLeftEndLedge == False and LedgePlaceArea4 == True</Enable>
+      </Parameter>
+      #include PrecastBeamConcreteCover.incpyp;4
+    </Parameter>
+
+    <Parameter>
+      <Name>Expander7</Name>
+      <Text>Area 5</Text>
+      <ValueType>Expander</ValueType>
+
+
+      <Parameter>
+        <Name>ConcreteCoverEndLedge</Name>
+        <Text>Concrete cover end</Text>
+        <Value>50.8</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+        <Enable>SameAsLeftEndLedge == False</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>LedgePlaceArea5</Name>
+        <Text>Area 5</Text>
+        <Value>True</Value>
+        <ValueType>CheckBox</ValueType>
+        <Enable>SameAsLeftEndLedge == False</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>LengthArea5Ledge</Name>
+        <Text>Length</Text>
+        <Value>406.4</Value>
+        <ValueType>Length</ValueType>
+        <Enable>SameAsLeftEndLedge == False and LedgePlaceArea5 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>SpacingArea5Ledge</Name>
+        <Text>Spacing</Text>
+        <Value>76.2</Value>
+        <ValueType>Length</ValueType>
+        <Enable>SameAsLeftEndLedge == False and LedgePlaceArea5 == True</Enable>
+      </Parameter>
+      <Parameter>
+        <Name>DiameterArea5Ledge</Name>
+        <Text>Bar diameter</Text>
+        <Value>8.0</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+        <Enable>SameAsLeftEndLedge == False and LedgePlaceArea5 == True</Enable>
+      </Parameter>
+      #include PrecastBeamConcreteCover.incpyp;5
+    </Parameter>
+  </Page>
+</Element>

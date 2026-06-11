@@ -1,0 +1,80 @@
+<Element>
+    <StringTable>String table</StringTable>
+
+    <Item>
+        <TextId>1000</TextId>
+        <Text>Trench</Text>
+    </Item>
+    <Item>
+        <TextId>1001</TextId>
+        <Text>Placement</Text>
+    </Item>
+    <Item>
+        <TextId>1002</TextId>
+        <Text>Support</Text>
+    </Item>
+    <Item>
+        <TextId>1003</TextId>
+        <Text>First time user?</Text>
+    </Item>
+    <Item>
+        <TextId>1004</TextId>
+        <Text>Tutorial video</Text>
+    </Item>
+    <Item>
+        <TextId>1005</TextId>
+        <Text>Got some ideas?</Text>
+    </Item>
+    <Item>
+        <TextId>1006</TextId>
+        <Text>Suggestion box</Text>
+    </Item>
+    <Item>
+        <TextId>1007</TextId>
+        <Text>Create PythonPart</Text>
+    </Item>
+    <Item>
+        <TextId>1008</TextId>
+        <Text>Placement line</Text>
+    </Item>
+    <Item>
+        <TextId>1009</TextId>
+        <Text>Points</Text>
+    </Item>
+    <Item>
+        <TextId>1010</TextId>
+        <Text>Enter</Text>
+    </Item>
+    <Item>
+        <TextId>1011</TextId>
+        <Text>Select</Text>
+    </Item>
+    <Item>
+        <TextId>1012</TextId>
+        <Text> </Text>
+    </Item>
+    <Item>
+        <TextId>1013</TextId>
+        <Text>Save placement line</Text>
+    </Item>
+    <Item>
+        <TextId>1014</TextId>
+        <Text>Cross-section</Text>
+    </Item>
+    <Item>
+        <TextId>1015</TextId>
+        <Text>Number of coordinates</Text>
+    </Item>
+    <Item>
+        <TextId>1016</TextId>
+        <Text>Cross section</Text>
+    </Item>
+    <Item>
+        <TextId>1017</TextId>
+        <Text>Default values</Text>
+    </Item>
+    <Item>
+        <TextId>1018</TextId>
+        <Text>Refresh palette</Text>
+    </Item>
+</Element>

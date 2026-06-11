@@ -1,0 +1,46 @@
+<Parameter>
+  <Name>ConcreteCoverLeft</Name>
+  <Text>Concrete cover - left</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCover == True</Visible>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverRight</Name>
+  <Text>Concrete cover - right</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCover == True</Visible>
+</Parameter><Parameter>
+  <Name>ConcreteCoverFront</Name>
+  <Text>Concrete cover - front</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCover == True</Visible>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverBack</Name>
+  <Text>Concrete cover - back</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCover == True</Visible>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverTop</Name>
+  <Text>Concrete cover - top</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCover == True</Visible>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverBottom</Name>
+  <Text>Concrete cover - bottom</Text>
+  <Value>25.4</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+  <Visible>UseDifferentCover == True</Visible>
+</Parameter>
+<Parameter>
+  <Name>Separator</Name>
+  <ValueType>Separator</ValueType>
+  <Visible>UseDifferentCover == True</Visible>
+</Parameter>

@@ -1,0 +1,144 @@
+<Element>
+    <StringTable>String table</StringTable>
+
+    <Item>
+        <TextId>1000</TextId>
+        <Text>Inlet</Text>
+    </Item>
+    <Item>
+        <TextId>1001</TextId>
+        <Text>Support</Text>
+    </Item>
+    <Item>
+        <TextId>1002</TextId>
+        <Text>First time user?</Text>
+    </Item>
+    <Item>
+        <TextId>1003</TextId>
+        <Text>Tutorial video</Text>
+    </Item>
+    <Item>
+        <TextId>1004</TextId>
+        <Text>Got some ideas?</Text>
+    </Item>
+    <Item>
+        <TextId>1005</TextId>
+        <Text>Suggestion box</Text>
+    </Item>
+    <Item>
+        <TextId>1006</TextId>
+        <Text>Width</Text>
+    </Item>
+    <Item>
+        <TextId>1007</TextId>
+        <Text>Length</Text>
+    </Item>
+    <Item>
+        <TextId>1008</TextId>
+        <Text>Height</Text>
+    </Item>
+    <Item>
+        <TextId>1009</TextId>
+        <Text>Base thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1010</TextId>
+        <Text>Wall thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1011</TextId>
+        <Text>Ledge width</Text>
+    </Item>
+    <Item>
+        <TextId>1012</TextId>
+        <Text>Ledge depth</Text>
+    </Item>
+    <Item>
+        <TextId>1013</TextId>
+        <Text>Reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1014</TextId>
+        <Text>Lifter</Text>
+    </Item>
+    <Item>
+        <TextId>1015</TextId>
+        <Text>Edge distance</Text>
+    </Item>
+    <Item>
+        <TextId>1016</TextId>
+        <Text>Library location</Text>
+    </Item>
+    <Item>
+        <TextId>1017</TextId>
+        <Text>Include lifters</Text>
+    </Item>
+    <Item>
+        <TextId>1018</TextId>
+        <Text>Create PythonPart</Text>
+    </Item>
+    <Item>
+        <TextId>1019</TextId>
+        <Text>Holes</Text>
+    </Item>
+    <Item>
+        <TextId>1020</TextId>
+        <Text>Number of holes</Text>
+    </Item>
+    <Item>
+        <TextId>1021</TextId>
+        <Text>Concrete grade</Text>
+    </Item>
+    <Item>
+        <TextId>1022</TextId>
+        <Text>Steel grade</Text>
+    </Item>
+    <Item>
+        <TextId>1023</TextId>
+        <Text>Bending roller</Text>
+    </Item>
+    <Item>
+        <TextId>1024</TextId>
+        <Text>Cover to hole</Text>
+    </Item>
+    <Item>
+        <TextId>1025</TextId>
+        <Text>Minimul rebar segment size</Text>
+    </Item>
+    <Item>
+        <TextId>1026</TextId>
+        <Text>Circular reinf opening</Text>
+    </Item>
+    <Item>
+        <TextId>1027</TextId>
+        <Text>Slab</Text>
+    </Item>
+    <Item>
+        <TextId>1028</TextId>
+        <Text>Include slab reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1029</TextId>
+        <Text>Bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1030</TextId>
+        <Text>Spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1031</TextId>
+        <Text>Cover</Text>
+    </Item>
+    <Item>
+        <TextId>1032</TextId>
+        <Text>Wall</Text>
+    </Item>
+    <Item>
+        <TextId>1033</TextId>
+        <Text>Include wall reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1034</TextId>
+        <Text>Lap length</Text>
+    </Item>
+</Element>

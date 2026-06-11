@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Shape schedule.pyp" />
+    <Item>
+        <TextId>1</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>2</TextId>
+        <Text>Insertion point</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>3</TextId>
+        <Text>Grid settings</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>4</TextId>
+        <Text>Schedule settings</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>5</TextId>
+        <Text>Max columns</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>6</TextId>
+        <Text>Column width</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>8</TextId>
+        <Text>Ignore unidentified shape</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>9</TextId>
+        <Text>Unidentified shape</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>10</TextId>
+        <Text>Row height</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

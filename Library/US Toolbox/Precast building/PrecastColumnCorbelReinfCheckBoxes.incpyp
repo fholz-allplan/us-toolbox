@@ -1,0 +1,32 @@
+<Parameter>
+  <Name>ReinfCheckBoxesExpander</Name>
+  <Text>Corbel #</Text>
+  <ValueType>Expander</ValueType>
+  <Visible>UseDifferentReinforcementSettings == True and CorbelChecked# == True</Visible>
+
+  <Parameter>
+    <Name>MainReinforcementCheckbox</Name>
+    <Text>Main reinforcement</Text>
+    <Value>True</Value>
+    <ValueType>CheckBox</ValueType>
+  </Parameter>
+  <Parameter>
+    <Name>WebLoopsHorizontalCheckbox</Name>
+    <Text>Web loops - horizontal</Text>
+    <Value>True</Value>
+    <ValueType>CheckBox</ValueType>
+  </Parameter>
+  <Parameter>
+    <Name>ErectionBarsVerticalCheckbox</Name>
+    <Text>Erection bars - vertical</Text>
+    <Value>True</Value>
+    <ValueType>CheckBox</ValueType>
+  </Parameter>
+  <Parameter>
+    <Name>ErectionBarsVerticalCantileverCheckbox</Name>
+    <Text>Erection bars - vertical in cantilever direction</Text>
+    <Value>True</Value>
+    <ValueType>CheckBox</ValueType>
+  </Parameter>
+  
+</Parameter>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+  <LanguageFile>translation</LanguageFile>
+  <Script>
+      <Name></Name>
+      <GeometryExpand>0</GeometryExpand>
+      <Title>Long rebar</Title>
+      <Version>1.0</Version>
+      <ReadLastInput>False</ReadLastInput>
+  </Script>
+	<Page>
+		<Name>LongitudinalRebarPage</Name>
+		<Text>Longitudinal Rebar</Text>
+
+		<Parameter>
+		  <Name>Picture1</Name>
+		  <Value></Value>
+		  <Orientation>Left</Orientation>
+		  <ValueType>Picture</ValueType>
+		</Parameter>
+
+		<Parameter>
+		  <Name>RebarsCount</Name>
+		  <Text>Number of rebars</Text>
+		  <Value>0</Value>
+		  <MinValue>0</MinValue>
+		  <MaxValue>10</MaxValue>
+		  <ValueType>Integer</ValueType>
+		</Parameter>
+		<Parameter>
+		  <Name>IsDefault</Name>
+		  <Text>My checkbox</Text>
+		  <Value>True</Value>
+		  <ValueType>CheckBox</ValueType>
+		  <Visible>False</Visible>
+		</Parameter>
+		<Parameter>
+		  <Name>RebarMinOffset</Name>
+		  <Text>Min C,D distance</Text>
+		  <Value>50.8</Value>
+		  <MinValue>0</MinValue>
+		  <!--<MaxValue>BeamLength/2</MaxValue>-->
+		  <ValueType>Length</ValueType>
+		</Parameter>
+		#include PrecastBeamLongRebarCount.incpyp;1-10
+	</Page>
+</Element>

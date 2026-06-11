@@ -1,0 +1,380 @@
+<Element>
+    <StringTable>String table</StringTable>
+
+    <Item>
+        <TextId>1000</TextId>
+        <Text>Manhole</Text>
+    </Item>
+    <Item>
+        <TextId>1001</TextId>
+        <Text>Geometry</Text>
+    </Item>
+    <Item>
+        <TextId>1002</TextId>
+        <Text>Support</Text>
+    </Item>
+    <Item>
+        <TextId>1003</TextId>
+        <Text>First time user?</Text>
+    </Item>
+    <Item>
+        <TextId>1004</TextId>
+        <Text>Tutorial video</Text>
+    </Item>
+    <Item>
+        <TextId>1005</TextId>
+        <Text>Got some ideas?</Text>
+    </Item>
+    <Item>
+        <TextId>1006</TextId>
+        <Text>Suggestion box</Text>
+    </Item>
+    <Item>
+        <TextId>1007</TextId>
+        <Text>Create as</Text>
+    </Item>
+    <Item>
+        <TextId>1008</TextId>
+        <Text>3D elements</Text>
+    </Item>
+    <Item>
+        <TextId>1009</TextId>
+        <Text>PythonPart</Text>
+    </Item>
+    <Item>
+        <TextId>1010</TextId>
+        <Text>Lower diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1011</TextId>
+        <Text>Upper diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1012</TextId>
+        <Text>Wall thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1013</TextId>
+        <Text>Height split</Text>
+    </Item>
+    <Item>
+        <TextId>1014</TextId>
+        <Text>Total height</Text>
+    </Item>
+    <Item>
+        <TextId>1015</TextId>
+        <Text>Foundation</Text>
+    </Item>
+    <Item>
+        <TextId>1016</TextId>
+        <Text>Slab height</Text>
+    </Item>
+    <Item>
+        <TextId>1017</TextId>
+        <Text>Slab extension</Text>
+    </Item>
+    <Item>
+        <TextId>1018</TextId>
+        <Text>Cone</Text>
+    </Item>
+    <Item>
+        <TextId>1019</TextId>
+        <Text>Cone type</Text>
+    </Item>
+    <Item>
+        <TextId>1020</TextId>
+        <Text>Lip height</Text>
+    </Item>
+    <Item>
+        <TextId>1021</TextId>
+        <Text>Rings</Text>
+    </Item>
+    <Item>
+        <TextId>1022</TextId>
+        <Text>Ring height</Text>
+    </Item>
+    <Item>
+        <TextId>1023</TextId>
+        <Text>Ring count</Text>
+    </Item>
+    <Item>
+        <TextId>1024</TextId>
+        <Text>Joints</Text>
+    </Item>
+    <Item>
+        <TextId>1025</TextId>
+        <Text>Joint type</Text>
+    </Item>
+    <Item>
+        <TextId>1026</TextId>
+        <Text>Depth</Text>
+    </Item>
+    <Item>
+        <TextId>1027</TextId>
+        <Text>Length</Text>
+    </Item>
+    <Item>
+        <TextId>1028</TextId>
+        <Text>Slope</Text>
+    </Item>
+    <Item>
+        <TextId>1029</TextId>
+        <Text>Circular holes</Text>
+    </Item>
+    <Item>
+        <TextId>1030</TextId>
+        <Text>Holes count</Text>
+    </Item>
+    <Item>
+        <TextId>1031</TextId>
+        <Text> </Text>
+    </Item>
+    <Item>
+        <TextId>1032</TextId>
+        <Text>Holes Data</Text>
+    </Item>
+    <Item>
+        <TextId>1033</TextId>
+        <Text>Rectangular holes</Text>
+    </Item>
+    <Item>
+        <TextId>1034</TextId>
+        <Text>Reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1035</TextId>
+        <Text>Create Reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1036</TextId>
+        <Text>Concrete grade</Text>
+    </Item>
+    <Item>
+        <TextId>1037</TextId>
+        <Text>Reinforcement mode</Text>
+    </Item>
+    <Item>
+        <TextId>1038</TextId>
+        <Text>Reinforcement bars</Text>
+    </Item>
+    <Item>
+        <TextId>1039</TextId>
+        <Text>Mesh</Text>
+    </Item>
+    <Item>
+        <TextId>1040</TextId>
+        <Text>Reinforcement mesh group</Text>
+    </Item>
+    <Item>
+        <TextId>1041</TextId>
+        <Text>Reinforcement mesh type</Text>
+    </Item>
+    <Item>
+        <TextId>1042</TextId>
+        <Text>Mesh Bending Direction</Text>
+    </Item>
+    <Item>
+        <TextId>1043</TextId>
+        <Text>Reinforcement steel grade</Text>
+    </Item>
+    <Item>
+        <TextId>1044</TextId>
+        <Text>Cylinder reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1045</TextId>
+        <Text>Vertical bar diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1046</TextId>
+        <Text>Vertical bar distance</Text>
+    </Item>
+    <Item>
+        <TextId>1047</TextId>
+        <Text>Horizontal bar diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1048</TextId>
+        <Text>Overlapping length</Text>
+    </Item>
+    <Item>
+        <TextId>1049</TextId>
+        <Text>Horizontal bar distance</Text>
+    </Item>
+    <Item>
+        <TextId>1050</TextId>
+        <Text>Interior side cover</Text>
+    </Item>
+    <Item>
+        <TextId>1051</TextId>
+        <Text>Bar cover at start</Text>
+    </Item>
+    <Item>
+        <TextId>1052</TextId>
+        <Text>Bar cover at end</Text>
+    </Item>
+    <Item>
+        <TextId>1053</TextId>
+        <Text>Placement cover at bot</Text>
+    </Item>
+    <Item>
+        <TextId>1054</TextId>
+        <Text>Placement cover at top</Text>
+    </Item>
+    <Item>
+        <TextId>1055</TextId>
+        <Text>Foundation reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1056</TextId>
+        <Text>Bar diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1057</TextId>
+        <Text>Bar distance</Text>
+    </Item>
+    <Item>
+        <TextId>1058</TextId>
+        <Text>Start/end bar cover</Text>
+    </Item>
+    <Item>
+        <TextId>1059</TextId>
+        <Text>Cover for placement</Text>
+    </Item>
+    <Item>
+        <TextId>1060</TextId>
+        <Text>Foundation mesh reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1061</TextId>
+        <Text>Foundation mesh group</Text>
+    </Item>
+    <Item>
+        <TextId>1062</TextId>
+        <Text>Foundation mesh type</Text>
+    </Item>
+    <Item>
+        <TextId>1063</TextId>
+        <Text>Holes</Text>
+    </Item>
+    <Item>
+        <TextId>1064</TextId>
+        <Text>Holes cover</Text>
+    </Item>
+    <Item>
+        <TextId>1065</TextId>
+        <Text>Style</Text>
+    </Item>
+    <Item>
+        <TextId>1066</TextId>
+        <Text>Layer</Text>
+    </Item>
+    <Item>
+        <TextId>1067</TextId>
+        <Text>Pen</Text>
+    </Item>
+    <Item>
+        <TextId>1068</TextId>
+        <Text>Pen by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1069</TextId>
+        <Text>Linetype</Text>
+    </Item>
+    <Item>
+        <TextId>1070</TextId>
+        <Text>Linetype by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1071</TextId>
+        <Text>Color</Text>
+    </Item>
+    <Item>
+        <TextId>1072</TextId>
+        <Text>Color by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1073</TextId>
+        <Text>Use global settings for pen, linetype, color</Text>
+    </Item>
+    <Item>
+        <TextId>1074</TextId>
+        <Text>Construction line</Text>
+    </Item>
+    <Item>
+        <TextId>1075</TextId>
+        <Text>Views</Text>
+    </Item>
+    <Item>
+        <TextId>1076</TextId>
+        <Text>Sections</Text>
+    </Item>
+    <Item>
+        <TextId>1077</TextId>
+        <Text>Create sections</Text>
+    </Item>
+    <Item>
+        <TextId>1078</TextId>
+        <Text>View base point x/y</Text>
+    </Item>
+    <Item>
+        <TextId>1079</TextId>
+        <Text>View base point x/y </Text>
+    </Item>
+    <Item>
+        <TextId>1080</TextId>
+        <Text>View offset vector</Text>
+    </Item>
+    <Item>
+        <TextId>1081</TextId>
+        <Text>Holes table</Text>
+    </Item>
+    <Item>
+        <TextId>1082</TextId>
+        <Text>Create table of holes</Text>
+    </Item>
+    <Item>
+        <TextId>1083</TextId>
+        <Text>Table name</Text>
+    </Item>
+    <Item>
+        <TextId>1084</TextId>
+        <Text>Table name font height</Text>
+    </Item>
+    <Item>
+        <TextId>1085</TextId>
+        <Text>Table header height</Text>
+    </Item>
+    <Item>
+        <TextId>1086</TextId>
+        <Text>Header font height</Text>
+    </Item>
+    <Item>
+        <TextId>1087</TextId>
+        <Text>Column names</Text>
+    </Item>
+    <Item>
+        <TextId>1088</TextId>
+        <Text>Column sizes</Text>
+    </Item>
+    <Item>
+        <TextId>1089</TextId>
+        <Text>Row height</Text>
+    </Item>
+    <Item>
+        <TextId>1090</TextId>
+        <Text>Row font height</Text>
+    </Item>
+    <Item>
+        <TextId>1091</TextId>
+        <Text>Padding</Text>
+    </Item>
+    <Item>
+        <TextId>1092</TextId>
+        <Text>Vertical alignment</Text>
+    </Item>
+    <Item>
+        <TextId>1093</TextId>
+        <Text>Horizontal alignment</Text>
+    </Item>
+</Element>

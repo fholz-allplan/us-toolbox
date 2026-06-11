@@ -1,0 +1,263 @@
+import csv
+import json
+import os
+import sys
+import tkinter as tk
+from tkinter import Button, E, Frame, IntVar, Label, Radiobutton, Text, W, ttk
+
+import NemAll_Python_Geometry as AllplanGeo
+
+# from .CrossFrameSections import (
+#     StructuralSteelAngle,
+#     StructuralSteelChannel,
+#     StructuralWideFlange,
+# )
+
+
+class CrossSectionFrame(Frame):
+    def __init__(self, master=None, is_rounded=False, detail_type=0):
+        Frame.__init__(self, master)
+        self.is_rounded = is_rounded
+        self.master.title("Select cross section")
+        self.master.grab_set()
+        self.master.minsize(300, 150)
+        self.setRootGrid()
+        self.loaded_data_dict = {}
+        self.keys_values = []
+        self.chosen_item_name = ""
+        self.data = ""
+        self.multiplier = 25.4
+
+        self.detail_type = IntVar()
+        self.detail_type.set(detail_type)
+
+        self.value_type = IntVar()
+        self.value_type.set(2)
+
+        self.basic_attr_keys = [
+            "W",
+            "A",
+            "ddet",
+            "bfdet",
+            "twdet",
+            "tfdet",
+            "kdet",
+            "k1",
+            "xb",
+            "yb",
+            "T",
+        ]
+        self.name_attr_keys = ["type", "nomenclature", "label"]
+        self.basic_attr_values = ()
+        self.name_attr_values = ()
+
+        self.insertion_point = AllplanGeo.Point3D()
+
+        self.createWidgets()
+        # self.master.protocol("WM_DELETE_WINDOW", lambda:self.saveAndQuit(tk.Event()))
+
+    def setRootGrid(self):
+        self.master.columnconfigure(0, weight=1)
+        self.master.rowconfigure(0, weight=1)
+        self.grid(sticky=W, pady=10)
+
+        self.columnconfigure(0, weight=1)
+        self.columnconfigure(1, weight=1)
+        self.rowconfigure(0, weight=1)
+        self.rowconfigure(1, weight=1)
+        self.rowconfigure(2, weight=1)
+        self.rowconfigure(3, weight=1)
+        self.rowconfigure(4, weight=1)
+        self.rowconfigure(5, weight=1)
+        self.rowconfigure(6, weight=1)
+        self.rowconfigure(7, weight=1)
+        self.rowconfigure(8, weight=1)
+        self.rowconfigure(9, weight=1)
+
+    def createWidgets(self):
+        self.createValueRadioButtonGroup()
+
+        separator = ttk.Separator(self, orient="horizontal")
+        separator.grid(column=0, columnspan=2, row=3, sticky=E + W)
+
+        # self.createTypeRadioButtonGroup()
+
+        self.createLabel("ChooseSize", "Choose size from list:", 8, 0)
+
+        self.section_combobox = ttk.Combobox(self, values=[""])
+        self.section_combobox.grid(column=1, row=8, padx=10, sticky=E)
+        self.section_combobox.current(0)
+
+        self.saveAndQuitButton = Button(
+            self, text="Save and quit", command=lambda: self.saveAndQuit(tk.Event())
+        )
+        self.saveAndQuitButton.bind("<Return>", self.saveAndQuit)
+        self.saveAndQuitButton.grid(column=0, columnspan=2, row=9, sticky=E + W, padx=10)
+
+    def createTypeRadioButtonGroup(self):
+        self.createRadioButton("typeRadiobutton1", "Angle", 0, 4, 0, self.detail_type)
+        self.createRadioButton("typeRadiobutton2", "Channel", 1, 5, 0, self.detail_type)
+        self.createRadioButton(
+            "typeRadiobutton3", "Wide Channel H Beam", 2, 6, 0, self.detail_type
+        )
+
+    def createValueRadioButtonGroup(self):
+        self.createRadioButton(
+            "valueRadiobutton1", "Imperial values", 0, 1, 0, self.value_type
+        )
+        self.createRadioButton(
+            "valueRadiobutton2", "Metric values", 1, 2, 0, self.value_type
+        )
+
+    def createRadioButton(self, buttonname, text, value, row, col, tracked_variable):
+        self.__dict__[buttonname] = Radiobutton(
+            self,
+            value=value,
+            text=text,
+            variable=tracked_variable,
+            command=self.radiobutton_changed_handler,
+        )
+        self.__dict__[buttonname].grid(column=col, row=row, sticky=W, padx=10)
+
+    def radiobutton_changed_handler(self):
+        self.loaded_data_dict = {}
+        self.keys_values = []
+        value_type = self.value_type.get()
+        self.load_file(self.detail_type.get(), value_type)
+
+        # if imperial values then multiply by 24.4 to convert to milimeters
+        self.multiplier = 25.4 if value_type == 0 else 1
+
+    def createLabel(self, name, text, row, col):
+        self.__dict__[name + "Label"] = Label(self, text=text)
+        self.__dict__[name + "Label"].grid(
+            column=col, row=row, sticky=W, padx=10, pady=20
+        )
+
+    def createText(self, name, col, row):
+        self.__dict__[name] = Text(self, width=20, height=1, wrap="none")
+        self.__dict__[name].grid(column=col, row=row)
+
+    def saveAndQuit(self, event):
+        def get_value(data, key):
+            try:
+                return data[key]
+            except KeyError:
+                return 0
+
+        try:
+            self.chosen_item_name = self.section_combobox.get()
+            loaded_data = self.loaded_data_dict[self.chosen_item_name]
+
+            data = {
+                self.keys_values[i]: self.convert_to_decimal(loaded_data[i])
+                for i in range(len(self.keys_values))
+            }
+
+            self.basic_attr_values = tuple(
+                [get_value(data, val) for i, val in enumerate(self.basic_attr_keys)]
+            )
+            self.name_attr_values = (
+                self.chosen_item_name[0],
+                self.chosen_item_name,
+                self.chosen_item_name,
+            )
+
+            detail_type = self.detail_type.get()
+
+            # TODO with this line all separate occurrences of multiplier can be removed
+            data["multiplier"] = self.multiplier
+
+            if detail_type == 0:
+                d, bw, t = self.chosen_item_name.split("x")
+                data["d"] = self.convert_to_decimal(d[1:])
+                data["bw"] = self.convert_to_decimal(bw)
+                data["t"] = self.convert_to_decimal(t)
+                self.data = json.dumps(data, separators=(",", ":"))
+            elif detail_type == 1:
+                self.data = json.dumps(data, separators=(",", ":"))
+            elif detail_type == 2:
+                self.data = json.dumps(data, separators=(",", ":"))
+
+            # if section:
+            #     self.saved_poly = section.create_poly(self.is_rounded)
+            #     self.insertion_point = section.insertion_point
+
+            self.quit()
+        except KeyError:
+            print("\nUnexpected error:", sys.exc_info()[0])
+            raise
+
+    # return messagebox.showwarning("Warning", "Wrong input %s!" % (info))
+
+    def convert_to_decimal(self, str_number):
+        if len(str_number.split("/")) == 1:
+            return float(str_number)
+        else:
+            if " " in str_number.strip():
+                integer_part, decimal_part = list(filter(None, str_number.split(" ")))
+                numerator, denominator = decimal_part.split("/")
+            else:
+                integer_part = 0
+                numerator, denominator = str_number.split("/")
+
+            return float(numerator) / float(denominator) + float(integer_part)
+
+    def load_file(self, detail_type, value_type):
+        path_to_file = (
+            os.path.dirname(os.path.abspath(__file__))
+            + "\\"
+            + self.define_file(detail_type, value_type)
+        )
+        values_dict = {}
+        keys_values = []
+
+        try:
+            with open(path_to_file) as csv_file:
+                csv_reader = csv.reader(csv_file, delimiter=",")
+                line_count = 0
+                for row in csv_reader:
+                    if line_count == 0:
+                        line_count += 1
+                        keys_values = row
+                    else:
+                        line_count += 1
+                        item_size = self.create_item_dict(keys_values, row)
+                        values_dict[row[0]] = item_size
+
+                self.loaded_data_dict = values_dict
+                del keys_values[0]
+                self.keys_values = keys_values
+                self.update_combobox(values_dict)
+        except IOError as err:
+            print(err)
+            print(err.args)
+            print(err.filename)
+
+    def define_file(self, detail_type, value_type):
+        file_names_dict = {
+            0: {
+                0: "imperial_L_type.csv",
+                1: "imperial_C_type.csv",
+                2: "imperial_W_type.csv",
+            },
+            1: {0: "metric_L_type.csv", 1: "metric_C_type.csv", 2: "metric_W_type.csv"},
+        }
+
+        try:
+            return file_names_dict[value_type][detail_type]
+        except KeyError:
+            return ""
+
+    def update_combobox(self, values_dict):
+        combobox_values = list(values_dict.keys())
+        self.section_combobox["values"] = combobox_values
+        self.section_combobox.current(0)
+
+    def create_item_dict(self, keys, values):
+        item_dict = []
+        for i, value in enumerate(values):
+            if i != 0:
+                item_dict.append(value)
+
+        return item_dict

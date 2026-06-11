@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+  <LanguageFile>translation</LanguageFile>
+	<Script>
+		<Name></Name>
+		<GeometryExpand>0</GeometryExpand>
+		<Title>Column head</Title>
+		<Version>1.0</Version>
+		<ReadLastInput>False</ReadLastInput>
+	</Script>
+  <Page>
+    <Name>PrecastColumnHead</Name>
+    <Text>Column head - geometry</Text>
+    <Parameter>
+      <Name>Expander1</Name>
+      <Text>General settings</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Parameter>
+        <Name>HeightHead</Name>
+        <Text>Height</Text>
+        <Value>254</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>ColumnHeadType</Name>
+        <Text>Column head - type:</Text>
+        <Value>Facade</Value>
+        <ValueList>Facade|Girder|Niche|Fork</ValueList>
+        <ValueType>StringComboBox</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>IncludeHaunch</Name>
+        <Text>Include haunch:</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>AngleZ</Name>
+        <Text>Rotation on Z-axis:</Text>
+        <Value>0</Value>
+        <ValueList>0|90|180|270</ValueList>
+        <ValueType>AngleComboBox</ValueType>
+      </Parameter>
+    </Parameter>
+    
+    <!--Haunch-->
+    <Parameter>
+      <Name>Expander0</Name>
+      <Visible>IncludeHaunch == True</Visible>
+      <Text>Haunch</Text>
+      <Value>False</Value>
+      <ValueType>Expander</ValueType>
+      <Parameter>
+        <Name>HaunchHeight</Name>
+        <Text>Height</Text>
+        <Value>254</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>HaunchWidth</Name>
+        <Text>Width</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>HaunchLength</Name>
+        <Text>Length</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>HaunchBasisIsColumn</Name>
+        <Text>Basis of haunch = size of column?</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+      
+    </Parameter>
+    
+    <!--Facade-->
+    <Parameter>
+      <Name>Expander2</Name>
+      <Text>Facade</Text>
+      <Visible>ColumnHeadType == 'Facade'</Visible>
+      <ValueType>Expander</ValueType>
+      <Parameter>
+        <Name>OffsetHead</Name>
+        <Text>Offset value</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+    </Parameter>
+
+    <!--Girder-->
+    <Parameter>
+      <Name>Expander3</Name>
+      <Text>Girder</Text>
+      <Value>False</Value>
+      <Visible>ColumnHeadType == 'Girder'</Visible>
+      <ValueType>Expander</ValueType>
+      <Parameter>
+        <Name>HeightGirder1</Name>
+        <Text>Height - support 1</Text>
+        <Value>254</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>WidthGirder1</Name>
+        <Text>Width - support 1</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>GirderBothSided</Name>
+        <Text>On both sides</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>HeightGirder2</Name>
+        <Text>Height - support 2</Text>
+        <Value>254</Value>
+        <ValueType>Length</ValueType>
+        <Visible>GirderBothSided == True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>WidthGirder2</Name>
+        <Text>Width - support 2</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+        <Visible>GirderBothSided == True</Visible>
+      </Parameter>
+    </Parameter>
+    
+    <!--Niche-->
+    <Parameter>
+      <Name>Expander4</Name>
+      <Text>Niche</Text>
+      <Value>False</Value>
+      <Visible>ColumnHeadType == 'Niche'</Visible>
+      <ValueType>Expander</ValueType>
+
+      <Parameter>
+        <Name>HeightNiche1</Name>
+        <Text>Height - support 1</Text>
+        <Value>254</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>WidthNiche1</Name>
+        <Text>Width - support 1</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>DepthNiche1</Name>
+        <Text>Depth - support 1</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>NicheBothSided</Name>
+        <Text>On both sides</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>HeightNiche2</Name>
+        <Text>Height - support 2</Text>
+        <Value>254</Value>
+        <ValueType>Length</ValueType>
+        <Visible>NicheBothSided == True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>WidthNiche2</Name>
+        <Text>Width - support 2</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+        <Visible>NicheBothSided == True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>DepthNiche2</Name>
+        <Text>Depth - support 2</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+        <Visible>NicheBothSided == True</Visible>
+      </Parameter>
+    </Parameter>
+
+    <!--Fork-->
+    <Parameter>
+      <Name>Expander5</Name>
+      <Text>Fork</Text>
+      <Value>False</Value>
+      <Visible>ColumnHeadType == 'Fork'</Visible>
+      <ValueType>Expander</ValueType>
+      <Parameter>
+        <Name>HeightFork1</Name>
+        <Text>Height - support 1</Text>
+        <Value>254</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>WidthFork1</Name>
+        <Text>Width - support 1</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>ForkRightAngeled</Name>
+        <Text>Fork at right angles</Text>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>HeightFork2</Name>
+        <Text>Height - support 2</Text>
+        <Value>254</Value>
+        <ValueType>Length</ValueType>
+        <Visible>ForkRightAngeled == True</Visible>
+      </Parameter>
+      <Parameter>
+        <Name>WidthFork2</Name>
+        <Text>Width - support 2</Text>
+        <Value>50.8</Value>
+        <ValueType>Length</ValueType>
+        <Visible>ForkRightAngeled == True</Visible>
+      </Parameter>
+    </Parameter>
+    
+    <Parameter>
+      <Name>Separator8</Name>
+      <ValueType>Separator</ValueType>
+    </Parameter>
+    
+    <!--Reinforcement settings-->
+    <Parameter>
+      <Name>ReinfGeneralExpander</Name>
+      <Text>General reinforcement settings</Text>
+      <Value>True</Value>
+      <ValueType>Expander</ValueType>
+      <Parameter>
+        <Name>ReinfConcreteGrade</Name>
+        <Text>Concrete grade</Text>
+        <Value>-1</Value>
+        <ValueType>ReinfConcreteGrade</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>ReinfSteelGrade</Name>
+        <Text>Steel grade</Text>
+        <Value>-1</Value>
+        <ValueType>ReinfSteelGrade</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>ReinfBendingRoller</Name>
+        <Text>Bending roller</Text>
+        <Value>-1</Value>
+        <ValueType>ReinfBendingRoller</ValueType>
+        <Visible>True</Visible>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>StirrupsExpander</Name>
+      <Text>Stirrup settings</Text>
+      <Value>True</Value>
+      <ValueType>Expander</ValueType>
+      <Parameter>
+        <Name>StirrupDiameter</Name>
+        <Text>Bar diameter</Text>
+        <Value>-1</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>StirrupSpacing</Name>
+        <Text>Main spacing</Text>
+        <Value>101.6</Value>
+        <ValueType>Length</ValueType>
+        <MinValue>0</MinValue>
+      </Parameter>
+      <Parameter>
+        <Name>StirrupHookStartLength</Name>
+        <Text>Hook start - length</Text>
+        <Value>127</Value>
+        <ValueType>Length</ValueType>
+        <MinValue>0</MinValue>
+      </Parameter>
+      <Parameter>
+        <Name>StirrupHookStartAngle</Name>
+        <Text>Hook start - angle</Text>
+        <Value>0</Value>
+        <ValueType>Angle</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>StirrupHookEndLength</Name>
+        <Text>Hook end - length</Text>
+        <Value>127</Value>
+        <ValueType>Length</ValueType>
+        <MinValue>0</MinValue>
+      </Parameter>
+      <Parameter>
+        <Name>StirrupHookEndAngle</Name>
+        <Text>Hook end - angle</Text>
+        <Value>0</Value>
+        <ValueType>Angle</ValueType>
+      </Parameter>
+    </Parameter>
+
+    <Parameter>
+      <Name>LongRebarExpander</Name>
+      <Text>Longitudinal rebars settings</Text>
+      <Value>True</Value>
+      <ValueType>Expander</ValueType>
+      <Parameter>
+        <Name>CornerRebarDiameter</Name>
+        <Text>Corner rebar diameter</Text>
+        <Value>-1</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>CornerRebarConcreteCoverBottom</Name>
+        <Text>Concrete cover - bottom</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>CornerRebarConcreteCoverTop</Name>
+        <Text>Concrete cover - top</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Separator8</Name>
+        <ValueType>Separator</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>WidthRebarCount</Name>
+        <Text>Width rebar number</Text>
+        <Value>0</Value>
+        <ValueType>Integer</ValueType>
+        <MinValue>0</MinValue>
+      </Parameter>
+      <Parameter>
+        <Name>WidthRebarDiameter</Name>
+        <Text>Width rebar diameter</Text>
+        <Value>-1</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>WidthRebarConcreteCoverBottom</Name>
+        <Text>Concrete cover - bottom</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>WidthRebarConcreteCoverTop</Name>
+        <Text>Concrete cover - top</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+      </Parameter>
+
+      <Parameter>
+        <Name>Separator8</Name>
+        <ValueType>Separator</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>LengthRebarCount</Name>
+        <Text>Length rebar number</Text>
+        <Value>0</Value>
+        <ValueType>Integer</ValueType>
+        <MinValue>0</MinValue>
+      </Parameter>
+      <Parameter>
+        <Name>LengthRebarDiameter</Name>
+        <Text>Length rebar diameter</Text>
+        <Value>-1</Value>
+        <ValueType>ReinfBarDiameter</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>LengthRebarConcreteCoverBottom</Name>
+        <Text>Concrete cover - bottom</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+      </Parameter>
+      <Parameter>
+        <Name>LengthRebarConcreteCoverTop</Name>
+        <Text>Concrete cover - top</Text>
+        <Value>25.4</Value>
+        <ValueType>ReinfConcreteCover</ValueType>
+      </Parameter>
+    </Parameter>
+
+
+  </Page>
+</Element>

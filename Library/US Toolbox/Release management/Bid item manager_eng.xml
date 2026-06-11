@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Bid item manager.pyp" />
+    <Item>
+        <TextId>1</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>6</TextId>
+        <Text>Release ID</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>15</TextId>
+        <Text>Apply changes</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>16</TextId>
+        <Text>Bid item</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>17</TextId>
+        <Text>New name</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>18</TextId>
+        <Text>Delete</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>19</TextId>
+        <Text>Confirm delete</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>24</TextId>
+        <Text>Apply changes</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

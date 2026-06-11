@@ -1,0 +1,897 @@
+<Element>
+    <StringTable>String table</StringTable>
+
+    <Item>
+        <TextId>1000</TextId>
+        <Text>Vault</Text>
+    </Item>
+    <Item>
+        <TextId>1001</TextId>
+        <Text>Geometry</Text>
+    </Item>
+    <Item>
+        <TextId>1002</TextId>
+        <Text>Support</Text>
+    </Item>
+    <Item>
+        <TextId>1003</TextId>
+        <Text>First time user?</Text>
+    </Item>
+    <Item>
+        <TextId>1004</TextId>
+        <Text>Tutorial video</Text>
+    </Item>
+    <Item>
+        <TextId>1005</TextId>
+        <Text>Got some ideas?</Text>
+    </Item>
+    <Item>
+        <TextId>1006</TextId>
+        <Text>Suggestion box</Text>
+    </Item>
+    <Item>
+        <TextId>1007</TextId>
+        <Text>Create as</Text>
+    </Item>
+    <Item>
+        <TextId>1008</TextId>
+        <Text>3D elements</Text>
+    </Item>
+    <Item>
+        <TextId>1009</TextId>
+        <Text>PythonPart</Text>
+    </Item>
+    <Item>
+        <TextId>1010</TextId>
+        <Text>Inner dimensions</Text>
+    </Item>
+    <Item>
+        <TextId>1011</TextId>
+        <Text>Height split</Text>
+    </Item>
+    <Item>
+        <TextId>1012</TextId>
+        <Text>Height</Text>
+    </Item>
+    <Item>
+        <TextId>1013</TextId>
+        <Text>Width</Text>
+    </Item>
+    <Item>
+        <TextId>1014</TextId>
+        <Text>Length</Text>
+    </Item>
+    <Item>
+        <TextId>1015</TextId>
+        <Text>Slabs</Text>
+    </Item>
+    <Item>
+        <TextId>1016</TextId>
+        <Text>Add top slab</Text>
+    </Item>
+    <Item>
+        <TextId>1200</TextId>
+        <Text>Bottom same as top</Text>
+    </Item>
+    <Item>
+        <TextId>1017</TextId>
+        <Text>Top thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1018</TextId>
+        <Text>Drop key depth</Text>
+    </Item>
+    <Item>
+        <TextId>1019</TextId>
+        <Text>Drop key width</Text>
+    </Item>
+    <Item>
+        <TextId>1020</TextId>
+        <Text>Bottom thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1021</TextId>
+        <Text>Split at bottom</Text>
+    </Item>
+    <Item>
+        <TextId>1201</TextId>
+        <Text>Split at top</Text>
+    </Item>
+    <Item>
+        <TextId>1022</TextId>
+        <Text>Ledge Length</Text>
+    </Item>
+    <Item>
+        <TextId>1023</TextId>
+        <Text>Long side</Text>
+    </Item>
+    <Item>
+        <TextId>1024</TextId>
+        <Text>Short side</Text>
+    </Item>
+    <Item>
+        <TextId>1025</TextId>
+        <Text>Wall thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1026</TextId>
+        <Text>Add baffles</Text>
+    </Item>
+    <Item>
+        <TextId>1027</TextId>
+        <Text>Baffles</Text>
+    </Item>
+    <Item>
+        <TextId>1028</TextId>
+        <Text>Baffle thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1029</TextId>
+        <Text>Baffle height</Text>
+    </Item>
+    <Item>
+        <TextId>1030</TextId>
+        <Text>Floor to ceiling slot</Text>
+    </Item>
+    <Item>
+        <TextId>1031</TextId>
+        <Text>Slot width</Text>
+    </Item>
+    <Item>
+        <TextId>1032</TextId>
+        <Text>Floor slot depth</Text>
+    </Item>
+    <Item>
+        <TextId>1033</TextId>
+        <Text>Walls slot depth</Text>
+    </Item>
+    <Item>
+        <TextId>1034</TextId>
+        <Text>Baffle to slot extension</Text>
+    </Item>
+    <Item>
+        <TextId>1035</TextId>
+        <Text>Baffles count</Text>
+    </Item>
+    <Item>
+        <TextId>1036</TextId>
+        <Text>Baffles distance</Text>
+    </Item>
+    <Item>
+        <TextId>1037</TextId>
+        <Text>Joints</Text>
+    </Item>
+    <Item>
+        <TextId>1038</TextId>
+        <Text>Joint type</Text>
+    </Item>
+    <Item>
+        <TextId>1039</TextId>
+        <Text>Depth</Text>
+    </Item>
+    <Item>
+        <TextId>1040</TextId>
+        <Text>Slope</Text>
+    </Item>
+    <Item>
+        <TextId>1041</TextId>
+        <Text>Round holes</Text>
+    </Item>
+    <Item>
+        <TextId>1042</TextId>
+        <Text>Holes count</Text>
+    </Item>
+    <Item>
+        <TextId>1043</TextId>
+        <Text> </Text>
+    </Item>
+    <Item>
+        <TextId>1044</TextId>
+        <Text>Holes Data</Text>
+    </Item>
+    <Item>
+        <TextId>1045</TextId>
+        <Text>Rectangular holes</Text>
+    </Item>
+    <Item>
+        <TextId>1046</TextId>
+        <Text>Lifters</Text>
+    </Item>
+    <Item>
+        <TextId>1047</TextId>
+        <Text>Include lifters</Text>
+    </Item>
+    <Item>
+        <TextId>1048</TextId>
+        <Text>Fixture catalog</Text>
+    </Item>
+    <Item>
+        <TextId>1049</TextId>
+        <Text>Library</Text>
+    </Item>
+    <Item>
+        <TextId>1050</TextId>
+        <Text>Manufacturer's catalog</Text>
+    </Item>
+    <Item>
+        <TextId>1051</TextId>
+        <Text>Path</Text>
+    </Item>
+    <Item>
+        <TextId>1052</TextId>
+        <Text>Group</Text>
+    </Item>
+    <Item>
+        <TextId>1053</TextId>
+        <Text>Element</Text>
+    </Item>
+    <Item>
+        <TextId>1054</TextId>
+        <Text>Lifter fixture</Text>
+    </Item>
+    <Item>
+        <TextId>1055</TextId>
+        <Text>Slabs placement</Text>
+    </Item>
+    <Item>
+        <TextId>1056</TextId>
+        <Text>Distance input as:</Text>
+    </Item>
+    <Item>
+        <TextId>1057</TextId>
+        <Text>Distance from long side</Text>
+    </Item>
+    <Item>
+        <TextId>1058</TextId>
+        <Text>Distance from short side</Text>
+    </Item>
+    <Item>
+        <TextId>1059</TextId>
+        <Text>Walls placement</Text>
+    </Item>
+    <Item>
+        <TextId>1060</TextId>
+        <Text>Include to side</Text>
+    </Item>
+    <Item>
+        <TextId>1061</TextId>
+        <Text>Face</Text>
+    </Item>
+    <Item>
+        <TextId>1062</TextId>
+        <Text>Distance from top</Text>
+    </Item>
+    <Item>
+        <TextId>1063</TextId>
+        <Text>Foundation lifters</Text>
+    </Item>
+    <Item>
+        <TextId>1064</TextId>
+        <Text>Include to</Text>
+    </Item>
+    <Item>
+        <TextId>1065</TextId>
+        <Text>Pull steel</Text>
+    </Item>
+    <Item>
+        <TextId>1066</TextId>
+        <Text>Include pull steel</Text>
+    </Item>
+    <Item>
+        <TextId>1067</TextId>
+        <Text>Distance from wall</Text>
+    </Item>
+    <Item>
+        <TextId>1068</TextId>
+        <Text>Openings</Text>
+    </Item>
+    <Item>
+        <TextId>1069</TextId>
+        <Text>Reinf. Props</Text>
+    </Item>
+    <Item>
+        <TextId>1070</TextId>
+        <Text>Create Reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1071</TextId>
+        <Text>Concrete grade</Text>
+    </Item>
+    <Item>
+        <TextId>1072</TextId>
+        <Text>Reinforcement mode</Text>
+    </Item>
+    <Item>
+        <TextId>1073</TextId>
+        <Text>Reinforcement bars</Text>
+    </Item>
+    <Item>
+        <TextId>1074</TextId>
+        <Text>Mesh</Text>
+    </Item>
+    <Item>
+        <TextId>1075</TextId>
+        <Text>Steel grade</Text>
+    </Item>
+    <Item>
+        <TextId>1076</TextId>
+        <Text>Reinforcement mesh group</Text>
+    </Item>
+    <Item>
+        <TextId>1077</TextId>
+        <Text>Mesh Bending Direction</Text>
+    </Item>
+    <Item>
+        <TextId>1078</TextId>
+        <Text>Mesh overlap</Text>
+    </Item>
+    <Item>
+        <TextId>1079</TextId>
+        <Text>Hole cover</Text>
+    </Item>
+    <Item>
+        <TextId>1080</TextId>
+        <Text>Min. bar length</Text>
+    </Item>
+    <Item>
+        <TextId>1081</TextId>
+        <Text>Create Replacement bars</Text>
+    </Item>
+    <Item>
+        <TextId>1082</TextId>
+        <Text>Replacement bar multiplier 1x:</Text>
+    </Item>
+    <Item>
+        <TextId>1083</TextId>
+        <Text>Create Supplemental bars</Text>
+    </Item>
+    <Item>
+        <TextId>1084</TextId>
+        <Text>Supplemental bar count</Text>
+    </Item>
+    <Item>
+        <TextId>1085</TextId>
+        <Text>Supplemental bar step</Text>
+    </Item>
+    <Item>
+        <TextId>1086</TextId>
+        <Text>Supplemental bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1087</TextId>
+        <Text>Min. supplemental bar length</Text>
+    </Item>
+    <Item>
+        <TextId>1088</TextId>
+        <Text>Reinforcement for round holes</Text>
+    </Item>
+    <Item>
+        <TextId>1089</TextId>
+        <Text>Overlap</Text>
+    </Item>
+    <Item>
+        <TextId>1090</TextId>
+        <Text>Reinforcement for rectangular holes</Text>
+    </Item>
+    <Item>
+        <TextId>1091</TextId>
+        <Text>Bar length</Text>
+    </Item>
+    <Item>
+        <TextId>1092</TextId>
+        <Text>Slab Reinf.</Text>
+    </Item>
+    <Item>
+        <TextId>1093</TextId>
+        <Text>Reinforcement creation disabled</Text>
+    </Item>
+    <Item>
+        <TextId>1094</TextId>
+        <Text>Top slab reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1202</TextId>
+        <Text>Configuration</Text>
+    </Item>
+    <Item>
+        <TextId>1203</TextId>
+        <Text>5-bar (3 str + 2 L bars)</Text>
+    </Item>
+    <Item>
+        <TextId>1204</TextId>
+        <Text>3-bar (2 L + 1 str bar)</Text>
+    </Item>
+    <Item>
+        <TextId>1205</TextId>
+        <Text>2-bar (2 L bars)</Text>
+    </Item>
+    <Item>
+        <TextId>1206</TextId>
+        <Text>U-bar</Text>
+    </Item>
+    <Item>
+        <TextId>1095</TextId>
+        <Text>Reinforcement mesh type</Text>
+    </Item>
+    <Item>
+        <TextId>1214</TextId>
+        <Text>Configuration</Text>
+    </Item>
+    <Item>
+        <TextId>1215</TextId>
+        <Text>5-bar (3 str + 2 L bars)</Text>
+    </Item>
+    <Item>
+        <TextId>1216</TextId>
+        <Text>3-bar (2 L + 1 str bar)</Text>
+    </Item>
+    <Item>
+        <TextId>1217</TextId>
+        <Text>2-bar (2 L bars)</Text>
+    </Item>
+    <Item>
+        <TextId>1218</TextId>
+        <Text>U-bar</Text>
+    </Item>
+    <Item>
+        <TextId>1096</TextId>
+        <Text>Y bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1097</TextId>
+        <Text>Y bar spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1098</TextId>
+        <Text>X bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1099</TextId>
+        <Text>X bar spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1100</TextId>
+        <Text>Cover at ends</Text>
+    </Item>
+    <Item>
+        <TextId>1207</TextId>
+        <Text>Cover at ends - walls</Text>
+    </Item>
+    <Item>
+        <TextId>1101</TextId>
+        <Text>Cover to face</Text>
+    </Item>
+    <Item>
+        <TextId>1208</TextId>
+        <Text>Center reinf.</Text>
+    </Item>
+    <Item>
+        <TextId>1209</TextId>
+        <Text>L-bar diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1210</TextId>
+        <Text>Horizontal leg</Text>
+    </Item>
+    <Item>
+        <TextId>1211</TextId>
+        <Text>Vertical leg</Text>
+    </Item>
+    <Item>
+        <TextId>1212</TextId>
+        <Text>Overlap</Text>
+    </Item>
+
+    <Item>
+        <TextId>1102</TextId>
+        <Text>Y bars placement</Text>
+    </Item>
+    <Item>
+        <TextId>1103</TextId>
+        <Text>Placement cover</Text>
+    </Item>
+    <Item>
+        <TextId>1104</TextId>
+        <Text>X bars placement</Text>
+    </Item>
+    <Item>
+        <TextId>1105</TextId>
+        <Text>First inner direction</Text>
+    </Item>
+    <Item>
+        <TextId>1106</TextId>
+        <Text>Add bottom mat</Text>
+    </Item>
+    <Item>
+        <TextId>1107</TextId>
+        <Text>Top slab top mat</Text>
+    </Item>
+    <Item>
+        <TextId>1108</TextId>
+        <Text>Foundation slab reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1109</TextId>
+        <Text>Add Top mat</Text>
+    </Item>
+    <Item>
+        <TextId>1110</TextId>
+        <Text>Y Bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1111</TextId>
+        <Text>X Bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1112</TextId>
+        <Text>Add bottom mat</Text>
+    </Item>
+    <Item>
+        <TextId>1113</TextId>
+        <Text>Add bottom angled meshes</Text>
+    </Item>
+    <Item>
+        <TextId>1114</TextId>
+        <Text>Foundation slab top mat</Text>
+    </Item>
+    <Item>
+        <TextId>1115</TextId>
+        <Text>Bottom angled meshes</Text>
+    </Item>
+    <Item>
+        <TextId>1116</TextId>
+        <Text>Length along wall</Text>
+    </Item>
+    <Item>
+        <TextId>1117</TextId>
+        <Text>Length along slab</Text>
+    </Item>
+    <Item>
+        <TextId>1118</TextId>
+        <Text>Wall Reinf.</Text>
+    </Item>
+    <Item>
+        <TextId>1119</TextId>
+        <Text>Reinforcement creation disabled </Text>
+    </Item>
+    <Item>
+        <TextId>1120</TextId>
+        <Text>Reinforcement parameters</Text>
+    </Item>
+    <Item>
+        <TextId>1121</TextId>
+        <Text>Vertical bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1122</TextId>
+        <Text>Vertical bar spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1123</TextId>
+        <Text>Horizontal bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1124</TextId>
+        <Text>Horizontal bar spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1125</TextId>
+        <Text>Wrapped bar hook length</Text>
+    </Item>
+    <Item>
+        <TextId>1224</TextId>
+        <Text>Add horizontal bar hook</Text>
+    </Item>
+    <Item>
+        <TextId>1225</TextId>
+        <Text>Horizontal bar hook length</Text>
+    </Item>
+    <Item>
+        <TextId>1126</TextId>
+        <Text>Include inner mat</Text>
+    </Item>
+    <Item>
+        <TextId>1127</TextId>
+        <Text>Include base inner mat</Text>
+    </Item>
+    <Item>
+        <TextId>1128</TextId>
+        <Text>Inner mat parameters</Text>
+    </Item>
+    <Item>
+        <TextId>1129</TextId>
+        <Text>Wall mesh</Text>
+    </Item>
+    <Item>
+        <TextId>1130</TextId>
+        <Text>Bar diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1131</TextId>
+        <Text>Bending roller</Text>
+    </Item>
+    <Item>
+        <TextId>1132</TextId>
+        <Text>Mesh Type</Text>
+    </Item>
+    <Item>
+        <TextId>1133</TextId>
+        <Text>Top cover</Text>
+    </Item>
+    <Item>
+        <TextId>1134</TextId>
+        <Text>Bottom cover</Text>
+    </Item>
+    <Item>
+        <TextId>1135</TextId>
+        <Text>Concrete cover</Text>
+    </Item>
+    <Item>
+        <TextId>1136</TextId>
+        <Text>Add second layer</Text>
+    </Item>
+    <Item>
+        <TextId>1137</TextId>
+        <Text>Cover to layer 1</Text>
+    </Item>
+    <Item>
+        <TextId>1138</TextId>
+        <Text>Corner mesh</Text>
+    </Item>
+    <Item>
+        <TextId>1139</TextId>
+        <Text>Short wall side length</Text>
+    </Item>
+    <Item>
+        <TextId>1140</TextId>
+        <Text>Long wall side length</Text>
+    </Item>
+    <Item>
+        <TextId>1141</TextId>
+        <Text>Long walls placement</Text>
+    </Item>
+    <Item>
+        <TextId>1142</TextId>
+        <Text>Vertical placement</Text>
+    </Item>
+    <Item>
+        <TextId>1143</TextId>
+        <Text>Horizontal placement</Text>
+    </Item>
+    <Item>
+        <TextId>1144</TextId>
+        <Text>Short walls placement</Text>
+    </Item>
+    <Item>
+        <TextId>1145</TextId>
+        <Text>Use U-bars</Text>
+    </Item>
+    <Item>
+        <TextId>1146</TextId>
+        <Text>L-bar ancorage</Text>
+    </Item>
+    <Item>
+        <TextId>1147</TextId>
+        <Text>Baffles reinforcement</Text>
+    </Item>
+    <Item>
+        <TextId>1148</TextId>
+        <Text>Bar size</Text>
+    </Item>
+    <Item>
+        <TextId>1149</TextId>
+        <Text>Bar spacing</Text>
+    </Item>
+    <Item>
+        <TextId>1150</TextId>
+        <Text>Start/End cover</Text>
+    </Item>
+    <Item>
+        <TextId>1151</TextId>
+        <Text>Mesh type</Text>
+    </Item>
+    <Item>
+        <TextId>1152</TextId>
+        <Text>Left cover</Text>
+    </Item>
+    <Item>
+        <TextId>1153</TextId>
+        <Text>Right cover</Text>
+    </Item>
+    <Item>
+        <TextId>1154</TextId>
+        <Text>Cover in thickness</Text>
+    </Item>
+    <Item>
+        <TextId>1155</TextId>
+        <Text>Style</Text>
+    </Item>
+    <Item>
+        <TextId>1156</TextId>
+        <Text>Layer</Text>
+    </Item>
+    <Item>
+        <TextId>1157</TextId>
+        <Text>Reinforcement layer</Text>
+    </Item>
+    <Item>
+        <TextId>1213</TextId>
+        <Text>Top angled meshes</Text>
+    </Item>
+    <Item>
+        <TextId>1226</TextId>
+        <Text>Reinforcement layer</Text>
+    </Item>
+    <Item>
+        <TextId>1227</TextId>
+        <Text>Front wall</Text>
+    </Item>
+    <Item>
+        <TextId>1228</TextId>
+        <Text>Back wall</Text>
+    </Item>
+    <Item>
+        <TextId>1229</TextId>
+        <Text>Left wall</Text>
+    </Item>
+    <Item>
+        <TextId>1230</TextId>
+        <Text>Right wall</Text>
+    </Item>
+    <Item>
+        <TextId>1158</TextId>
+        <Text>Pen</Text>
+    </Item>
+    <Item>
+        <TextId>1159</TextId>
+        <Text>Pen by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1160</TextId>
+        <Text>Linetype</Text>
+    </Item>
+    <Item>
+        <TextId>1161</TextId>
+        <Text>Linetype by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1162</TextId>
+        <Text>Color</Text>
+    </Item>
+    <Item>
+        <TextId>1163</TextId>
+        <Text>Color by layer</Text>
+    </Item>
+    <Item>
+        <TextId>1164</TextId>
+        <Text>Use global settings for pen, linetype, color</Text>
+    </Item>
+    <Item>
+        <TextId>1165</TextId>
+        <Text>Construction line</Text>
+    </Item>
+    <Item>
+        <TextId>1166</TextId>
+        <Text>Views</Text>
+    </Item>
+    <Item>
+        <TextId>1167</TextId>
+        <Text>Create views</Text>
+    </Item>
+    <Item>
+        <TextId>1168</TextId>
+        <Text>Initial (top) view offset vector</Text>
+    </Item>
+    <Item>
+        <TextId>1169</TextId>
+        <Text>Next view offset vector</Text>
+    </Item>
+    <Item>
+        <TextId>1170</TextId>
+        <Text>View label font size</Text>
+    </Item>
+    <Item>
+        <TextId>1171</TextId>
+        <Text>Font height/width rel.</Text>
+    </Item>
+    <Item>
+        <TextId>1172</TextId>
+        <Text>Dimension line offset abs.</Text>
+    </Item>
+    <Item>
+        <TextId>1300</TextId>
+        <Text>Rectangular Hole #</Text>
+    </Item>
+    <Item>
+        <TextId>1301</TextId>
+        <Text>Member</Text>
+    </Item>
+    <Item>
+        <TextId>1302</TextId>
+        <Text>Copy from this hole</Text>
+    </Item>
+    <Item>
+        <TextId>1303</TextId>
+        <Text>Width</Text>
+    </Item>
+    <Item>
+        <TextId>1304</TextId>
+        <Text>Height</Text>
+    </Item>
+    <Item>
+        <TextId>1305</TextId>
+        <Text>X location</Text>
+    </Item>
+    <Item>
+        <TextId>1306</TextId>
+        <Text>Y location</Text>
+    </Item>
+    <Item>
+        <TextId>1307</TextId>
+        <Text>Recess face</Text>
+    </Item>
+    <Item>
+        <TextId>1308</TextId>
+        <Text>Exterior</Text>
+    </Item>
+    <Item>
+        <TextId>1309</TextId>
+        <Text>Interior</Text>
+    </Item>
+    <Item>
+        <TextId>1310</TextId>
+        <Text>Depth(0 = full)</Text>
+    </Item>
+    <Item>
+        <TextId>1311</TextId>
+        <Text>Cut reinf.</Text>
+    </Item>
+    <Item>
+        <TextId>1312</TextId>
+        <Text>Never</Text>
+    </Item>
+    <Item>
+        <TextId>1313</TextId>
+        <Text>Check for projection</Text>
+    </Item>
+    <Item>
+        <TextId>1314</TextId>
+        <Text>Always</Text>
+    </Item>
+    <Item>
+        <TextId>1315</TextId>
+        <Text>Include terminator</Text>
+    </Item>
+    <Item>
+        <TextId>1316</TextId>
+        <Text>RectHoleTerminatorNumber</Text>
+    </Item>
+    <Item>
+        <TextId>1317</TextId>
+        <Text>Terminator</Text>
+    </Item>
+    <Item>
+        <TextId>1400</TextId>
+        <Text>Round Hole #</Text>
+    </Item>
+    <Item>
+        <TextId>1401</TextId>
+        <Text>Diameter</Text>
+    </Item>
+    <Item>
+        <TextId>1402</TextId>
+        <Text>RoundHoleTerminatorNumber</Text>
+    </Item>
+    <Item>
+        <TextId>1403</TextId>
+        <Text>Rotation angle</Text>
+    </Item>
+    <Item>
+        <TextId>2022</TextId>
+        <Text>Add L-bars</Text>
+    </Item>
+    <Item>
+        <TextId>10000</TextId>
+        <Text>Inner mats</Text>
+    </Item>
+</Element>

@@ -1,0 +1,30 @@
+<Parameter>
+    <Name>ConcreteCoverBottom</Name>
+    <Text>Concrete cover bottom</Text> 
+    <Value>20.</Value>
+    <ValueType>ReinfConcreteCover</ValueType>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverTop</Name>
+  <Text>Concrete cover top</Text>
+  <Value>20.</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverLeft</Name>
+  <Text>Concrete cover left</Text>
+  <Value>20.</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverRight</Name>
+  <Text>Concrete cover right</Text>
+  <Value>20.</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+</Parameter>
+<Parameter>
+  <Name>ConcreteCoverStart</Name>
+  <Text>Concrete cover start</Text>
+  <Value>20.</Value>
+  <ValueType>ReinfConcreteCover</ValueType>
+</Parameter>

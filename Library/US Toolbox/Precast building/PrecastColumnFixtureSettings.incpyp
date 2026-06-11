@@ -1,0 +1,65 @@
+<Parameter>
+        <Name>Separator1</Name>
+        <ValueType>Separator</ValueType>
+        <Visible>FixturePlacementMethod == 0 and FixturesCoordCount >= #</Visible>
+</Parameter>
+<Parameter>
+      <Name>FixtureNumberLabel</Name>
+      <Text> </Text>
+      <Value>Fixture #</Value>
+      <ValueType>Text</ValueType>
+      <Visible>FixturePlacementMethod == 0 and FixturesCoordCount >= #</Visible>
+</Parameter>
+<Parameter>
+        <Name>SideFixtureEdge</Name>
+        <Text>Edge of column</Text>
+        <Value>1</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>FixturePlacementMethod == 0 and FixturesCoordCount >= #</Visible>
+      <Visible></Visible>
+        <Parameter>
+          <Name>RadioButton0</Name>
+          <Text>left</Text>
+          <Value>0</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+          <Name>RadioButton1</Name>
+          <Text>right</Text>
+          <Value>1</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+          <Name>RadioButton2</Name>
+          <Text>top</Text>
+          <Value>2</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+          <Name>RadioButton3</Name>
+          <Text>bottom</Text>
+          <Value>3</Value>
+          <ValueType>RadioButton</ValueType>
+        </Parameter>
+        </Parameter>
+<Parameter>
+  <Name>FixtureOffsetX</Name>
+  <Text>X offset</Text>
+  <Value>0.0</Value>
+  <ValueType>Length</ValueType>
+  <Visible>FixturePlacementMethod == 0 and FixturesCoordCount >= #</Visible>
+</Parameter>
+<Parameter>
+  <Name>FixtureOffsetY</Name>
+  <Text>Y offset</Text>
+  <Value>0.0</Value>
+  <ValueType>Length</ValueType>
+  <Visible>FixturePlacementMethod == 0 and FixturesCoordCount >= #</Visible>
+</Parameter>
+<Parameter>
+  <Name>FixtureOffsetZ</Name>
+  <Text>Z offset</Text>
+  <Value>0.0</Value>
+  <ValueType>Length</ValueType>
+  <Visible>FixturePlacementMethod == 0 and FixturesCoordCount >= #</Visible>
+</Parameter>

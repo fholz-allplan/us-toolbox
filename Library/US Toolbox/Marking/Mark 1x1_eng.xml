@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Mark 1x1.pyp" />
+    <Item>
+        <TextId>4</TextId>
+        <Text>Main page</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>6</TextId>
+        <Text>Select objects</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>7</TextId>
+        <Text>Marking</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>8</TextId>
+        <Text>Attribute</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>9</TextId>
+        <Text>Confirm settings before continuing</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>10</TextId>
+        <Text>Prefix options</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>11</TextId>
+        <Text>Settings</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>12</TextId>
+        <Text>New group</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>13</TextId>
+        <Text>Suffix options</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>14</TextId>
+        <Text>Select first object to mark</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>15</TextId>
+        <Text>Prefix</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>16</TextId>
+        <Text>First mark</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>17</TextId>
+        <Text>Attribute number</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>18</TextId>
+        <Text>Execute</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>21</TextId>
+        <Text>Suffix</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

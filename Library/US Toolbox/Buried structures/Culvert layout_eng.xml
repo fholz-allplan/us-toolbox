@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Culvert layout.pyp" />
+    <Item>
+        <TextId>9</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>23</TextId>
+        <Text>Layout</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>26</TextId>
+        <Text>Joint locations</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>27</TextId>
+        <Text>Opening</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>28</TextId>
+        <Text>Member thicknesses</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>29</TextId>
+        <Text>Joint</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>38</TextId>
+        <Text>Segment lengths</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>39</TextId>
+        <Text>Culvert layout, draw a 3 edge polyline with the first and last edge showing the end skews and the middle line showing the culvert length</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>40</TextId>
+        <Text>Joint locations</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>43</TextId>
+        <Text>Bottom slab</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>44</TextId>
+        <Text>Top slab</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>45</TextId>
+        <Text>Walls</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>46</TextId>
+        <Text>Clear span</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>47</TextId>
+        <Text>Clear height</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>50</TextId>
+        <Text>Haunch</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>51</TextId>
+        <Text>Groove depth</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>52</TextId>
+        <Text>Spigot width</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>53</TextId>
+        <Text>Bell width</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>54</TextId>
+        <Text>Slope</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>55</TextId>
+        <Text>Joint width</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>58</TextId>
+        <Text>Flip joint</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>59</TextId>
+        <Text>Culvert layout</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>60</TextId>
+        <Text>Joint locations</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>63</TextId>
+        <Text>Minimum length</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>64</TextId>
+        <Text>Maximum length</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>65</TextId>
+        <Text>Flip last joint</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>69</TextId>
+        <Text>Off</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>70</TextId>
+        <Text>Automatic</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>71</TextId>
+        <Text>Manual</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>72</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>73</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>74</TextId>
+        <Text>_</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

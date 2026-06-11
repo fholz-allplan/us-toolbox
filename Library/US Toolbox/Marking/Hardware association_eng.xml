@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Hardware association.pyp" />
+    <Item>
+        <TextId>1</TextId>
+        <Text>Main page</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>9</TextId>
+        <Text>Selection</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>10</TextId>
+        <Text>Results</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>12</TextId>
+        <Text>Architecural objects</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>13</TextId>
+        <Text>3D objects</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>14</TextId>
+        <Text>Additional objects</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>15</TextId>
+        <Text>Object filter</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>21</TextId>
+        <Text>Attribute selection</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>23</TextId>
+        <Text>Execute</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>25</TextId>
+        <Text>Options</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>26</TextId>
+        <Text>Select objects and reinforcement</Text>
+        <Type>HintText</Type>
+    </Item>
+    <Item>
+        <TextId>27</TextId>
+        <Text>Objects found</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>29</TextId>
+        <Text>Bars found</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>32</TextId>
+        <Text>Fixtures found</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>36</TextId>
+        <Text>Bar collsions found</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>38</TextId>
+        <Text>Object (read)</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>39</TextId>
+        <Text>Hardware (write)</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>40</TextId>
+        <Text>Confirm attributes and filters</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>41</TextId>
+        <Text>Avoid reinforcement re-check</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>42</TextId>
+        <Text>Shell thickness</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>44</TextId>
+        <Text>Fixture collisions found</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>46</TextId>
+        <Text>Extra intersection check</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>47</TextId>
+        <Text>Double sided shell</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>49</TextId>
+        <Text>Bad objects found</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>
