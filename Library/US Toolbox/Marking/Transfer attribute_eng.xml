@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Element>
+    <StringTable script="Transfer attribute.pyp" />
+    <Item>
+        <TextId>1</TextId>
+        <Text>Tab name</Text>
+        <Type>PageText</Type>
+    </Item>
+    <Item>
+        <TextId>2</TextId>
+        <Text>Attribute to copy</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>3</TextId>
+        <Text>Object selection</Text>
+        <Type>ExpanderText</Type>
+    </Item>
+    <Item>
+        <TextId>4</TextId>
+        <Text>Select object with the desired attribute</Text>
+        <Type>Unknown</Type>
+    </Item>
+    <Item>
+        <TextId>5</TextId>
+        <Text>Select the object to copy the attribute to</Text>
+        <Type>Unknown</Type>
+    </Item>
+    <Item>
+        <TextId>6</TextId>
+        <Text>Attribute number</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>7</TextId>
+        <Text>Change first object</Text>
+        <Type>PortText</Type>
+    </Item>
+    <Item>
+        <TextId>9</TextId>
+        <Text>Attribute value</Text>
+        <Type>PortText</Type>
+    </Item>
+</Element>

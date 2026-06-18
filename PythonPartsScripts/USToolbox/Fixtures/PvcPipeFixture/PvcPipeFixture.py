@@ -594,7 +594,7 @@ Converts 3D geometry and 2D symbol views into an Allplan fixture point placement
 Pattern follows the canonical FixturePointPlacement.py example and the
 JBoltFixture / HexBoltFixture implementations.
 
-Material attribute is set with attribute ID 220 unconditionally.
+Material attribute is set with attribute ID 508 unconditionally.
 The void cylinder (if any) is NOT included in any fixture slide — it is
 returned separately by create_element.
 """
@@ -723,8 +723,8 @@ def build_fixture(params, elements_3d) -> list:
         fixture_element
     )
 
-    # Set material attribute (ID 220) unconditionally
-    attr     = BaseEle.AttributeString(220, params.material)
+    # Set material attribute (ID 508) unconditionally
+    attr     = BaseEle.AttributeString(508, params.material)
     attr_set = BaseEle.AttributeSet([attr])
     attrs    = BaseEle.Attributes([attr_set])
     fixture_placement.SetAttributes(attrs)

@@ -2,7 +2,7 @@
 <Element xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://pythonparts.allplan.com/2026/schemas/PythonPart.xsd">
   <Script>
-    <Name>USToolbox\Fixtures\PvcPipeFixture.py</Name>
+    <Name>USToolbox\Fixtures\PvcPipeFixture\PvcPipeFixture.py</Name>
     <Title>PVC Pipe Fixture</Title>
     <Version>1.0</Version>
     <ReadLastInput>True</ReadLastInput>
@@ -127,7 +127,7 @@
           <Parameter>
             <Name>output_mode</Name>
             <Text>Create as</Text>
-            <Value>1</Value>
+            <Value>0</Value>
             <ValueType>RadioButtonGroup</ValueType>
             <Parameters>
               <Parameter>
