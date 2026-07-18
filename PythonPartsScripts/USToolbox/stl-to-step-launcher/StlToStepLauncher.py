@@ -37,7 +37,7 @@ DOWNLOAD_URL = (
 )
 EXE_NAME = "STl-to-STEP-convertor.exe"
 DIALOG_TITLE = "STL to STEP Converter"
-PREVIEW_TEXT = "STL to STEP converter"
+PREVIEW_TEXT = "STL to STEP"
 
 # Win32 MessageBox constants (only used for the Yes/No download prompt).
 _MB_YESNO = 0x00000004
@@ -60,6 +60,14 @@ _STALE_PART_SECONDS = 120
 # ---------------------------------------------------------------------------
 
 def check_allplan_version(_build_ele, _version) -> bool:
+    return True
+
+
+def create_script_object(build_ele, script_object_data: BaseScriptObjectData):
+    """Called by Allplan when the PythonPart is actually invoked (not during
+    library preview — that path uses ``create_preview``). Runs the launch
+    logic exactly once, then returns a script object to keep the palette
+    alive for status display."""
     global _ran, _status_message
     if not _ran:
         _ran = True
@@ -67,18 +75,19 @@ def check_allplan_version(_build_ele, _version) -> bool:
             _status_message = _perform_launch()
         except Exception as exc:  # noqa: BLE001
             _status_message = f"Error: {exc}"
-    return True
+    _apply_status(build_ele)
+    return _LauncherScriptObject(build_ele, script_object_data)
 
 
 def create_preview(_build_ele, _doc) -> CreateElementResult:
     """Called by Allplan to generate the library preview. Returns only the
     'STL to STEP converter' text — no launch happens here."""
-    return CreateElementResult(elements=_preview_elements())
+    com_prop = AllplanBaseElements.CommonProperties()
+    com_prop.GetGlobalProperties()
+    text_prop = AllplanBasisElements.TextProperties()
+    model_ele_list = [AllplanBasisElements.TextElement(com_prop, text_prop, "STL to STEP", AllplanGeo.Point2D(0, 20))]
 
-
-def create_script_object(build_ele, script_object_data: BaseScriptObjectData):
-    _apply_status(build_ele)
-    return _LauncherScriptObject(build_ele, script_object_data)
+    return (model_ele_list, None, None)
 
 
 def modify_element_property(build_ele, _name, _value) -> bool:
