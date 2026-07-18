@@ -19,7 +19,7 @@
 				<Parameter>
 					<Name>CreateAsPP</Name>
 					<Text>Create as PythonPart</Text>
-					<Value>True</Value>
+					<Value>False</Value>
 					<ValueType>CheckBox</ValueType>
 				</Parameter>
 				
