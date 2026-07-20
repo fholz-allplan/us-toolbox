@@ -33,7 +33,7 @@ except Exception:  # noqa: BLE001
 DOWNLOAD_URL = (
     "https://media.githubusercontent.com/media/"
     "fholz-allplan/stl-to-step-converter/refs/heads/main/"
-    "STl-to-STEP-convertor.exe?download=true"
+    "STL-to-STEP-convertor.exe?download=true"
 )
 EXE_NAME = "STl-to-STEP-convertor.exe"
 DIALOG_TITLE = "STL to STEP Converter"
