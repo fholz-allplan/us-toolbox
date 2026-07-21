@@ -199,7 +199,7 @@
         <Parameters>
           <Parameter>
             <Name>line_color</Name>
-            <Text>Line colour</Text>
+            <Text>Line color</Text>
             <Value>16</Value>
             <ValueType>Color</ValueType>
           </Parameter>

@@ -35,7 +35,7 @@ DOWNLOAD_URL = (
     "fholz-allplan/stl-to-step-converter/refs/heads/main/"
     "STL-to-STEP-convertor.exe?download=true"
 )
-EXE_NAME = "STl-to-STEP-convertor.exe"
+EXE_NAME = "STL-to-STEP-convertor.exe"
 DIALOG_TITLE = "STL to STEP Converter"
 PREVIEW_TEXT = "STL to STEP"
 
