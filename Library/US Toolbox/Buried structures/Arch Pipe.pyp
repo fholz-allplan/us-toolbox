@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Element>
     <Script>
-        <Name>USToolbox\Fixtures\Buried structures\ArchPipeSegment.py</Name>
+        <Name>USToolbox\Buried structures\ArchPipeSegment\ArchPipeSegment.py</Name>
         <Title>Arch Pipe Segment</Title>
         <Version>1.0</Version>
         <ReadLastInput>True</ReadLastInput>
