@@ -116,6 +116,43 @@
       </Parameter>
 
       <!-- ================================================================ -->
+      <!-- Knockout group                                                    -->
+      <!-- ================================================================ -->
+      <Parameter>
+        <Name>grp_knockout</Name>
+        <Text>Knockout</Text>
+        <ValueType>Expander</ValueType>
+        <Parameters>
+
+          <Parameter>
+            <Name>create_knockout</Name>
+            <Text>Create knockout</Text>
+            <Value>0</Value>
+            <ValueType>CheckBox</ValueType>
+          </Parameter>
+
+          <Parameter>
+            <Name>knockout_depth</Name>
+            <Text>Depth (K)</Text>
+            <Value>25.4</Value>
+            <ValueType>Length</ValueType>
+            <MinValue>0.0</MinValue>
+            <MaxValue>100000.0</MaxValue>
+            <Visible>create_knockout == 1</Visible>
+          </Parameter>
+
+          <Parameter>
+            <Name>show_knockout_2d</Name>
+            <Text>Show in 2D symbol</Text>
+            <Value>1</Value>
+            <ValueType>CheckBox</ValueType>
+            <Visible>create_knockout == 1</Visible>
+          </Parameter>
+
+        </Parameters>
+      </Parameter>
+
+      <!-- ================================================================ -->
       <!-- Output group                                                      -->
       <!-- ================================================================ -->
       <Parameter>

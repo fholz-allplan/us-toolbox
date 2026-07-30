@@ -112,6 +112,9 @@ class Parameters:
     fixture_name_raw: str
     fixture_name:    str
     create_void:     bool    # True = also output a solid OD cylinder in the model
+    create_knockout: bool    # True = output a short solid ID cylinder at knockout_depth
+    knockout_depth:  float   # mm — distance from insertion point along pipe axis
+    show_knockout_2d: bool   # True = also draw the knockout in the 2D symbol
 
     # Derived — set after construction; defaults allow the dataclass constructor to work
     outer_radius:    float = 0.0
@@ -144,6 +147,9 @@ class Parameters:
             fixture_name_raw=raw,
             fixture_name=raw,
             create_void=build_ele.create_void.value,
+            create_knockout=build_ele.create_knockout.value,
+            knockout_depth=build_ele.knockout_depth.value,
+            show_knockout_2d=build_ele.show_knockout_2d.value,
         )
 
         # Derive radii
@@ -169,6 +175,10 @@ class Parameters:
             errors.append("Wall thickness (T) is too large — inner radius is zero or negative.")
         elif self.inner_radius >= self.outer_radius:
             errors.append("Wall thickness (T) must be less than the outer radius.")
+        if self.create_knockout and self.knockout_depth < 0:
+            errors.append("Knockout depth (K) must be zero or greater.")
+        if self.create_knockout and self.knockout_depth + 2.0 > self.L:
+            errors.append("Knockout depth (K) + 2 mm must not exceed pipe length (L).")
         return errors
 
 
@@ -306,6 +316,39 @@ def build_void(params) -> list:
     return [Base.ModelElement3D(com_prop, void_poly)]
 
 
+KNOCKOUT_HEIGHT = 2.0   # mm — thickness of the knockout disc
+
+
+def build_knockout(params) -> list:
+    """
+    Returns a list containing a single ModelElement3D — a short solid cylinder
+    coaxial with the pipe, with radius equal to the pipe's inner radius (ID)
+    and height KNOCKOUT_HEIGHT (2 mm). Positioned so that its near face is at
+    knockout_depth along the pipe axis from the insertion point.
+    """
+    IR = params.inner_radius
+    depth = params.knockout_depth
+
+    # Place the disc's near face at `depth` along the pipe axis.
+    if params.orientation == 1:                    # vertical (+Z)
+        origin = Geo.Point3D(0, 0, depth)
+        z_axis = Geo.Vector3D(0, 0, 1)
+    else:                                          # horizontal (+Y)
+        origin = Geo.Point3D(0, depth, 0)
+        z_axis = Geo.Vector3D(0, 1, 0)
+
+    x_axis    = _perp_vector(z_axis)
+    placement = Geo.AxisPlacement3D(origin, x_axis, z_axis)
+
+    ko_brep = Geo.BRep3D.CreateCylinder(placement, IR, KNOCKOUT_HEIGHT)
+    ko_poly = _to_polyhedron(ko_brep)
+
+    com_prop = Settings.AllplanGlobalSettings.GetCurrentCommonProperties()
+    com_prop.Color = params.line_color
+
+    return [Base.ModelElement3D(com_prop, ko_poly)]
+
+
 # ===========================================================================
 # Section 3 — 2D Symbol
 # ===========================================================================
@@ -378,7 +421,58 @@ def _derived(params):
         IR          = params.inner_radius,
         L           = params.L,
         orientation = params.orientation,
+        show_ko     = bool(params.create_knockout) and bool(params.show_knockout_2d),
+        ko_depth    = params.knockout_depth,
+        ko_height   = KNOCKOUT_HEIGHT,
     )
+
+
+def _knockout_lines_profile(ox, oy, g, extend_dir=1):
+    """
+    Draw the knockout in a profile view where the pipe axis is horizontal
+    (runs along +X from ox) — used by _profile_view_horiz.
+
+    Renders the 2 mm knockout disc as a thin rectangle inside the bore:
+      near face at ox + K, far face at ox + K + 2 mm.
+    Spans the full bore height (± IR).
+
+    extend_dir = +1 : pipe extends in +X (right)
+    extend_dir = -1 : pipe extends in -X (left, mirrored for _left variant)
+    """
+    if not g['show_ko']:
+        return []
+    IR = g['IR']
+    K  = g['ko_depth'] * extend_dir
+    H  = g['ko_height'] * extend_dir
+    x_near = ox + K
+    x_far  = ox + K + H
+    return [
+        _line(x_near, oy - IR, x_near, oy + IR),   # near face
+        _line(x_far,  oy - IR, x_far,  oy + IR),   # far face
+        _line(x_near, oy + IR, x_far,  oy + IR),   # top (bore-side)
+        _line(x_near, oy - IR, x_far,  oy - IR),   # bottom (bore-side)
+    ]
+
+
+def _knockout_lines_profile_up(ox, oy, g):
+    """
+    Draw the knockout in a profile view where the pipe axis is vertical
+    (runs along +Y from oy) — used by _profile_view_horiz_top and
+    _elevation_view_vert.
+    """
+    if not g['show_ko']:
+        return []
+    IR = g['IR']
+    K  = g['ko_depth']
+    H  = g['ko_height']
+    y_near = oy + K
+    y_far  = oy + K + H
+    return [
+        _line(ox - IR, y_near, ox + IR, y_near),   # near face
+        _line(ox - IR, y_far,  ox + IR, y_far),    # far face
+        _line(ox - IR, y_near, ox - IR, y_far),    # left (bore-side)
+        _line(ox + IR, y_near, ox + IR, y_far),    # right (bore-side)
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -419,6 +513,7 @@ def _profile_view_horiz(ox, oy, g):
         _line(ox,     oy - IR, ox,     oy + IR),                  # near bore cap (solid)
         _line(ox + L, oy - IR, ox + L, oy + IR, STROKE_CHAIN),    # far bore cap (dashed)
     ]
+    elems += _knockout_lines_profile(ox, oy, g, extend_dir=+1)
     elems += _cross(ox, oy, OR * 1.5)
     return elems
 
@@ -443,6 +538,7 @@ def _profile_view_horiz_left(ox, oy, g):
         _line(ox,     oy - IR, ox,     oy + IR),                  # near bore cap (solid)
         _line(ox - L, oy - IR, ox - L, oy + IR, STROKE_CHAIN),    # far bore cap (dashed)
     ]
+    elems += _knockout_lines_profile(ox, oy, g, extend_dir=-1)
     elems += _cross(ox, oy, OR * 1.5)
     return elems
 
@@ -465,6 +561,7 @@ def _profile_view_horiz_top(ox, oy, g):
         _line(ox - IR, oy,     ox + IR, oy),                      # near bore cap (solid)
         _line(ox - IR, oy + L, ox + IR, oy + L, STROKE_CHAIN),    # far bore cap (dashed)
     ]
+    elems += _knockout_lines_profile_up(ox, oy, g)
     elems += _cross(ox, oy, OR * 1.5)
     return elems
 
@@ -503,6 +600,7 @@ def _elevation_view_vert(ox, oy, g):
         _line(ox - IR, oy,     ox + IR, oy),                      # near bore cap (solid)
         _line(ox - IR, oy + L, ox + IR, oy + L, STROKE_CHAIN),    # far bore cap (dashed)
     ]
+    elems += _knockout_lines_profile_up(ox, oy, g)
     elems += _cross(ox, oy, OR * 1.5)
     return elems
 
@@ -760,6 +858,8 @@ def create_element(build_ele, doc):
         return [], []
 
     elements_3d = build_3d(params)
+    if params.create_knockout:
+        elements_3d = elements_3d + build_knockout(params)
 
     if params.output_mode == 1:
         result = build_fixture(params, elements_3d)    # [FixturePlacementElement]
