@@ -1,7 +1,7 @@
 plugin:
   name: USToolbox
   UUID: a6767ff0-a1e7-4e5e-8c07-45722dae763f
-  version: 1.0.3
+  version: 1.0.8
   developer: ALLPLAN
   default-language: en
   min-allplan-version: 2026
