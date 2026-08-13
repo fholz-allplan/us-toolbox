@@ -1280,8 +1280,8 @@
 					<Name>StepX_TS</Name>
 					<Text>Y bar spacing</Text>
 					<TextId>1097</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0 and (SplitTop or (TopPartConfiguration == 0 or TopPartConfiguration == 1))</Visible>
 				</Parameter>
@@ -1300,8 +1300,8 @@
 					<Name>StepY_TS</Name>
 					<Text>X bar spacing</Text>
 					<TextId>1099</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0 and (SplitTop or (TopPartConfiguration == 0 or TopPartConfiguration == 1))</Visible>
 				</Parameter>
@@ -1515,8 +1515,8 @@
 					<Name>StepX_TS_TopMat</Name>
 					<Text>Y bar spacing</Text>
 					<TextId>1097</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0</Visible>
 				</Parameter>
@@ -1536,8 +1536,8 @@
 					<Name>StepY_TS_TopMat</Name>
 					<Text>X bar spacing</Text>
 					<TextId>1099</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0</Visible>
 				</Parameter>
@@ -1675,8 +1675,8 @@
 					<Name>StepX_BS</Name>
 					<Text>Y bar spacing</Text>
 					<TextId>1097</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0 and (SplitBottom or (FoundationPartConfiguration == 0 or FoundationPartConfiguration == 1))</Visible>
 					<Enable>not BottomPartSameAsTopCheckbox</Enable>
@@ -1697,8 +1697,8 @@
 					<Name>StepY_BS</Name>
 					<Text>X bar spacing</Text>
 					<TextId>1099</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0 and (SplitBottom or (FoundationPartConfiguration == 0 or FoundationPartConfiguration == 1))</Visible>
 					<Enable>not BottomPartSameAsTopCheckbox</Enable>
@@ -1922,8 +1922,8 @@
 					<Name>StepX_BS_TopMat</Name>
 					<Text>Y bar spacing</Text>
 					<TextId>1097</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0</Visible>
 					<Enable>not BottomPartSameAsTopCheckbox</Enable>
@@ -1944,8 +1944,8 @@
 					<Name>StepY_BS_TopMat</Name>
 					<Text>X bar spacing</Text>
 					<TextId>1099</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0</Visible>
 					<Enable>not BottomPartSameAsTopCheckbox</Enable>
@@ -2032,8 +2032,8 @@
 				<Name>StepX_W</Name>
 				<Text>Vertical bar spacing</Text>
 				<TextId>1122</TextId>
-				<Value>101.6</Value>
-				<ImperialValue>4"</ImperialValue>
+				<Value>203.2</Value>
+				<ImperialValue>8"</ImperialValue>
 				<ValueType>Length</ValueType>
 			</Parameter>
 
@@ -2050,8 +2050,8 @@
 				<Name>StepY_W</Name>
 				<Text>Horizontal bar spacing</Text>
 				<TextId>1124</TextId>
-				<Value>101.6</Value>
-				<ImperialValue>4"</ImperialValue>
+				<Value>203.2</Value>
+				<ImperialValue>8"</ImperialValue>
 				<ValueType>Length</ValueType>
 			</Parameter>
 
@@ -2242,8 +2242,8 @@
 					<Name>StepX_InnMat</Name>
 					<Text>Vertical bar spacing</Text>
 					<TextId>1122</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 				</Parameter>
 
@@ -2261,8 +2261,8 @@
 					<Name>StepY_InnMat</Name>
 					<Text>Horizontal bar spacing</Text>
 					<TextId>1124</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 				</Parameter>
 
@@ -2541,8 +2541,8 @@
 					<Name>StepBaffle</Name>
 					<Text>Bar spacing</Text>
 					<TextId>1149</TextId>
-					<Value>101.6</Value>
-					<ImperialValue>4"</ImperialValue>
+					<Value>203.2</Value>
+					<ImperialValue>8"</ImperialValue>
 					<ValueType>Length</ValueType>
 					<Visible>ReinforcementMode == 0</Visible>
 				</Parameter>
