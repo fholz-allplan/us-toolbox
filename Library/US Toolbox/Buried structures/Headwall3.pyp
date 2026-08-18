@@ -1,29 +1,29 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Element>
     <PropertyPalette>
-        <Tab Text="Tab name">
-            <Expander Text="Opening">
+        <Tab TextId="25" Text="Tab name">
+            <Expander TextId="20" Text="Opening">
                 <Node ID="tvcppftcydfxtrdvxasaxvyxsybxbebv" />
                 <Node ID="pbpapuypfusatxbdbdbrexwptdepctyq" />
                 <Node ID="cfqabbwycvattuppbafaxusxptsbtwuc" />
             </Expander>
-            <Expander Text="Wall">
+            <Expander TextId="21" Text="Wall">
                 <Node ID="wpxevdeyttsatxwravwstrqsbyqwsfec" />
                 <Node ID="qfsctudywuxxtdxuypaqapuveausvcqv" />
                 <Node ID="ywssecreefcwtrrcxstauxracwpesqfv" />
                 <Node ID="avcrevfptbtptyexapbbqpwesudpwwab" />
                 <Node ID="xsrdwwbvtrwrtbtsaeyrfreapwqxxefr" />
             </Expander>
-            <Expander Text="Slab">
+            <Expander TextId="22" Text="Slab">
                 <Node ID="tstxerwtcptrtqdebycvqdcctwdwuquy" />
                 <Node ID="fttqstpyaxprtuuaysctdxwewqyfvcwd" />
                 <Node ID="epuuusuwppvptxspatssrvapfrtrxpwd" />
             </Expander>
-            <Expander Text="Apron">
+            <Expander TextId="23" Text="Apron">
                 <Node ID="equwrwqqcppptvpsxutyubypsvuravfp" />
                 <Node ID="twpefcubrvwwtufwbqefycxcybwrrxyw" />
             </Expander>
-            <Expander Text="Slope">
+            <Expander TextId="24" Text="Slope">
                 <Node ID="sxqyvupxbdaytyypysbqqasryrabydsv" />
                 <Node ID="qvrsqqvudpaetbedacspvwuvxvqyvtav" />
             </Expander>
@@ -33,8 +33,8 @@
         <Name>NodeScript.py</Name>
         <Title>NodeScript</Title>
         <Version>2.0.0</Version>
-        <VSPlacementPointInput>False</VSPlacementPointInput>
-        <VSMultiPlacement>False</VSMultiPlacement>
+        <VSPlacementPointInput>True</VSPlacementPointInput>
+        <VSMultiPlacement>True</VSMultiPlacement>
         <Interactor>True</Interactor>
         <ReadLastInput>True</ReadLastInput>
         <SubElements>Headwall3.pyp</SubElements>
@@ -558,6 +558,18 @@
         </Constraints>
     </SubElement>
     <SubElement>
+        <PyP>Etc\VisualScripts\NodeLib\Classic Library\Geometry\BooleanOperations\NodeUnion.pypsub</PyP>
+        <Uuid>syyduuaweftbtwpwacxawyeyeyucpbpr</Uuid>
+        <Name>Union</Name>
+        <Enabled>True</Enabled>
+        <ID>bcdbtbxxcqxctduvyfqqpyvcbstfesrx</ID>
+        <Constraints>
+            <Constraint Name="ObjectsToUnify">
+                <Link NodeId="beraetvfqafdtvpvyfvefabpraspavre" Name="Object" />
+            </Constraint>
+        </Constraints>
+    </SubElement>
+    <SubElement>
         <PyP>Etc\VisualScripts\NodeLib\Classic Library\Math\Operators\NodeOperatorNegative.pypsub</PyP>
         <Uuid>udruqyedbbaetpfsapcccdwqauvptwbs</Uuid>
         <Name>OperatorNegative</Name>
@@ -954,7 +966,7 @@
         </DefaultValues>
         <Constraints>
             <Constraint Name="ObjectToSubtractFrom">
-                <Link NodeId="beraetvfqafdtvpvyfvefabpraspavre" Name="Object" />
+                <Link NodeId="bcdbtbxxcqxctduvyfqqpyvcbstfesrx" Name="Object" />
             </Constraint>
             <Constraint Name="ObjectToSubtract">
                 <Link NodeId="sfxedwxpeqyatexwyeeeevxwwdrvbyrx" Name="Cylinder" />
