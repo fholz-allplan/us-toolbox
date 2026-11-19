@@ -198,6 +198,172 @@
         </Parameters>
       </Parameter>
 
+      <!-- ════════════════════════════════════ Dowel holes ══ -->
+      <Parameter>
+        <Name>grp_dowels</Name>
+        <Text>Dowel holes</Text>
+        <ValueType>Expander</ValueType>
+        <Parameters>
+          <Parameter>
+            <Name>dowel_row</Name>
+            <Text>Faces</Text>
+            <ValueType>Row</ValueType>
+            <Parameters>
+              <Parameter>
+                <Name>dowel_lbl_t</Name>
+                <Text></Text>
+                <Value>T</Value>
+                <ValueType>Text</ValueType>
+              </Parameter>
+              <Parameter>
+                <Name>dowel_top</Name>
+                <Text>Top faces</Text>
+                <Value>0</Value>
+                <ValueType>CheckBox</ValueType>
+              </Parameter>
+              <Parameter>
+                <Name>dowel_lbl_b</Name>
+                <Text></Text>
+                <Value>B</Value>
+                <ValueType>Text</ValueType>
+              </Parameter>
+              <Parameter>
+                <Name>dowel_bottom</Name>
+                <Text>Bottom faces</Text>
+                <Value>0</Value>
+                <ValueType>CheckBox</ValueType>
+              </Parameter>
+              <Parameter>
+                <Name>dowel_lbl_l</Name>
+                <Text></Text>
+                <Value>L</Value>
+                <ValueType>Text</ValueType>
+              </Parameter>
+              <Parameter>
+                <Name>dowel_left</Name>
+                <Text>Left faces</Text>
+                <Value>0</Value>
+                <ValueType>CheckBox</ValueType>
+              </Parameter>
+              <Parameter>
+                <Name>dowel_lbl_r</Name>
+                <Text></Text>
+                <Value>R</Value>
+                <ValueType>Text</ValueType>
+              </Parameter>
+              <Parameter>
+                <Name>dowel_right</Name>
+                <Text>Right faces</Text>
+                <Value>0</Value>
+                <ValueType>CheckBox</ValueType>
+              </Parameter>
+            </Parameters>
+          </Parameter>
+        </Parameters>
+      </Parameter>
+
+      <!-- ═══════════════════════════════════════ Chamfers ══ -->
+      <Parameter>
+        <Name>grp_chamfers</Name>
+        <Text>Chamfers</Text>
+        <ValueType>Expander</ValueType>
+        <Parameters>
+          <Parameter>
+            <Name>chamfer_header</Name>
+            <Text> </Text>
+            <ValueType>Row</ValueType>
+            <Parameters>
+              <Parameter>
+                <Name>chamfer_hdr_depth</Name>
+                <Value>Depth</Value>
+                <ValueType>Text</ValueType>
+              </Parameter>
+              <Parameter>
+                <Name>chamfer_hdr_height</Name>
+                <Value>Height</Value>
+                <ValueType>Text</ValueType>
+              </Parameter>
+            </Parameters>
+          </Parameter>
+          <Parameter>
+            <Name>chamfer_front_top_row</Name>
+            <Text>Front top</Text>
+            <ValueType>Row</ValueType>
+            <Parameters>
+              <Parameter>
+                <Name>chamfer_front_top_depth</Name>
+                <Value>0</Value>
+                <ValueType>Length</ValueType>
+                <MinValue>0</MinValue>
+              </Parameter>
+              <Parameter>
+                <Name>chamfer_front_top_height</Name>
+                <Value>0</Value>
+                <ValueType>Length</ValueType>
+                <MinValue>0</MinValue>
+              </Parameter>
+            </Parameters>
+          </Parameter>
+          <Parameter>
+            <Name>chamfer_back_top_row</Name>
+            <Text>Back top</Text>
+            <ValueType>Row</ValueType>
+            <Parameters>
+              <Parameter>
+                <Name>chamfer_back_top_depth</Name>
+                <Value>0</Value>
+                <ValueType>Length</ValueType>
+                <MinValue>0</MinValue>
+              </Parameter>
+              <Parameter>
+                <Name>chamfer_back_top_height</Name>
+                <Value>0</Value>
+                <ValueType>Length</ValueType>
+                <MinValue>0</MinValue>
+              </Parameter>
+            </Parameters>
+          </Parameter>
+          <Parameter>
+            <Name>chamfer_front_bottom_row</Name>
+            <Text>Front bottom</Text>
+            <ValueType>Row</ValueType>
+            <Parameters>
+              <Parameter>
+                <Name>chamfer_front_bottom_depth</Name>
+                <Value>0</Value>
+                <ValueType>Length</ValueType>
+                <MinValue>0</MinValue>
+              </Parameter>
+              <Parameter>
+                <Name>chamfer_front_bottom_height</Name>
+                <Value>0</Value>
+                <ValueType>Length</ValueType>
+                <MinValue>0</MinValue>
+              </Parameter>
+            </Parameters>
+          </Parameter>
+          <Parameter>
+            <Name>chamfer_back_bottom_row</Name>
+            <Text>Back bottom</Text>
+            <ValueType>Row</ValueType>
+            <Parameters>
+              <Parameter>
+                <Name>chamfer_back_bottom_depth</Name>
+                <Value>0</Value>
+                <ValueType>Length</ValueType>
+                <MinValue>0</MinValue>
+              </Parameter>
+              <Parameter>
+                <Name>chamfer_back_bottom_height</Name>
+                <Value>0</Value>
+                <ValueType>Length</ValueType>
+                <MinValue>0</MinValue>
+              </Parameter>
+            </Parameters>
+          </Parameter>
+        </Parameters>
+      </Parameter>
+
       <!-- ═════════════════════════════════════════ Status ══ -->
       <Parameter>
         <Name>status_info</Name>
@@ -235,6 +401,34 @@
         <Value>12.7</Value>
         <ValueType>Length</ValueType>
         <MinValue>1</MinValue>
+      </Parameter>
+      <Parameter>
+        <Name>grp_dowel_settings</Name>
+        <Text>Dowel holes</Text>
+        <ValueType>Expander</ValueType>
+        <Parameters>
+          <Parameter>
+            <Name>dowel_diameter</Name>
+            <Text>Diameter</Text>
+            <Value>19.05</Value>
+            <ValueType>Length</ValueType>
+            <MinValue>1</MinValue>
+          </Parameter>
+          <Parameter>
+            <Name>dowel_depth</Name>
+            <Text>Depth</Text>
+            <Value>63.5</Value>
+            <ValueType>Length</ValueType>
+            <MinValue>1</MinValue>
+          </Parameter>
+          <Parameter>
+            <Name>dowel_offset</Name>
+            <Text>Distance from back</Text>
+            <Value>50.8</Value>
+            <ValueType>Length</ValueType>
+            <MinValue>0</MinValue>
+          </Parameter>
+        </Parameters>
       </Parameter>
     </Parameters>
   </Page>

@@ -48,6 +48,10 @@ SHAPE_RECT    = 1
 EVENT_UNDO = 1001
 
 PANEL_TYPE_ATTR     = 1088
+LENGTH_ATTR         = 18271                     # NOMINAL_LENGTH
+DEPTH_ATTR          = 18272                     # NOMINAL_DEPTH  (thickness)
+WIDTH_ATTR          = 18277                     # NOMINAL_WIDTH
+VOLUME_ATTR         = 1130                      # NOMINAL_VOLUME
 PANEL_TYPES_FILE    = "panel_types.csv"
 DEFAULT_PANEL_TYPES = ["PANEL", "SILL", "BAND", "HEADER", "KEYSTONE"]
 
@@ -78,6 +82,18 @@ class Parameters:
     lifting_insert  : bool = True
     flip_direction  : bool = False
     face_angle      : float = 15.0
+    dowel_top       : bool  = False
+    dowel_bottom    : bool  = False
+    dowel_left      : bool  = False
+    dowel_right     : bool  = False
+    dowel_diameter  : float = 19.05
+    dowel_depth     : float = 63.5
+    dowel_offset    : float = 50.8               # from the back (wall-side) face
+    # chamfers on top/bottom faces: (depth across the thickness, height down/up the face)
+    chamfer_front_top    : tuple[float, float] = (0.0, 0.0)
+    chamfer_back_top     : tuple[float, float] = (0.0, 0.0)
+    chamfer_front_bottom : tuple[float, float] = (0.0, 0.0)
+    chamfer_back_bottom  : tuple[float, float] = (0.0, 0.0)
 
     @classmethod
     def from_build_ele(cls, build_ele: BuildingElement) -> Parameters:
@@ -93,7 +109,29 @@ class Parameters:
                    reveal_depth     = float(build_ele.reveal_depth.value),
                    lifting_insert   = int(build_ele.lifting_insert.value) != 0,
                    flip_direction   = int(build_ele.flip_direction.value) != 0,
-                   face_angle       = float(build_ele.face_angle.value))
+                   face_angle       = float(build_ele.face_angle.value),
+                   dowel_top        = int(build_ele.dowel_top.value) != 0,
+                   dowel_bottom     = int(build_ele.dowel_bottom.value) != 0,
+                   dowel_left       = int(build_ele.dowel_left.value) != 0,
+                   dowel_right      = int(build_ele.dowel_right.value) != 0,
+                   dowel_diameter   = float(build_ele.dowel_diameter.value),
+                   dowel_depth      = float(build_ele.dowel_depth.value),
+                   dowel_offset     = float(build_ele.dowel_offset.value),
+                   chamfer_front_top    = _chamfer(build_ele, "front_top"),
+                   chamfer_back_top     = _chamfer(build_ele, "back_top"),
+                   chamfer_front_bottom = _chamfer(build_ele, "front_bottom"),
+                   chamfer_back_bottom  = _chamfer(build_ele, "back_bottom"))
+
+    def chamfers(self, side: str) -> list[tuple[bool, float, float]]:
+        """(front?, depth, height) for the non-zero chamfers of 'top' or 'bottom' faces."""
+        pairs = [(True,  self.chamfer_front_top    if side == "top" else self.chamfer_front_bottom),
+                 (False, self.chamfer_back_top     if side == "top" else self.chamfer_back_bottom)]
+        return [(front, d, h) for front, (d, h) in pairs if d > 0 and h > 0]
+
+    @property
+    def dowel_sides(self) -> set[str]:
+        return {s for s, on in (("top", self.dowel_top), ("bottom", self.dowel_bottom),
+                                ("left", self.dowel_left), ("right", self.dowel_right)) if on}
 
     @property
     def any_reveal(self) -> bool:
@@ -116,7 +154,25 @@ class Parameters:
                 errors.append("Hold backs (A), (B) must be >= 0.")
         if self.lifting_insert and self.reveal_top and self.fixture_holdback < 0:
             errors.append("Recess hold back (C) must be >= 0.")
+        if self.dowel_sides:
+            r = self.dowel_diameter / 2.0
+            if self.dowel_diameter <= 0 or self.dowel_depth <= 0:
+                errors.append("Dowel hole diameter and depth must be > 0.")
+            elif not r <= self.dowel_offset <= self.thickness - r:
+                errors.append("Dowel hole does not fit in the thickness: "
+                              "distance from back must be between diameter/2 and thickness - diameter/2.")
+        for side, front, back in (("top", self.chamfer_front_top, self.chamfer_back_top),
+                                  ("bottom", self.chamfer_front_bottom, self.chamfer_back_bottom)):
+            if min(front + back) < 0:
+                errors.append(f"{side.capitalize()} chamfer sizes must be >= 0.")
+            elif front[0] + back[0] >= self.thickness:
+                errors.append(f"Front + back {side} chamfer depths must be smaller than the thickness (T).")
         return errors
+
+
+def _chamfer(build_ele: BuildingElement, key: str) -> tuple[float, float]:
+    return (float(getattr(build_ele, f"chamfer_{key}_depth").value),
+            float(getattr(build_ele, f"chamfer_{key}_height").value))
 
 
 def _resolve_fixture(path: str) -> tuple[str, str]:
@@ -339,6 +395,35 @@ def rectangle_vertices(a: Vec2, b: Vec2) -> list[Vec2] | None:
     return [a, (b[0], a[1]), b, (a[0], b[1])]
 
 
+def extent_along(edges: list[Edge], d: Vec2) -> float:
+    """Overall size of the outline measured along the unit direction d (arcs exact)."""
+
+    vals: list[float] = []
+    for e in edges:
+        vals += [e.a[0] * d[0] + e.a[1] * d[1], e.b[0] * d[0] + e.b[1] * d[1]]
+        if e.is_arc:
+            c = e.center
+            assert c is not None
+            for sgn in (1.0, -1.0):                 # arc points farthest along ±d, if inside the sweep
+                ang = math.atan2(sgn * d[1], sgn * d[0])
+                f   = ((ang - e.a0) * (1.0 if e.sweep > 0 else -1.0)) % (2.0 * math.pi)
+                if f <= abs(e.sweep):
+                    vals.append(c[0] * d[0] + c[1] * d[1] + sgn * e.radius)
+    return max(vals) - min(vals) if vals else 0.0
+
+
+def outline_dimensions(edges: list[Edge], rectangle: bool) -> tuple[float, float]:
+    """(length, width): rectangle → wall horizontal/vertical; polygon → along/across the longest edge's chord."""
+
+    d: Vec2 = (1.0, 0.0)
+    if not rectangle and edges:
+        e = max(edges, key=lambda x: x.length)
+        c = _dist2(e.a, e.b)
+        if c > 1e-9:
+            d = ((e.b[0] - e.a[0]) / c, (e.b[1] - e.a[1]) / c)
+    return extent_along(edges, d), extent_along(edges, (-d[1], d[0]))
+
+
 def outline_samples(edges: list[Edge]) -> list[Vec2]:
     pts: list[Vec2] = []
     for e in edges:
@@ -394,6 +479,18 @@ def classify_edges(edges: list[Edge], orient: float, max_angle: float = 15.0) ->
     for e in edges:
         m = outward_normal(e.tangent_at(e.length / 2.0), orient)
         result.append(1 if m[1] > limit else -1 if m[1] < -limit else 0)
+    return result
+
+
+def side_of_edges(edges: list[Edge], orient: float, max_angle: float = 15.0) -> list[str]:
+    """'top' / 'bottom' / 'left' / 'right' / '' per edge: outward normal within max_angle of ±v / ±u."""
+
+    limit  = math.cos(math.radians(max_angle))
+    result = []
+    for e in edges:
+        m = outward_normal(e.tangent_at(e.length / 2.0), orient)
+        result.append("top" if m[1] > limit else "bottom" if m[1] < -limit else
+                      "right" if m[0] > limit else "left" if m[0] < -limit else "")
     return result
 
 
@@ -468,6 +565,39 @@ def reveal_cutter(frame: WallFrame, edge: Edge, orient: float, p: Parameters) ->
     return brep if _ok(err) and brep.IsValid() else None
 
 
+def dowel_cutter(frame: WallFrame, edge: Edge, orient: float, p: Parameters) -> Any:
+    """Cylinder drilled perpendicular into the face at the edge midpoint, dowel_offset from the back."""
+
+    d   = edge.length / 2.0
+    pt  = edge.point_at(d)
+    tan = edge.tangent_at(d)
+    m3  = frame.dir_world(*outward_normal(tan, orient))
+    top = _add(frame.to_world(pt[0], pt[1], p.dowel_offset), _mul(m3, CUT_EPS))
+    placement = AllplanGeo.AxisPlacement3D(_pnt(top), _gvec(frame.dir_world(*tan)), _gvec(_mul(m3, -1.0)))
+    brep = AllplanGeo.BRep3D.CreateCylinder(placement, p.dowel_diameter / 2.0, p.dowel_depth + CUT_EPS)
+    return brep if brep.IsValid() else None
+
+
+def chamfer_cutter(frame: WallFrame, edge: Edge, orient: float, thickness: float,
+                   front: bool, depth: float, height: float) -> Any:
+    """Triangular prism along the edge removing the front (w = T) or back (w = 0) corner of the face."""
+
+    w    = thickness if front else 0.0
+    s_in = -1.0 if front else 1.0                   # +n points into the stone at the back corner
+    m3   = frame.dir_world(*outward_normal(edge.tangent_at(0.0), orient))
+    base = frame.to_world(edge.a[0], edge.a[1], w)
+
+    def corner(across: float, along: float) -> AllplanGeo.Point3D:
+        return _pnt(_add(_add(base, _mul(frame.n, s_in * across)), _mul(m3, along)))
+
+    # chamfer line from (depth, 0) to (0, -height), extended CUT_EPS beyond both outer faces
+    a = corner(-CUT_EPS, CUT_EPS)
+    b = corner(depth * (1.0 + CUT_EPS / height), CUT_EPS)
+    c = corner(-CUT_EPS, -height * (1.0 + CUT_EPS / depth))
+    err, brep = AllplanGeo.CreateSweptBRep3D(AllplanGeo.Polygon3D([a, b, c, a]), edge_curve3d(frame, edge, w), edge.is_arc)
+    return brep if _ok(err) and brep.IsValid() else None
+
+
 def lifter_matrix(frame: WallFrame, edge: Edge, orient: float, thickness: float) -> AllplanGeo.Matrix3D:
     d   = edge.length / 2.0
     pt  = edge.point_at(d)
@@ -482,6 +612,7 @@ class StoneResult:
     body    : Any                        = None
     lifter  : AllplanGeo.Matrix3D | None = None
     reveals : int                        = 0
+    dowels  : int                        = 0
     errors  : list[str]                  = field(default_factory=list)
     warnings: list[str]                  = field(default_factory=list)
 
@@ -501,6 +632,15 @@ def build_stone(frame: WallFrame, edges: list[Edge], p: Parameters, with_lifter:
     orient  = 1.0 if signed_area(edges) > 0 else -1.0
     classes = classify_edges(edges, orient, p.face_angle)
     lifter  = lifter_edge_index(edges, classes) if with_lifter else None
+
+    for i, (e, c) in enumerate(zip(edges, classes)):
+        for front, depth, height in p.chamfers("top" if c == 1 else "bottom") if c else []:
+            cutter = chamfer_cutter(frame, e, orient, p.thickness, front, depth, height)
+            err, body = AllplanGeo.MakeSubtraction(res.body, cutter) if cutter is not None else (None, None)
+            if _ok(err) and body is not None and body.IsValid():
+                res.body = body
+            else:
+                res.warnings.append(f"Chamfer on edge {i + 1} failed")
 
     if with_lifter:
         if lifter is None:
@@ -522,6 +662,20 @@ def build_stone(frame: WallFrame, edges: list[Edge], p: Parameters, with_lifter:
                 res.reveals += 1
             else:
                 res.warnings.append(f"Reveal on edge {i + 1} failed")
+
+    sides = side_of_edges(edges, orient, p.face_angle)
+    for want in sorted(p.dowel_sides):
+        hits = [i for i, s in enumerate(sides) if s == want]
+        if not hits:
+            res.warnings.append(f"No {want} face for a dowel hole")
+        for i in hits:
+            cutter = dowel_cutter(frame, edges[i], orient, p)
+            err, body = AllplanGeo.MakeSubtraction(res.body, cutter) if cutter is not None else (None, None)
+            if _ok(err) and body is not None and body.IsValid():
+                res.body = body
+                res.dowels += 1
+            else:
+                res.warnings.append(f"Dowel hole on edge {i + 1} failed")
     return res
 
 
@@ -870,7 +1024,7 @@ class CastStoneScript(BaseScriptObject):
             res      = self._build()
             problems = res.errors + ([self.fixture_err] if self.fixture_err else []) + res.warnings
             text     = "; ".join(problems) or \
-                       f"{res.reveals} reveals" + (", lifter placed" if res.lifter is not None else "")
+                       f"{res.reveals} reveals, {res.dowels} dowel holes" + (", lifter placed" if res.lifter is not None else "")
         self.build_ele.status_info.value = text
         self._sync_radii()
 
@@ -1004,6 +1158,14 @@ class CastStoneScript(BaseScriptObject):
 
         attributes = BuildingElementAttributeList()
         attributes.add_attribute(PANEL_TYPE_ATTR, p.panel_type)
+        length, width = outline_dimensions(self._load_edges(),
+                                           self._shape() == SHAPE_RECT or p.panel_type.upper() == "KEYSTONE")
+        attributes.add_attribute_by_unit(LENGTH_ATTR, length)      # mm → attribute unit
+        attributes.add_attribute_by_unit(DEPTH_ATTR, p.thickness)
+        attributes.add_attribute_by_unit(WIDTH_ATTR, width)
+        err, volume, *_ = AllplanGeo.CalcMass(res.body)            # mm³, after all cuts
+        if _ok(err):
+            attributes.add_attribute_by_unit(VOLUME_ATTR, volume)
         pyp_util.add_attribute_list(attributes)
 
         return pyp_util.create_pythonpart(self.build_ele, type_uuid=CAST_STONE_UUID, type_display_name="Cast stone")
