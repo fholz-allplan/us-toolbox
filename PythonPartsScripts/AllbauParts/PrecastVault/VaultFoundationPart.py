@@ -16,6 +16,7 @@ from ..CommonReinforcement.MeshPlacements import create_mesh_placement_by_mesh_d
 from ..CommonReinforcement.PlacementTools import *
 
 from .PartReinforcement import VaultPartReinforcement
+from .VaultPart import make_library_element
 
 
 class PrecastVaultFoundationPart(VaultPartReinforcement):
@@ -130,7 +131,7 @@ class PrecastVaultFoundationPart(VaultPartReinforcement):
                 self.create_lifters()  # <-- Call parent method
             else:
                 self.create_slab_lifters()
-        if self.lifters_data['include_pull_steel']:
+        if self.lifters_data['include_pull_steel'] and self.lifters_data.get('pull_iron_placement', 'Slab') == 'Slab':
             self.create_pull_steel()
 
         if self.with_reinf and self.vault.reinforcement_mode == 0:
@@ -153,8 +154,9 @@ class PrecastVaultFoundationPart(VaultPartReinforcement):
             trans_vec = AllplanGeo.Vector3D(AllplanGeo.Point3D(), pnt)
             placement_mat.Translate(trans_vec)
 
-            self.library_ele_list.append(
-                self.get_library_element(placement_mat))
+            lib_ele = self.get_library_element(placement_mat)
+            if lib_ele is not None:
+                self.library_ele_list.append(lib_ele)
 
     def create_pull_steel(self):
         """Pull steel creation method"""
@@ -170,14 +172,9 @@ class PrecastVaultFoundationPart(VaultPartReinforcement):
             placement_mat.Rotation(AllplanGeo.Line3D(AllplanGeo.Point3D(0, 0, 0), AllplanGeo.Point3D(1, 0, 0)), rot_angle)
             placement_mat.Translate(trans_vec)
             print('changing pull steel')
-            lib_ele_prop = AllplanBasisElements.LibraryElementProperties(
-                self.lifters_data['pull_steel_path'],
-                self.lifters_data['pull_steel_group'],
-                self.lifters_data['pull_steel_element'],
-                AllplanBasisElements.LibraryElementType.eFixture,
-                placement_mat)
-            #print(lib_ele_prop)
-            self.library_ele_list.append(AllplanBasisElements.LibraryElement(lib_ele_prop))
+            lib_ele = make_library_element(self.lifters_data['pull_steel_spec'], placement_mat)
+            if lib_ele is not None:
+                self.library_ele_list.append(lib_ele)
             pnt_num += 1
 
     def __fill_points_list(self, length, width):
@@ -530,7 +527,9 @@ class PrecastVaultFoundationPart(VaultPartReinforcement):
             rplacer.min_rebar_segment = self.min_rebar_segment
             rplacer.consider_replacement_bars = self.with_replacement_bars
             rplacer.replacement_bars_multiplier = self.vault.replacement_bars_multiplier
-            rplacer.bot_dir = self.bot_dir_s
+            # The bottom mat's outermost layer (from the bottom face) is invert(bot_dir_s);
+            # the top mat's outermost layer (from the top face) must run in the same direction.
+            rplacer.bot_dir = eDir.invert(self.bot_dir_s)
             if self.holes:
                 for hole in self.holes:
                     reinf_concrete_distance = rplacer.z_cover + rplacer.get_d(eDir.invert(rplacer.bot_dir)) / 2. + rplacer.get_d(rplacer.bot_dir)

@@ -12,6 +12,7 @@ from ..CommonReinforcement.MeshPlacements import create_mesh_placement_by_mesh_d
 from ..CommonReinforcement.PlacementTools import *
 
 from .VaultTopSlab import PrecastVaultTopSlab
+from .VaultPart import make_library_element
 
 
 class PrecastVaultFoundationSlab(PrecastVaultTopSlab):
@@ -48,7 +49,7 @@ class PrecastVaultFoundationSlab(PrecastVaultTopSlab):
     def create_lifters(self):
         if self.lifters_data['include_lifters']:
             self.create_slab_lifters()
-        if self.lifters_data['include_pull_steel']:
+        if self.lifters_data['include_pull_steel'] and self.lifters_data.get('pull_iron_placement', 'Slab') == 'Slab':
             self.create_pull_steel()
 
     def create_slab_lifters(self):
@@ -66,8 +67,9 @@ class PrecastVaultFoundationSlab(PrecastVaultTopSlab):
             trans_vec = AllplanGeo.Vector3D(AllplanGeo.Point3D(), pnt)
             placement_mat.Translate(trans_vec)
 
-            self.library_ele_list.append(
-                self.get_library_element(placement_mat))
+            lib_ele = self.get_library_element(placement_mat)
+            if lib_ele is not None:
+                self.library_ele_list.append(lib_ele)
 
     def create_pull_steel(self):
         """Pull steel creation method"""
@@ -77,14 +79,9 @@ class PrecastVaultFoundationSlab(PrecastVaultTopSlab):
             placement_mat = AllplanGeo.Matrix3D()
             trans_vec = AllplanGeo.Vector3D(AllplanGeo.Point3D(), pnt)
             placement_mat.Translate(trans_vec)
-            lib_ele_prop = AllplanBasisElements.LibraryElementProperties(
-                self.lifters_data['pull_steel_path'],
-                self.lifters_data['pull_steel_group'],
-                self.lifters_data['pull_steel_element'],
-                AllplanBasisElements.LibraryElementType.eFixture,
-                placement_mat)
-
-            self.library_ele_list.append(AllplanBasisElements.LibraryElement(lib_ele_prop))
+            lib_ele = make_library_element(self.lifters_data['pull_steel_spec'], placement_mat)
+            if lib_ele is not None:
+                self.library_ele_list.append(lib_ele)
 
     def __fill_points_list(self, length, width, top_level=None):
         return [AllplanGeo.Point3D(-0.5 * length, -0.5 * width, 0),
@@ -205,7 +202,9 @@ class PrecastVaultFoundationSlab(PrecastVaultTopSlab):
             rplacer.step_x = self.step_top_mat[eDir.X]
             rplacer.step_y = self.step_top_mat[eDir.Y]
             rplacer.z_cover = self.z_cover
-            rplacer.bot_dir = self.bot_dir
+            # Outermost top-mat layer (from the top face) matches the outermost bottom-mat layer
+            # (from the bottom face), which is invert(bot_dir).
+            rplacer.bot_dir = eDir.invert(self.bot_dir)
             rplacer.min_rebar_segment = self.min_rebar_segment
             rplacer.consider_replacement_bars = self.with_replacement_bars
             rplacer.replacement_bars_multiplier = self.vault.replacement_bars_multiplier

@@ -1,0 +1,310 @@
+<Parameter>
+  <Name>Expander#</Name>
+  <Text>Rectangular Hole #</Text>
+  <TextId>1300</TextId>
+  <ValueType>Expander</ValueType>
+  <Visible>RectHolesCnt >= #</Visible>
+
+    <Parameter>
+        <Name>RectHoleMember</Name>
+        <Text>Member</Text>
+        <TextId>1301</TextId>
+        <Value>Top slab</Value>
+        <ValueType>StringCombobox</ValueType>
+        <ValueList>Top slab|Bottom slab|Front wall|Back wall|Left wall|Right wall</ValueList>
+    </Parameter>
+
+    <Parameter>
+        <Name>RectHoleCopyFromMe</Name>
+        <Text>Copy from this hole</Text>
+        <TextId>1302</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+    </Parameter>
+
+    <Parameter>
+        <Name>RectHoleWidth</Name>
+        <Text>Width</Text>
+        <TextId>1303</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+    </Parameter>
+
+    <Parameter>
+        <Name>RectHoleHeight</Name>
+        <Text>Height</Text>
+        <TextId>1304</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+    </Parameter>
+
+    <Parameter>
+        <Name>RectHoleX</Name>
+        <Text>X location</Text>
+        <TextId>1305</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+    </Parameter>
+
+    <Parameter>
+        <Name>RectHoleY</Name>
+        <Text>Y location</Text>
+        <TextId>1306</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+    </Parameter>
+    <Parameter>
+        <Name>RectAddConcreteRbGroup</Name>
+        <Text>Recess face</Text>
+        <TextId>1307</TextId>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>True</Visible>
+
+        <Parameter>
+            <Name>RectInsideRadioButton</Name>
+            <Text>Exterior</Text>
+            <TextId>1308</TextId>
+            <Value>0</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+
+        <Parameter>
+            <Name>RectOutsideRadioButton</Name>
+            <Text>Interior</Text>
+            <TextId>1309</TextId>
+            <Value>1</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+	</Parameter>
+    <Parameter>
+        <Name>RectHoleDepth</Name>
+        <Text>Depth(0 = full)</Text>
+        <TextId>1310</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+    </Parameter>
+     <Parameter>
+        <Name>RectAddRecessRbGroup</Name>
+        <Text>Cut reinf.</Text>
+        <TextId>1311</TextId>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>True</Visible>
+
+        <Parameter>
+            <Name>RectNoneRadioButton</Name>
+            <Text>Never</Text>
+            <TextId>1312</TextId>
+            <Value>2</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+
+        <Parameter>
+            <Name>RectPartialRadioButton</Name>
+            <Text>Check for projection</Text>
+            <TextId>1313</TextId>
+            <Value>1</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+
+        <Parameter>
+            <Name>RectFullRadioButton</Name>
+            <Text>Always</Text>
+            <TextId>1314</TextId>
+            <Value>0</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+        
+	</Parameter>
+
+
+
+    <Parameter>
+        <Name>RectHoleArray</Name>
+        <Text>Opening array</Text>
+        <TextId>3040</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleArrayCntX</Name>
+        <Text>Quantity X</Text>
+        <TextId>3041</TextId>
+        <Value>2</Value>
+        <MinValue>1</MinValue>
+        <MaxValue>50</MaxValue>
+        <ValueType>Integer</ValueType>
+        <Visible>RectHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleArraySpcX</Name>
+        <Text>Spacing X (c/c)</Text>
+        <TextId>3042</TextId>
+        <Value>609.6</Value>
+        <ImperialValue>2'</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>RectHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleArrayCntY</Name>
+        <Text>Quantity Y</Text>
+        <TextId>3043</TextId>
+        <Value>1</Value>
+        <MinValue>1</MinValue>
+        <MaxValue>50</MaxValue>
+        <ValueType>Integer</ValueType>
+        <Visible>RectHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleArraySpcY</Name>
+        <Text>Spacing Y (c/c)</Text>
+        <TextId>3044</TextId>
+        <Value>609.6</Value>
+        <ImperialValue>2'</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>RectHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleEncl</Name>
+        <Text>Add encompassing opening</Text>
+        <TextId>3045</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>RectHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleEnclWidth</Name>
+        <Text>Encompassing width</Text>
+        <TextId>3046</TextId>
+        <Value>1219.2</Value>
+        <ImperialValue>4'</ImperialValue>
+        <MinValue>0</MinValue>
+        <ValueType>Length</ValueType>
+        <Visible>RectHoleArray# == True and RectHoleEncl# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleEnclHeight</Name>
+        <Text>Encompassing height</Text>
+        <TextId>3047</TextId>
+        <Value>609.6</Value>
+        <ImperialValue>2'</ImperialValue>
+        <MinValue>0</MinValue>
+        <ValueType>Length</ValueType>
+        <Visible>RectHoleArray# == True and RectHoleEncl# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectEnclConcreteRbGroup</Name>
+        <Text>Encompassing recess face</Text>
+        <TextId>3048</TextId>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>RectHoleArray# == True and RectHoleEncl# == True</Visible>
+        <Parameter>
+            <Name>RectEnclExteriorRadioButton</Name>
+            <Text>Exterior</Text>
+            <TextId>1308</TextId>
+            <Value>0</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>RectEnclInteriorRadioButton</Name>
+            <Text>Interior</Text>
+            <TextId>1309</TextId>
+            <Value>1</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleEnclDepth</Name>
+        <Text>Encompassing depth(0 = full)</Text>
+        <TextId>3049</TextId>
+        <Value>50.8</Value>
+        <ImperialValue>2"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>RectHoleArray# == True and RectHoleEncl# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectEnclRecessRbGroup</Name>
+        <Text>Encompassing cut reinf.</Text>
+        <TextId>3050</TextId>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>RectHoleArray# == True and RectHoleEncl# == True</Visible>
+        <Parameter>
+            <Name>RectEnclNoneRadioButton</Name>
+            <Text>Never</Text>
+            <TextId>1312</TextId>
+            <Value>2</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>RectEnclPartialRadioButton</Name>
+            <Text>Check for projection</Text>
+            <TextId>1313</TextId>
+            <Value>1</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>RectEnclFullRadioButton</Name>
+            <Text>Always</Text>
+            <TextId>1314</TextId>
+            <Value>0</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+    </Parameter>
+
+    <Parameter>
+        <Name>TerminatorRectHole</Name>
+        <Text>Include fixture</Text>
+        <TextId>1315</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+	</Parameter>
+
+	<Parameter>
+        <Name>RectHoleTerminatorNumber</Name>
+        <Text>RectHoleTerminatorNumber</Text>
+        <TextId>1316</TextId>
+        <Value>#</Value>
+        <ValueType>Integer</ValueType>
+        <Visible>False</Visible>
+	</Parameter>
+
+    <Parameter>
+        <Name>RectHoleTerminatorPath</Name>
+        <Text>Fixture</Text>
+        <TextId>1317</TextId>
+        <Value></Value>
+        <ValueType>String</ValueType>
+        <ValueDialog>FixtureDialog</ValueDialog>
+        <Visible>TerminatorRectHole#</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleFixtureFace</Name>
+        <Text>Fixture face</Text>
+        <TextId>3051</TextId>
+        <Value>Outside</Value>
+        <ValueType>StringComboBox</ValueType>
+        <ValueList>Outside|Inside</ValueList>
+        <Visible>TerminatorRectHole#</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleFixtureRotH</Name>
+        <Text>Horizontal rotation</Text>
+        <TextId>3052</TextId>
+        <Value>0</Value>
+        <ValueType>Angle</ValueType>
+        <Visible>TerminatorRectHole#</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RectHoleFixtureRotN</Name>
+        <Text>Rotation normal to face</Text>
+        <TextId>3053</TextId>
+        <Value>0</Value>
+        <ValueType>Angle</ValueType>
+        <Visible>TerminatorRectHole#</Visible>
+    </Parameter>
+
+</Parameter>

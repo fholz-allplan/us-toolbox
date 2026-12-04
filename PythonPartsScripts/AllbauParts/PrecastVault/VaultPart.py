@@ -20,6 +20,56 @@ from StdReinfShapeBuilder.ConcreteCoverProperties import ConcreteCoverProperties
 
 from ..CommonReinforcement.PlacementTools import *
 
+import os
+import NemAll_Python_BasisElements as AllplanBasisElements
+
+
+def resolve_fixture_path(path):
+    """Resolve a FixtureDialog path (USR\\..., STD\\..., ETC\\..., PRJ\\... or absolute) to an existing file."""
+    if not path:
+        return ""
+    path = str(path).strip()
+    if os.path.isabs(path):
+        return path if os.path.isfile(path) else ""
+    try:
+        from FileNameService import FileNameService
+        abs_path = FileNameService.get_global_standard_path(path)
+    except Exception as err:  # noqa: BLE001
+        print(f"Vault: cannot resolve fixture path '{path}': {err}")
+        return ""
+    return abs_path if abs_path and os.path.isfile(abs_path) else ""
+
+
+def make_library_element(spec, placement_mat, polyline=None):
+    """
+    Create a library element from a fixture spec.
+
+    spec: str  - library file (.pfx/.lfx) chosen with the FixtureDialog
+          tuple - legacy (path, group, element) fixture definition
+    polyline: Polyline3D in world coordinates for linear (.lfx) fixtures
+    Returns None (and prints a warning) when the spec is not usable.
+    """
+    if isinstance(spec, tuple):
+        path, group, element = spec
+        if not element:
+            print("Vault: legacy fixture has no element - skipped")
+            return None
+        prop = AllplanBasisElements.LibraryElementProperties(
+            path, group, element, AllplanBasisElements.LibraryElementType.eFixture, placement_mat)
+        return AllplanBasisElements.LibraryElement(prop)
+
+    abs_path = resolve_fixture_path(spec)
+    if not abs_path:
+        print(f"Vault: fixture file not found '{spec}' - skipped")
+        return None
+
+    prop = AllplanBasisElements.LibraryElementProperties(
+        "", "", "", abs_path, AllplanBasisElements.LibraryElementType.eFixtureSingleFile, placement_mat)
+    if polyline is not None:
+        prop.SetPolyline(polyline)
+    return AllplanBasisElements.LibraryElement(prop)
+
+
 class PrecastVaultPart:
     """Base class for PrecastVault parts classes"""
     vault = None
@@ -163,14 +213,7 @@ class PrecastVaultPart:
     def get_library_element(self, placement_mat):
         """Retrives library element and set it's placement matrix"""
 
-        lib_ele_prop = AllplanBasisElements.LibraryElementProperties(
-            self.lifters_data['fixture_path'],
-            self.lifters_data['fixture_group'],
-            self.lifters_data['fixture_element'],
-            AllplanBasisElements.LibraryElementType.eFixture,
-            placement_mat)
-
-        return AllplanBasisElements.LibraryElement(lib_ele_prop)
+        return make_library_element(self.lifters_data['fixture_spec'], placement_mat)
 
     def get_lifters_len_wid(self, side):
 
@@ -204,8 +247,9 @@ class PrecastVaultPart:
             placement_mat = rot_angles.get_rotation_matrix()
             placement_mat.Translate(
                 AllplanGeo.Vector3D(AllplanGeo.Point3D(), pnt))
-            self.library_ele_list.append(
-                self.get_library_element(placement_mat))
+            lib_ele = self.get_library_element(placement_mat)
+            if lib_ele is not None:
+                self.library_ele_list.append(lib_ele)
 
     def create_reinforcement(self):
         """General reinforcement creation method"""
@@ -214,8 +258,7 @@ class PrecastVaultPart:
             self.add_hole_reinforcement()
 
     def create_wall_mesh_reinforcement(self, second_layer_cover=0.):
-        heights = self.vault.height_split.split(';')
-        for i in range(len(heights)):
+        for i in range(len(self.vault.riser_input)):
             # self.short_side_length_corner_mesh
             # self.long_side_length_corner_mesh
             concrete_cover_props = ConcreteCoverProperties.left_right_bottom(self.concrete_cover_raiser_mesh,

@@ -3,8 +3,8 @@
     <Script>
         <Name>AllbauParts\PrecastVault\PrecastVault.py</Name>
         <Version>1.0.37.1</Version>
-        <Text>Vault</Text>
-        <Title>Vault</Title>
+        <Text>Vault v2</Text>
+        <Title>Vault v2</Title>
         <TextId>1000</TextId>
         <ReadLastInput>True</ReadLastInput>
     </Script>
@@ -89,6 +89,65 @@
 			<TextId>1010</TextId>
 			<Value>False</Value>
 			<ValueType>Expander</ValueType>
+				<Parameter>
+					<Name>HeightInputMode</Name>
+					<Text>Height input</Text>
+					<TextId>3000</TextId>
+					<Value>Simple height split</Value>
+					<ValueType>StringComboBox</ValueType>
+					<ValueList>Simple height split|Elevations</ValueList>
+				</Parameter>
+				<Parameter>
+					<Name>TopElevation</Name>
+					<Text>Top elevation</Text>
+					<TextId>3001</TextId>
+					<Value>3048</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>10'</ImperialValue>
+					<MinValue>-1000000000</MinValue>
+					<MaxValue>1000000000</MaxValue>
+					<Visible>HeightInputMode == 'Elevations'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>BottomElevMode</Name>
+					<Text>Bottom defined by</Text>
+					<TextId>3002</TextId>
+					<Value>Distance below lowest invert</Value>
+					<ValueType>StringComboBox</ValueType>
+					<ValueList>Bottom elevation|Distance below lowest invert</ValueList>
+					<Visible>HeightInputMode == 'Elevations'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>BottomElevation</Name>
+					<Text>Bottom elevation (top of bottom slab)</Text>
+					<TextId>3003</TextId>
+					<Value>0</Value>
+					<ValueType>Length</ValueType>
+					<MinValue>-1000000000</MinValue>
+					<MaxValue>1000000000</MaxValue>
+					<Visible>HeightInputMode == 'Elevations' and BottomElevMode == 'Bottom elevation'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>DistBelowInvert</Name>
+					<Text>Distance below lowest invert</Text>
+					<TextId>3004</TextId>
+					<Value>152.4</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>6"</ImperialValue>
+					<MinValue>0</MinValue>
+					<Visible>HeightInputMode == 'Elevations' and BottomElevMode == 'Distance below lowest invert'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>ComputedBottomElevation</Name>
+					<Text>Computed bottom elevation</Text>
+					<TextId>3005</TextId>
+					<Value>0</Value>
+					<ValueType>Length</ValueType>
+					<MinValue>-1000000000</MinValue>
+					<MaxValue>1000000000</MaxValue>
+					<Enable>False</Enable>
+					<Visible>HeightInputMode == 'Elevations' and BottomElevMode == 'Distance below lowest invert'</Visible>
+				</Parameter>
             <Parameter>
                 <Name>HeightSplitRow</Name>
                 <Text>Height split</Text>
@@ -670,15 +729,16 @@
 		<!-- End hidden options section-->
 
 			<!-- User defined Fixtures -->
-		    <Parameter>
-                <Name>LifterFixtureProp</Name>
-                <Text>Lifter fixture</Text>
-                <TextId>1054</TextId>
-                <Value>FixtureProperties(PathShortcut()Group(Deckendosen)Element(E-Dose groß))</Value>
-                <ValueType>Fixture</ValueType>
-				<Visible>FixtureCatalog == 0 and bAddLifters</Visible>
 
-            </Parameter>
+				<Parameter>
+					<Name>LifterFixturePath</Name>
+					<Text>Lifter fixture (.pfx)</Text>
+					<TextId>1054</TextId>
+					<Value></Value>
+					<ValueType>String</ValueType>
+					<ValueDialog>FixtureDialog</ValueDialog>
+					<Visible>FixtureCatalog == 0 and bAddLifters</Visible>
+				</Parameter>
 
 			<!-- Slabs lifters -->
 			<Parameter>
@@ -803,51 +863,6 @@
 			</Parameter>
 
 
-			<!-- Pull steel -->
-			<Parameter>
-				<Name>Expander20</Name>
-				<Text>Pull steel</Text>
-				<TextId>1065</TextId>
-				<Value>False</Value>
-				<ValueType>Expander</ValueType>
-				<Parameter>
-					<Name>bAddPullSteel</Name>
-					<Text>Include pull steel</Text>
-					<TextId>1066</TextId>
-					<Value>False</Value>
-					<ValueType>CheckBox</ValueType>
-				</Parameter>
-				<Parameter>
-					<Name>PullSteelProp</Name>
-					<Text>Pull steel</Text>
-					<TextId>1065</TextId>
-					<Value>FixtureProperties(PathShortcut()Group(Deckendosen)Element(E-Dose groß))</Value>
-					<ValueType>Fixture</ValueType>
-					<Visible>bAddPullSteel == True</Visible>
-				</Parameter>
-
-				<!-- center wall slab lifters-->
-				<Parameter>
-					<Name>SlabCenterWallLiftersDistance</Name>
-					<Text>Distance from wall</Text>
-					<TextId>1067</TextId>
-					<Value>304.8</Value>
-					<ImperialValue>1'</ImperialValue>
-					<MinValue>0</MinValue>
-					<MaxValue>Width/2</MaxValue>
-					<ValueType>Length</ValueType>
-					<Visible>bAddPullSteel == True</Visible>
-				</Parameter>
-				<Parameter>
-					<Name>RotAngle</Name>
-					<Text>Rotation angle</Text>
-					<TextId>1403</TextId>
-					<Value>0</Value>
-					<ValueType>Angle</ValueType>
-					<Visible>bAddPullSteel == True</Visible>
-				</Parameter>
-			</Parameter>
-
 	</Page>
 
 	<!-- Terminator Page -->
@@ -875,7 +890,7 @@
 			</Parameter>
 		</Parameter>
 
-		#include VaultRoundHole.incpyp;1-20
+		#include VaultRoundHoleV2.incpyp;1-20
 
 		<Parameter>
 			<Name>Expander07</Name>
@@ -896,7 +911,7 @@
 			</Parameter>
 		</Parameter>
 
-		#include VaultRectHole.incpyp;1-20
+		#include VaultRectHoleV2.incpyp;1-20
 
 	</Page>
 
@@ -2673,6 +2688,262 @@
 
 	</Page>
 
+
+
+
+	<!-- Pull irons Page -->
+	<Page>
+		<Name>PagePullIrons</Name>
+		<Text>Pull irons</Text>
+		<TextId>3100</TextId>
+
+				<Parameter>
+					<Name>bAddPullSteel</Name>
+					<Text>Include pull irons</Text>
+					<TextId>1066</TextId>
+					<Value>False</Value>
+					<ValueType>CheckBox</ValueType>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronPlacement</Name>
+					<Text>Placement</Text>
+					<TextId>3101</TextId>
+					<Value>Slab</Value>
+					<ValueType>StringComboBox</ValueType>
+					<ValueList>Slab|Wall</ValueList>
+					<Visible>bAddPullSteel == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronFixturePath</Name>
+					<Text>Pull iron fixture (.pfx)</Text>
+					<TextId>1065</TextId>
+					<Value></Value>
+					<ValueType>String</ValueType>
+					<ValueDialog>FixtureDialog</ValueDialog>
+					<Visible>bAddPullSteel == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>SlabCenterWallLiftersDistance</Name>
+					<Text>Distance from wall</Text>
+					<TextId>1067</TextId>
+					<Value>304.8</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>1'</ImperialValue>
+					<MinValue>0</MinValue>
+					<MaxValue>Width/2</MaxValue>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Slab'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>RotAngle</Name>
+					<Text>Rotation angle</Text>
+					<TextId>1403</TextId>
+					<Value>0</Value>
+					<ValueType>Angle</ValueType>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Slab'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronWallHeight</Name>
+					<Text>Distance up from bottom</Text>
+					<TextId>3102</TextId>
+					<Value>304.8</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>1'</ImperialValue>
+					<MinValue>0</MinValue>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Wall'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronWallSpacing</Name>
+					<Text>Spacing</Text>
+					<TextId>3103</TextId>
+					<Value>609.6</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>2'</ImperialValue>
+					<MinValue>0</MinValue>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Wall'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronFront</Name>
+					<Text>Front wall</Text>
+					<TextId>3104</TextId>
+					<Value>True</Value>
+					<ValueType>CheckBox</ValueType>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Wall'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronBack</Name>
+					<Text>Back wall</Text>
+					<TextId>3105</TextId>
+					<Value>True</Value>
+					<ValueType>CheckBox</ValueType>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Wall'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronLeft</Name>
+					<Text>Left wall</Text>
+					<TextId>3106</TextId>
+					<Value>False</Value>
+					<ValueType>CheckBox</ValueType>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Wall'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronRight</Name>
+					<Text>Right wall</Text>
+					<TextId>3107</TextId>
+					<Value>False</Value>
+					<ValueType>CheckBox</ValueType>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Wall'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronRotX</Name>
+					<Text>Rotation about fixture X</Text>
+					<TextId>3108</TextId>
+					<Value>0</Value>
+					<ValueType>Angle</ValueType>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Wall'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>PullIronRotZ</Name>
+					<Text>Rotation about fixture Z</Text>
+					<TextId>3109</TextId>
+					<Value>0</Value>
+					<ValueType>Angle</ValueType>
+					<Visible>bAddPullSteel == True and PullIronPlacement == 'Wall'</Visible>
+				</Parameter>
+	</Page>
+
+	<!-- Unistrut Page -->
+	<Page>
+		<Name>PageUnistrut</Name>
+		<Text>Unistrut</Text>
+		<TextId>3200</TextId>
+
+				<Parameter>
+					<Name>bAddUnistrut</Name>
+					<Text>Include Unistrut</Text>
+					<TextId>3201</TextId>
+					<Value>False</Value>
+					<ValueType>CheckBox</ValueType>
+				</Parameter>
+				<Parameter>
+					<Name>UnistrutFixturePath</Name>
+					<Text>Unistrut fixture (.lfx)</Text>
+					<TextId>3202</TextId>
+					<Value></Value>
+					<ValueType>String</ValueType>
+					<ValueDialog>FixtureDialog</ValueDialog>
+					<Visible>bAddUnistrut == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>UnistrutQuantity</Name>
+					<Text>Quantity per wall</Text>
+					<TextId>3203</TextId>
+					<Value>2</Value>
+					<ValueType>Integer</ValueType>
+					<MinValue>1</MinValue>
+					<MaxValue>50</MaxValue>
+					<Visible>bAddUnistrut == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>UnistrutSpacing</Name>
+					<Text>Spacing</Text>
+					<TextId>3204</TextId>
+					<Value>609.6</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>2'</ImperialValue>
+					<MinValue>0</MinValue>
+					<Visible>bAddUnistrut == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>UnistrutOffset</Name>
+					<Text>Offset from edge/opening</Text>
+					<TextId>3205</TextId>
+					<Value>152.4</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>6"</ImperialValue>
+					<MinValue>0</MinValue>
+					<Visible>bAddUnistrut == True</Visible>
+				</Parameter>
+	</Page>
+
+	<!-- Ladder Page -->
+	<Page>
+		<Name>PageLadder</Name>
+		<Text>Ladder</Text>
+		<TextId>3300</TextId>
+
+				<Parameter>
+					<Name>bAddLadder</Name>
+					<Text>Include ladder</Text>
+					<TextId>3301</TextId>
+					<Value>False</Value>
+					<ValueType>CheckBox</ValueType>
+				</Parameter>
+				<Parameter>
+					<Name>LadderFixturePath</Name>
+					<Text>Rung fixture (.pfx)</Text>
+					<TextId>3302</TextId>
+					<Value>USR\Library\US Toolbox\Fixtures\Buried structures\12'' Step.pfx</Value>
+					<ValueType>String</ValueType>
+					<ValueDialog>FixtureDialog</ValueDialog>
+					<Visible>bAddLadder == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>LadderWall</Name>
+					<Text>Wall</Text>
+					<TextId>3303</TextId>
+					<Value>Front wall</Value>
+					<ValueType>StringComboBox</ValueType>
+					<ValueList>Front wall|Back wall|Left wall|Right wall</ValueList>
+					<Visible>bAddLadder == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>LadderSpacing</Name>
+					<Text>Vertical spacing</Text>
+					<TextId>3304</TextId>
+					<Value>304.8</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>1'</ImperialValue>
+					<MinValue>0</MinValue>
+					<Visible>bAddLadder == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>LadderFirstRung</Name>
+					<Text>First rung from bottom</Text>
+					<TextId>3305</TextId>
+					<Value>304.8</Value>
+					<ValueType>Length</ValueType>
+					<ImperialValue>1'</ImperialValue>
+					<MinValue>0</MinValue>
+					<Visible>bAddLadder == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>LadderOffset</Name>
+					<Text>Offset from wall center</Text>
+					<TextId>3306</TextId>
+					<Value>0</Value>
+					<ValueType>Length</ValueType>
+					<MinValue>-1000000000</MinValue>
+					<MaxValue>1000000000</MaxValue>
+					<Visible>bAddLadder == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>LadderRotX</Name>
+					<Text>Rotation about fixture X</Text>
+					<TextId>3307</TextId>
+					<Value>0</Value>
+					<ValueType>Angle</ValueType>
+					<Visible>bAddLadder == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>LadderRotZ</Name>
+					<Text>Rotation about fixture Z</Text>
+					<TextId>3308</TextId>
+					<Value>0</Value>
+					<ValueType>Angle</ValueType>
+					<Visible>bAddLadder == True</Visible>
+				</Parameter>
+	</Page>
+
 	<!-- Style Page -->
 	<Page>
         <Name>PageStyle</Name>
@@ -2756,6 +3027,64 @@
 				<TextId>e_HELPCONSTRUCTION</TextId>
 				<Value>False</Value>
 				<ValueType>CheckBox</ValueType>
+			</Parameter>
+			<Parameter>
+				<Name>ExpanderDimPoints</Name>
+				<Text>Dimension point fixtures</Text>
+				<TextId>3400</TextId>
+				<Value>False</Value>
+				<ValueType>Expander</ValueType>
+
+				<Parameter>
+					<Name>DimPtRectCorners</Name>
+					<Text>Rectangular opening corners</Text>
+					<TextId>3401</TextId>
+					<Value>False</Value>
+					<ValueType>CheckBox</ValueType>
+				</Parameter>
+				<Parameter>
+					<Name>DimPtRectFixturePath</Name>
+					<Text>Opening corner fixture</Text>
+					<TextId>3402</TextId>
+					<Value>USR\Library\US Toolbox\Fixtures\Marking\Dimension point.pfx</Value>
+					<ValueType>String</ValueType>
+					<ValueDialog>FixtureDialog</ValueDialog>
+					<Visible>DimPtRectCorners == True</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>DimPtCircle</Name>
+					<Text>Round openings</Text>
+					<TextId>3403</TextId>
+					<Value>None</Value>
+					<ValueType>StringComboBox</ValueType>
+					<ValueList>None|Center|Extents</ValueList>
+				</Parameter>
+				<Parameter>
+					<Name>DimPtCircleFixturePath</Name>
+					<Text>Round opening fixture</Text>
+					<TextId>3404</TextId>
+					<Value>USR\Library\US Toolbox\Fixtures\Marking\Dimension point.pfx</Value>
+					<ValueType>String</ValueType>
+					<ValueDialog>FixtureDialog</ValueDialog>
+					<Visible>DimPtCircle != 'None'</Visible>
+				</Parameter>
+				<Parameter>
+					<Name>DimPtVaultCorners</Name>
+					<Text>Vault corners</Text>
+					<TextId>3405</TextId>
+					<Value>None</Value>
+					<ValueType>StringComboBox</ValueType>
+					<ValueList>None|Interior|Exterior|Both</ValueList>
+				</Parameter>
+				<Parameter>
+					<Name>DimPtCornerFixturePath</Name>
+					<Text>Vault corner fixture</Text>
+					<TextId>3406</TextId>
+					<Value>USR\Library\US Toolbox\Fixtures\Marking\Dimension point.pfx</Value>
+					<ValueType>String</ValueType>
+					<ValueDialog>FixtureDialog</ValueDialog>
+					<Visible>DimPtVaultCorners != 'None'</Visible>
+				</Parameter>
 			</Parameter>
     </Page>
 

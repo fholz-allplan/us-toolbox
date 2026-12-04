@@ -139,8 +139,9 @@ class PrecastVaultTopSlab(VaultPartReinforcement):
             trans_vec = AllplanGeo.Vector3D(AllplanGeo.Point3D(), pnt)
             placement_mat.Translate(trans_vec)
 
-            self.library_ele_list.append(
-                self.get_library_element(placement_mat))
+            lib_ele = self.get_library_element(placement_mat)
+            if lib_ele is not None:
+                self.library_ele_list.append(lib_ele)
 
     def __fill_points_list(self, length, width, top_level):
         return [AllplanGeo.Point3D(-0.5 * length, -0.5 * width, top_level),
@@ -209,7 +210,9 @@ class PrecastVaultTopSlab(VaultPartReinforcement):
             rplacer.z_cover = self.z_cover
             rplacer.step_x = self.step_top_mat[eDir.X]
             rplacer.step_y = self.step_top_mat[eDir.Y]
-            rplacer.bot_dir = self.bot_dir
+            # Outermost top-mat layer (from the top face) matches the outermost bottom-mat layer
+            # (from the bottom face), which is bot_dir.
+            rplacer.bot_dir = eDir.invert(self.bot_dir)
             rplacer.min_rebar_segment = self.min_rebar_segment
             rplacer.consider_replacement_bars = self.with_replacement_bars
             rplacer.replacement_bars_multiplier = self.vault.replacement_bars_multiplier

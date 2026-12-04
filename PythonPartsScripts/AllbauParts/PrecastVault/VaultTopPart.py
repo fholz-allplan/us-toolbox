@@ -179,8 +179,9 @@ class PrecastVaultTopPart(VaultPartReinforcement):
             trans_vec = AllplanGeo.Vector3D(AllplanGeo.Point3D(), pnt)
             placement_mat.Translate(trans_vec)
 
-            self.library_ele_list.append(
-                self.get_library_element(placement_mat))
+            lib_ele = self.get_library_element(placement_mat)
+            if lib_ele is not None:
+                self.library_ele_list.append(lib_ele)
 
     def __fill_points_list(self, length, width, top_level):
         return [AllplanGeo.Point3D(-0.5 * length, -0.5 * width, top_level),
@@ -504,7 +505,9 @@ class PrecastVaultTopPart(VaultPartReinforcement):
             rplacer.min_rebar_segment = self.min_rebar_segment
             rplacer.consider_replacement_bars = self.with_replacement_bars
             rplacer.replacement_bars_multiplier = self.vault.replacement_bars_multiplier
-            rplacer.bot_dir = self.bot_dir_s
+            # This mat lies at the slab bottom face; the straight slab bars at the top face have
+            # invert(bot_dir_s) outermost, so the outermost bottom-face layer must run the same way.
+            rplacer.bot_dir = eDir.invert(self.bot_dir_s)
             if self.holes:
                 for hole in self.holes:
                     reinf_concrete_distance = rplacer.z_cover + rplacer.get_d(eDir.invert(rplacer.bot_dir)) / 2. + rplacer.get_d(rplacer.bot_dir)

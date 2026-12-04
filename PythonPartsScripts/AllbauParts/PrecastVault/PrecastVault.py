@@ -86,6 +86,157 @@ def on_control_event(build_ele, event_id):
     return False
 
 
+def _pval(build_ele, name, default=None):
+    """Value of an optional palette parameter (older palettes do not define the v2 parameters)."""
+    try:
+        param = getattr(build_ele, name, None)
+    except AttributeError:
+        param = None
+    return param.value if param is not None else default
+
+
+def _legacy_fixture_spec(build_ele, name):
+    fixture = _pval(build_ele, name)
+    if fixture is None:
+        return None
+    return (fixture.GetPath(), fixture.GetGroup(), fixture.GetElement())
+
+
+def _fixture_spec(build_ele, path_name, legacy_name=None):
+    """Library file path (v2 palette) or legacy Fixture tuple (original palette)."""
+    path = _pval(build_ele, path_name)
+    if path is not None:
+        return str(path)
+    if legacy_name:
+        return _legacy_fixture_spec(build_ele, legacy_name)
+    return None
+
+
+WALL_NAMES = {'Front wall': 'front', 'Back wall': 'back', 'Left wall': 'left', 'Right wall': 'right'}
+
+
+def inner_wall_frames(length, width):
+    """
+    Inner wall faces in vault coordinates (origin = inner bottom center, z = 0 top of bottom slab).
+    side -> ((center x, center y), tangent U, inward normal N, wall length)
+    U follows the BoxMatrixProvider wall x axis.
+    """
+    return {
+        'front': ((0., -width / 2.), (1., 0., 0.), (0., 1., 0.), length),
+        'back': ((0., width / 2.), (-1., 0., 0.), (0., -1., 0.), length),
+        'left': ((-length / 2., 0.), (0., -1., 0.), (1., 0., 0.), width),
+        'right': ((length / 2., 0.), (0., 1., 0.), (-1., 0., 0.), width),
+    }
+
+
+def wall_point(frame, u, z):
+    """Point on the inner wall face, u measured from the wall center along U."""
+    (cx, cy), tangent, _, _ = frame
+    return (cx + u * tangent[0], cy + u * tangent[1], z)
+
+
+def wall_u(frame, x, y):
+    (cx, cy), tangent, _, _ = frame
+    return (x - cx) * tangent[0] + (y - cy) * tangent[1]
+
+
+def centered_positions(count, spacing):
+    """count positions with the given spacing, centered on 0."""
+    return [(k - (count - 1) / 2.) * spacing for k in range(max(0, count))]
+
+
+def unistrut_segments(z_bottom, z_top, offset, blockers, joints=(), min_len=1.0):
+    """
+    Vertical segments from z_bottom + offset to z_top - offset, split at the part joints and
+    interrupted by (zmin, zmax) openings; held back by offset at every end.
+    """
+    breaks = [z_bottom] + sorted(j for j in joints if z_bottom + 1e-6 < j < z_top - 1e-6) + [z_top]
+    segments = [(a + offset, b - offset) for a, b in zip(breaks, breaks[1:])]
+    for zmin, zmax in blockers:
+        cut_a, cut_b = zmin - offset, zmax + offset
+        trimmed = []
+        for a, b in segments:
+            if cut_b <= a or cut_a >= b:
+                trimmed.append((a, b))
+                continue
+            if cut_a > a:
+                trimmed.append((a, cut_a))
+            if cut_b < b:
+                trimmed.append((cut_b, b))
+        segments = trimmed
+    return [(a, b) for a, b in segments if b - a > min_len]
+
+
+def wall_fixture_axes(tangent, normal, rot_x_deg=0., rot_z_deg=0.):
+    """
+    World X and Z axes of a fixture placed on an inner wall face.
+    The fixture is used as modeled in plan: local X along the wall, local Y into the vault, local Z up;
+    then rotated about its local X (rot_x) and local Z (rot_z): R = Rz * Rx.
+    """
+    ax, az = math.radians(rot_x_deg), math.radians(rot_z_deg)
+    cx, sx, cz, sz = math.cos(ax), math.sin(ax), math.cos(az), math.sin(az)
+
+    def rot(v):
+        v = (v[0], cx * v[1] - sx * v[2], sx * v[1] + cx * v[2])
+        return (cz * v[0] - sz * v[1], sz * v[0] + cz * v[1], v[2])
+
+    up = (0., 0., 1.)
+
+    def to_world(v):
+        return tuple(v[0] * tangent[i] + v[1] * normal[i] + v[2] * up[i] for i in range(3))
+
+    return to_world(rot((1., 0., 0.))), to_world(rot((0., 0., 1.)))
+
+
+def vault_corner_points(mode, length, width, t_long, t_short, ledge_long, ledge_short,
+                        t_bottom, t_top, joints, has_top_slab, split_bottom, split_top):
+    """
+    Interior and/or exterior vertical-edge corner points at the bottom and top of each precast piece.
+    joints: inner z levels [0, j1, ..., H] of the wall parts. mode: 'Interior', 'Exterior' or 'Both'.
+    """
+    wall = (length / 2. + t_short, width / 2. + t_long)
+    base = (wall[0] + ledge_short, wall[1] + ledge_long)
+    inner = (length / 2., width / 2.)
+    exterior, interior = [], []
+    count = len(joints) - 1
+    if split_bottom:
+        exterior += [(-t_bottom, base), (0., base)]
+    for k in range(count):
+        z_bot, z_top = joints[k], joints[k + 1]
+        exterior.append((z_bot, wall) if (k > 0 or split_bottom) else (-t_bottom, base))
+        exterior.append((z_top + t_top, wall) if (k == count - 1 and has_top_slab and not split_top)
+                        else (z_top, wall))
+        interior += [(z_bot, inner), (z_top, inner)]
+    if has_top_slab and split_top and count > 0:
+        exterior += [(joints[-1], wall), (joints[-1] + t_top, wall)]
+
+    levels = []
+    if mode in ('Interior', 'Both'):
+        levels += interior
+    if mode in ('Exterior', 'Both'):
+        levels += exterior
+    points, seen = [], set()
+    for z, (hx, hy) in levels:
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            pnt = (sx * hx, sy * hy, z)
+            key = tuple(round(c, 3) for c in pnt)
+            if key not in seen:
+                seen.add(key)
+                points.append(pnt)
+    return points
+
+
+def _hole_extra_params(prefix):
+    """Per-opening v2 parameters copied to newly added openings."""
+    names = [f'{prefix}HoleArray', f'{prefix}HoleArrayCntX', f'{prefix}HoleArraySpcX',
+             f'{prefix}HoleArrayCntY', f'{prefix}HoleArraySpcY', f'{prefix}HoleEncl',
+             f'{prefix}HoleEnclWidth', f'{prefix}HoleEnclHeight', f'{prefix}HoleEnclDepth',
+             f'{prefix}EnclConcreteRbGroup', f'{prefix}EnclRecessRbGroup']
+    if prefix == 'Round':
+        names += ['RoundHolePipeD', 'RoundHoleInvert', 'RoundHoleOffset']
+    return names
+
+
 def modify_element_property(build_ele, name, value, hole_info=None):
     """
     Modify property of element
@@ -337,24 +488,23 @@ class PrecastVault(SectionDimensionsInterface):
         self.rcom_prop.Layer = build_ele.RLayer.value
 
         # ---------- Lifters Properties ----------
+        self.lifters_data['include_lifters'] = self.build_ele.bAddLifters.value
+        self.lifters_data['include_pull_steel'] = self.build_ele.bAddPullSteel.value
+        self.lifters_data['pull_iron_placement'] = _pval(build_ele, 'PullIronPlacement', 'Slab')
+        self.lifters_data['pull_steel_spec'] = _fixture_spec(build_ele, 'PullIronFixturePath', 'PullSteelProp')
         if self.build_ele.FixtureCatalog.value == 0:  # From library
-            fixture = self.build_ele.LifterFixtureProp.value
-            self.lifters_data['include_lifters'] = self.build_ele.bAddLifters.value
-            self.lifters_data['fixture_path'] = fixture.GetPath()
-            self.lifters_data['fixture_group'] = fixture.GetGroup()
-            self.lifters_data['fixture_element'] = fixture.GetElement()
-            pull_steel = self.build_ele.PullSteelProp.value
-            self.lifters_data['include_pull_steel'] = self.build_ele.bAddPullSteel.value
-            self.lifters_data['pull_steel_path'] = pull_steel.GetPath()
-            self.lifters_data['pull_steel_group'] = pull_steel.GetGroup()
-            self.lifters_data['pull_steel_element'] = pull_steel.GetElement()
+            self.lifters_data['fixture_spec'] = _fixture_spec(build_ele, 'LifterFixturePath', 'LifterFixtureProp')
         else:  # From Manufacturer's catalog
             path = self.build_ele.ProductFixturePath.value
             if path.find(":") == -1:
                 path = AllplanSettings.AllplanPaths.GetStdPath() + build_ele.ProductFixturePath.value
-            self.lifters_data['fixture_path'] = path
-            self.lifters_data['fixture_group'] = self.build_ele.ProductFixtureGroup.value
-            self.lifters_data['fixture_element'] = self.build_ele.ProductFixtureElement.value
+            self.lifters_data['fixture_spec'] = (path,
+                                                 self.build_ele.ProductFixtureGroup.value,
+                                                 self.build_ele.ProductFixtureElement.value)
+        if self.lifters_data['include_lifters'] and not self.lifters_data['fixture_spec']:
+            print("Vault: lifters enabled but no lifter fixture selected")
+        if self.lifters_data['include_pull_steel'] and not self.lifters_data['pull_steel_spec']:
+            print("Vault: pull irons enabled but no pull iron fixture selected")
 
         self.lifters_data['lifters_input_mode'] = self.build_ele.SlabLiftersDistanceInputMode.value
         self.lifters_data['lifters_x'] = self.build_ele.SlabLiftersDistanceFromShortSide.value
@@ -539,32 +689,22 @@ class PrecastVault(SectionDimensionsInterface):
 
     def read_terminator_input(self, build_ele):
 
-        if self.round_holes_count > 0:
-            for i in range(self.round_holes_count):
-                terminator = getattr(build_ele, 'RoundHoleTerminatorProp' + str(i + 1)).value
+        for prefix, count, hole_type in (('Round', self.round_holes_count, 'RoundHoleFree'),
+                                         ('Rect', self.rect_holes_count, 'RectangularHoleFree')):
+            for i in range(1, count + 1):
                 terminator_data = {
-                    'enable': int(getattr(build_ele, 'TerminatorRoundHole' + str(i + 1)).value),
-                    'number': int(getattr(build_ele, 'RoundHoleTerminatorNumber' + str(i + 1)).value),
-                    'terminator_path': terminator.GetPath(),
-                    'terminator_group': terminator.GetGroup(),
-                    'terminator_element': terminator.GetElement(),
-                    'hole_type': 'RoundHoleFree'
+                    'enable': bool(getattr(build_ele, f'Terminator{prefix}Hole{i}').value),
+                    'number': int(getattr(build_ele, f'{prefix}HoleTerminatorNumber{i}').value),
+                    'spec': _fixture_spec(build_ele, f'{prefix}HoleTerminatorPath{i}',
+                                          f'{prefix}HoleTerminatorProp{i}'),
+                    # The original palette placed terminators on the inside face
+                    'face': _pval(build_ele, f'{prefix}HoleFixtureFace{i}', 'Inside'),
+                    'rot_h': _pval(build_ele, f'{prefix}HoleFixtureRotH{i}', 0.),
+                    'rot_n': _pval(build_ele, f'{prefix}HoleFixtureRotN{i}', 0.),
+                    'hole_type': hole_type
                 }
-
-                self.terminators_data.append(terminator_data)
-
-        if self.rect_holes_count > 0:
-            for i in range(self.rect_holes_count):
-                terminator = getattr(build_ele, 'RectHoleTerminatorProp' + str(i + 1)).value
-                terminator_data = {
-                    'enable': getattr(build_ele, 'TerminatorRectHole' + str(i + 1)).value,
-                    'number': int(getattr(build_ele, 'RectHoleTerminatorNumber' + str(i + 1)).value),
-                    'terminator_path': terminator.GetPath(),
-                    'terminator_group': terminator.GetGroup(),
-                    'terminator_element': terminator.GetElement(),
-                    'hole_type': 'RectangularHoleFree'
-                }
-
+                if terminator_data['enable'] and not terminator_data['spec']:
+                    print(f"Vault: terminator enabled for {prefix.lower()} opening {i} but no fixture selected")
                 self.terminators_data.append(terminator_data)
 
     def read_holes_input(self, build_ele):
@@ -572,7 +712,6 @@ class PrecastVault(SectionDimensionsInterface):
         Hole data reader from building element
         :return:
         """
-        # self.__factory_coord_sys_show()
         holes_data = []
         hole_recess = dict()
         holes_data_dict = {'front': [],
@@ -585,152 +724,153 @@ class PrecastVault(SectionDimensionsInterface):
 
         factory = HoleFactory(self.build_ele, self.length,
                               self.width, self.height - self.dropkey_depth, 'left')
+        elevation_mode = _pval(build_ele, 'HeightInputMode', 'Simple height split') == 'Elevations'
 
-        if self.round_holes_count > 0:
-            for i in range(self.round_holes_count):
-                side = getattr(build_ele, 'RoundHoleMember' + str(i + 1)).value
-                d = getattr(build_ele, 'RoundHoleDiameter' + str(i + 1)).value
-                x = getattr(build_ele, 'RoundHoleX' + str(i + 1)).value
-                y = getattr(build_ele, 'RoundHoleY' + str(i + 1)).value
-                depth = getattr(build_ele, 'RoundHoleDepth' + str(i + 1)).value
-                recess_type = getattr(build_ele, 'RoundAddRecessRbGroup' + str(i + 1)).value
+        def depth_values(side, depth_in, gui_depth_name, concrete_cover_side):
+            """(con_cov, depth, length, center_Z) or None when the hole is outside of the member."""
+            con_cov = self.get_side_con_cov(side)
+            depth = con_cov - (depth_in or con_cov)
+            if depth > con_cov:
+                if gui_depth_name:
+                    getattr(build_ele, gui_depth_name).value = 0
+                return None
+            if depth == con_cov:
+                return None
+            if depth < 0 and gui_depth_name:
+                getattr(build_ele, gui_depth_name).value = con_cov
 
-                # 0 - inside; 1 - outside
-                concrete_cover_side = getattr(build_ele, 'RoundAddConcreteRbGroup' + str(i + 1)).value
-                side = side.split()[0].lower()
+            # 1: concrete starts outside; 0: concrete starts inside
+            if concrete_cover_side == 1:
+                center_Z = 0
+            elif concrete_cover_side == 0:
+                center_Z = depth
+            else:
+                raise Exception("No such Concrete radio button!")
+            return con_cov, depth, con_cov - depth, center_Z
 
-                con_cov = self.get_side_con_cov(side)
-                if depth == 0:
-                    if side == "top":
-                        depth = self.top_slab_thickness + self.dropkey_depth
-                    elif side == "bottom":
-                        depth = self.bottom_slab_thickness
-                    elif side == "front":
-                        depth = self.wall_thickness_long
-                    elif side == "back":
-                        depth = self.wall_thickness_long
-                    elif side == "left":
-                        depth = self.wall_thickness_short
-                    elif side == "right":
-                        depth = self.wall_thickness_short
-                    else:
-                        raise Exception("No such side!")
-                print('depth1', depth)
-                depth = con_cov - depth
-                if(depth > con_cov):
-                    #ret = AllplanUtil.ShowMessageBox("Warning: Hole is outside of PP geometry", AllplanUtil.MB_OK)
-                    getattr(build_ele, 'RoundHoleDepth' + str(i + 1)).value = 0
+        def register(hole, side, dv, recess_type, concrete_cover_side, is_enclosure=False):
+            con_cov, depth = dv[0], dv[1]
+            hole.recess_type = recess_type
+            hole.concrete_cover_side = concrete_cover_side
+            hole.side = side
+            hole.con_cov = con_cov
+            hole.depth = depth
+            hole.is_enclosure = is_enclosure
+            if not hole.is_valid():
+                return
+            holes_data.append(hole)
+            holes_data_dict[side].append(hole)
+            holes_sides[hole] = side
+            # 0 - Full; 1 - Partial; 2 - None
+            hole_recess[hole] = {0: con_cov, 1: None, 2: 0}.get(recess_type)
+
+        def array_input(prefix, i):
+            if not _pval(build_ele, f'{prefix}HoleArray{i}', False):
+                return 1, 1, 0., 0.
+            return (max(1, int(_pval(build_ele, f'{prefix}HoleArrayCntX{i}', 1))),
+                    max(1, int(_pval(build_ele, f'{prefix}HoleArrayCntY{i}', 1))),
+                    _pval(build_ele, f'{prefix}HoleArraySpcX{i}', 0.),
+                    _pval(build_ele, f'{prefix}HoleArraySpcY{i}', 0.))
+
+        def add_openings(prefix, i, side, size_w, size_h, x, y, depth_vals, recess_type,
+                         concrete_cover_side, make_hole, gui_y=True):
+            """Parent opening, its array copies and the optional encompassing opening."""
+            factory.matrix_config(side)
+            factory.gui_parameters_dict['x'] = x
+            factory.gui_parameters_dict['y'] = y if gui_y else None
+            parent = make_hole(x, y)
+            register(parent, side, depth_vals, recess_type, concrete_cover_side)
+            if not parent.is_valid():
+                return
+            base_x, base_y = factory.last_xy
+
+            cnt_x, cnt_y, spc_x, spc_y = array_input(prefix, i)
+            factory.gui_parameters_dict = {'x': None, 'y': None}
+            for iy in range(cnt_y):
+                for ix in range(cnt_x):
+                    if ix == 0 and iy == 0:
+                        continue
+                    px, py = base_x + ix * spc_x, base_y + iy * spc_y
+                    if not factory.fits(size_w, size_h, px, py):
+                        print(f"Vault: {prefix.lower()} opening {i} array copy ({ix + 1}, {iy + 1}) "
+                              "is outside of the member - skipped")
+                        continue
+                    register(make_hole(px, py), side, depth_vals, recess_type, concrete_cover_side)
+
+            if _pval(build_ele, f'{prefix}HoleArray{i}', False) and _pval(build_ele, f'{prefix}HoleEncl{i}', False):
+                enc_w = _pval(build_ele, f'{prefix}HoleEnclWidth{i}', 0.)
+                enc_h = _pval(build_ele, f'{prefix}HoleEnclHeight{i}', 0.)
+                if enc_w <= 0 or enc_h <= 0:
+                    return
+                center_x = base_x + size_w / 2 + (cnt_x - 1) * spc_x / 2
+                center_y = base_y + size_h / 2 + (cnt_y - 1) * spc_y / 2
+                ex, ey = center_x - enc_w / 2, center_y - enc_h / 2
+                if not factory.fits(enc_w, enc_h, ex, ey):
+                    print(f"Vault: encompassing opening of {prefix.lower()} opening {i} "
+                          "is outside of the member - skipped")
+                    return
+                enc_ccs = _pval(build_ele, f'{prefix}EnclConcreteRbGroup{i}', 0)
+                enc_dv = depth_values(side, _pval(build_ele, f'{prefix}HoleEnclDepth{i}', 0.),
+                                      f'{prefix}HoleEnclDepth{i}', enc_ccs)
+                if enc_dv is None:
+                    return
+                enclosure = factory.rect_hole(enc_w, enc_h, ex, ey, i, enc_dv[2], enc_dv[3])
+                register(enclosure, side, enc_dv, _pval(build_ele, f'{prefix}EnclRecessRbGroup{i}', 0),
+                         enc_ccs, is_enclosure=True)
+
+        for i in range(1, self.round_holes_count + 1):
+            side = getattr(build_ele, f'RoundHoleMember{i}').value.split()[0].lower()
+            d = getattr(build_ele, f'RoundHoleDiameter{i}').value
+            x = getattr(build_ele, f'RoundHoleX{i}').value
+            y = getattr(build_ele, f'RoundHoleY{i}').value
+            depth_in = getattr(build_ele, f'RoundHoleDepth{i}').value
+            recess_type = getattr(build_ele, f'RoundAddRecessRbGroup{i}').value
+            concrete_cover_side = getattr(build_ele, f'RoundAddConcreteRbGroup{i}').value
+
+            pipe_mode = elevation_mode and side in ('front', 'back', 'left', 'right') and \
+                _pval(build_ele, f'RoundHolePipeD{i}') is not None
+            if pipe_mode:
+                pipe_d = _pval(build_ele, f'RoundHolePipeD{i}', 0.)
+                offset = _pval(build_ele, f'RoundHoleOffset{i}', 0.)
+                if pipe_d <= 0 or self.bottom_elevation is None:
                     continue
-                elif(depth == con_cov):
-                    continue
-                elif(depth < 0):
-                    getattr(build_ele, 'RoundHoleDepth' + str(i + 1)).value = con_cov
-
-                # if contcrete starts outside
-                if concrete_cover_side == 1:
-                    length = con_cov - depth
-                    center_Z = 0
-                # if concrete starts inside
-                elif concrete_cover_side == 0:
-                    length = con_cov - depth
-                    center_Z = depth
-                else:
-                    raise Exception("No such Concrete radio button!")
-
+                d = pipe_d + 2 * offset
+                y = _pval(build_ele, f'RoundHoleInvert{i}', 0.) - offset - self.bottom_elevation
                 factory.matrix_config(side)
-                factory.gui_parameters_dict['x'] = x
-                factory.gui_parameters_dict['y'] = y
-                hole = factory.round_hole(d, x, y, i+1, length, center_Z)
-                if hole.is_valid():
-                    holes_data.append(hole)
-                    holes_data_dict[side].append(hole)
-                    holes_sides[hole] = side
-                    # Full
-                    if recess_type == 0:
-                        hole_recess[hole] = con_cov
-                    # Partial
-                    elif recess_type == 1:
-                        hole_recess[hole] = None
-                    # None
-                    elif recess_type == 2:
-                        hole_recess[hole] = 0
-                hole.recess_type = recess_type
-                hole.concrete_cover_side = concrete_cover_side
-                hole.side = side
-                hole.con_cov = con_cov
-                hole.depth = depth
-
-        if self.rect_holes_count > 0:
-            for i in range(self.rect_holes_count):
-                side = getattr(build_ele, 'RectHoleMember' + str(i + 1)).value
-                width = getattr(build_ele, 'RectHoleWidth' + str(i + 1)).value
-                height = getattr(build_ele, 'RectHoleHeight' + str(i + 1)).value
-                x = getattr(build_ele, 'RectHoleX' + str(i + 1)).value
-                y = getattr(build_ele, 'RectHoleY' + str(i + 1)).value
-                depth = getattr(build_ele, 'RectHoleDepth' + str(i + 1)).value
-                recess_type = getattr(build_ele, 'RectAddRecessRbGroup' + str(i + 1)).value
-
-                side = side.split()[0].lower()
-                con_cov = self.get_side_con_cov(side)
-                concrete_cover_side = getattr(build_ele, 'RectAddConcreteRbGroup' + str(i + 1)).value
-                if(depth == 0):
-                    if side == "top":
-                        depth = self.top_slab_thickness + self.dropkey_depth
-                    elif side == "bottom":
-                        depth = self.bottom_slab_thickness
-                    elif side == "front":
-                        depth = self.wall_thickness_long
-                    elif side == "back":
-                        depth = self.wall_thickness_long
-                    elif side == "left":
-                        depth = self.wall_thickness_short
-                    elif side == "right":
-                        depth = self.wall_thickness_short
-                    else:
-                        raise Exception("No such side!")
-                depth = con_cov - depth
-                if(depth > con_cov):
-                    #ret = AllplanUtil.ShowMessageBox("Warning: Hole is outside of PP geometry", AllplanUtil.MB_OK)
-                    getattr(build_ele, 'RectHoleDepth' + str(i + 1)).value = 0
+                max_y = factory.max_xy()[1] or 0.
+                if y < 0 or y > max_y - d:
+                    print(f"Vault: pipe opening {i} (elevation {y:.1f} above bottom) does not fit "
+                          "in the wall height - skipped")
                     continue
-                elif(depth == con_cov):
-                    continue
-                elif(depth < 0):
-                    getattr(build_ele, 'RectHoleDepth' + str(i + 1)).value = con_cov
 
+            dv = depth_values(side, depth_in, f'RoundHoleDepth{i}', concrete_cover_side)
+            if dv is None:
+                continue
 
-                # if contcrete starts outside
-                if concrete_cover_side == 1:
-                    length = con_cov - depth
-                    center_Z = 0
-                # if concrete starts inside
-                elif concrete_cover_side == 0:
-                    length = con_cov - depth
-                    center_Z = depth
-                else:
-                    raise Exception("No such Concrete radio button!")
-                factory.matrix_config(side)
-                factory.gui_parameters_dict['x'] = x
-                factory.gui_parameters_dict['y'] = y
-                hole = factory.rect_hole(width, height, x, y, i+1, length, center_Z)
-                if hole.is_valid():
-                    holes_data.append(hole)
-                    holes_data_dict[side].append(hole)
-                    holes_sides[hole] = side
-                    # Full
-                    if recess_type == 0:
-                        hole_recess[hole] = con_cov
-                    # Partial
-                    elif recess_type == 1:
-                        hole_recess[hole] = None
-                    # None
-                    elif recess_type == 2:
-                        hole_recess[hole] = 0
-                hole.recess_type = recess_type
-                hole.concrete_cover_side = concrete_cover_side
-                hole.side = side
-                hole.con_cov = con_cov
-                hole.depth = depth
+            def make_round(px, py, d=d, i=i, dv=dv):
+                return factory.round_hole(d, px, py, i, dv[2], dv[3])
+
+            add_openings('Round', i, side, d, d, x, y, dv, recess_type, concrete_cover_side,
+                         make_round, gui_y=not pipe_mode)
+
+        for i in range(1, self.rect_holes_count + 1):
+            side = getattr(build_ele, f'RectHoleMember{i}').value.split()[0].lower()
+            width = getattr(build_ele, f'RectHoleWidth{i}').value
+            height = getattr(build_ele, f'RectHoleHeight{i}').value
+            x = getattr(build_ele, f'RectHoleX{i}').value
+            y = getattr(build_ele, f'RectHoleY{i}').value
+            depth_in = getattr(build_ele, f'RectHoleDepth{i}').value
+            recess_type = getattr(build_ele, f'RectAddRecessRbGroup{i}').value
+            concrete_cover_side = getattr(build_ele, f'RectAddConcreteRbGroup{i}').value
+
+            dv = depth_values(side, depth_in, f'RectHoleDepth{i}', concrete_cover_side)
+            if dv is None:
+                continue
+
+            def make_rect(px, py, width=width, height=height, i=i, dv=dv):
+                return factory.rect_hole(width, height, px, py, i, dv[2], dv[3])
+
+            add_openings('Rect', i, side, width, height, x, y, dv, recess_type, concrete_cover_side, make_rect)
 
         return holes_data, holes_data_dict, holes_sides, hole_recess
 
@@ -957,6 +1097,7 @@ class PrecastVault(SectionDimensionsInterface):
 
 
         self.library_ele_list.extend(self.create_terminators())
+        self.library_ele_list.extend(self.create_wall_fixtures())
 
         if self.with_views:
             self.create_views()
@@ -1093,6 +1234,174 @@ class PrecastVault(SectionDimensionsInterface):
 
         return parts
 
+    def inner_face_opening_ranges(self, side, frame):
+        """(umin, umax, zmin, zmax) of openings on the wall that reach the inner face."""
+        ranges = []
+        for hole in self.hole_data_dict.get(side, []):
+            if getattr(hole, 'center_Z', 0) > 1e-6:
+                continue
+            p1, p2 = hole.get_coord_range()
+            u1, u2 = wall_u(frame, p1.X, p1.Y), wall_u(frame, p2.X, p2.Y)
+            ranges.append((min(u1, u2), max(u1, u2), min(p1.Z, p2.Z), max(p1.Z, p2.Z)))
+        return ranges
+
+    def wall_fixture(self, spec, frame, u, z, rot_x=0., rot_z=0.):
+        x_axis, z_axis = wall_fixture_axes(frame[1], frame[2], rot_x, rot_z)
+        placement = AllplanGeo.AxisPlacement3D(AllplanGeo.Point3D(*wall_point(frame, u, z)),
+                                               AllplanGeo.Vector3D(*x_axis),
+                                               AllplanGeo.Vector3D(*z_axis))
+        return make_library_element(spec, placement.GetTransformationMatrix())
+
+    def create_wall_fixtures(self):
+        """Unistruts, wall pull irons and ladder rungs on the inner wall faces."""
+        elements = []
+        build_ele = self.build_ele
+        ceiling = self.height - (self.dropkey_depth if self.isTopSlab else 0.)
+        frames = inner_wall_frames(self.length, self.width)
+
+        # ---------- Unistrut ----------
+        if _pval(build_ele, 'bAddUnistrut', False):
+            spec = _pval(build_ele, 'UnistrutFixturePath', '')
+            count = int(_pval(build_ele, 'UnistrutQuantity', 0))
+            spacing = _pval(build_ele, 'UnistrutSpacing', 0.)
+            offset = _pval(build_ele, 'UnistrutOffset', 0.)
+            if not spec:
+                print("Vault: Unistrut enabled but no Unistrut fixture (.lfx) selected")
+            else:
+                for side, frame in frames.items():
+                    openings = self.inner_face_opening_ranges(side, frame)
+                    for u in centered_positions(count, spacing):
+                        if abs(u) > frame[3] / 2. + 1e-6:
+                            print(f"Vault: Unistrut at {u:.1f} is outside of the {side} wall - skipped")
+                            continue
+                        blockers = [(zmin, zmax) for umin, umax, zmin, zmax in openings
+                                    if umin - offset <= u <= umax + offset]
+                        for z0, z1 in unistrut_segments(0., ceiling, offset, blockers, self.part_joints()):
+                            polyline = AllplanGeo.Polyline3D()
+                            polyline += AllplanGeo.Point3D(*wall_point(frame, u, z0))
+                            polyline += AllplanGeo.Point3D(*wall_point(frame, u, z1))
+                            ele = make_library_element(spec, AllplanGeo.Matrix3D(), polyline)
+                            if ele is not None:
+                                elements.append(ele)
+
+        # ---------- Pull irons on walls ----------
+        if self.lifters_data.get('include_pull_steel') and \
+                self.lifters_data.get('pull_iron_placement') == 'Wall' and self.lifters_data.get('pull_steel_spec'):
+            z = _pval(build_ele, 'PullIronWallHeight', 0.)
+            spacing = _pval(build_ele, 'PullIronWallSpacing', 0.)
+            rot_x = _pval(build_ele, 'PullIronRotX', 0.)
+            rot_z = _pval(build_ele, 'PullIronRotZ', 0.)
+            if z > ceiling:
+                print("Vault: pull iron height is above the inner height")
+            for name, side in (('PullIronFront', 'front'), ('PullIronBack', 'back'),
+                               ('PullIronLeft', 'left'), ('PullIronRight', 'right')):
+                if not _pval(build_ele, name, False):
+                    continue
+                frame = frames[side]
+                for u in centered_positions(2, spacing):
+                    if abs(u) > frame[3] / 2. + 1e-6:
+                        print(f"Vault: pull iron spacing exceeds the {side} wall length - skipped")
+                        continue
+                    ele = self.wall_fixture(self.lifters_data['pull_steel_spec'], frame, u, z, rot_x, rot_z)
+                    if ele is not None:
+                        elements.append(ele)
+
+        # ---------- Ladder ----------
+        if _pval(build_ele, 'bAddLadder', False):
+            spec = _pval(build_ele, 'LadderFixturePath', '')
+            frame = frames[WALL_NAMES.get(_pval(build_ele, 'LadderWall', 'Front wall'), 'front')]
+            spacing = _pval(build_ele, 'LadderSpacing', 0.)
+            z = _pval(build_ele, 'LadderFirstRung', 0.)
+            u = _pval(build_ele, 'LadderOffset', 0.)
+            rot_x = _pval(build_ele, 'LadderRotX', 0.)
+            rot_z = _pval(build_ele, 'LadderRotZ', 0.)
+            if not spec:
+                print("Vault: ladder enabled but no rung fixture selected")
+            elif spacing <= 0:
+                print("Vault: ladder spacing must be greater than 0")
+            elif abs(u) > frame[3] / 2.:
+                print("Vault: ladder offset is outside of the wall")
+            else:
+                # Rungs continue while below the ceiling, so the top rung is less than one spacing below it
+                if z >= ceiling - 1e-6:
+                    print("Vault: first rung is too high - no ladder rungs created")
+                while z < ceiling - 1e-6:
+                    ele = self.wall_fixture(spec, frame, u, z, rot_x, rot_z)
+                    if ele is not None:
+                        elements.append(ele)
+                    z += spacing
+
+        elements.extend(self.create_dimension_point_fixtures())
+        return elements
+
+    def part_joints(self):
+        """Inner z levels of the joints between the stacked wall parts (excluding bottom and top)."""
+        joints, z = [], 0.
+        for count, length in self.riser_input:
+            for _ in range(count):
+                z += length
+                joints.append(z)
+        return joints[:-1]
+
+    def create_dimension_point_fixtures(self):
+        """Dimension point fixtures at opening corners/circles (outside face) and vault corners."""
+        build_ele = self.build_ele
+        elements = []
+
+        def place(spec, pnt, x_axis=None, z_axis=None):
+            if x_axis is None:
+                mat = AllplanGeo.Matrix3D()
+                mat.Translate(AllplanGeo.Vector3D(pnt.X, pnt.Y, pnt.Z))
+            else:
+                mat = AllplanGeo.AxisPlacement3D(pnt, x_axis, z_axis).GetTransformationMatrix()
+            ele = make_library_element(spec, mat)
+            if ele is not None:
+                elements.append(ele)
+
+        rect_on = _pval(build_ele, 'DimPtRectCorners', False)
+        rect_spec = _pval(build_ele, 'DimPtRectFixturePath', '')
+        circle_mode = _pval(build_ele, 'DimPtCircle', 'None')
+        circle_spec = _pval(build_ele, 'DimPtCircleFixturePath', '')
+        if rect_on and not rect_spec:
+            print("Vault: opening corner dimension points enabled but no fixture selected")
+        if circle_mode != 'None' and not circle_spec:
+            print("Vault: round opening dimension points enabled but no fixture selected")
+
+        for hole in self.hole_data:
+            if self.holes_sides[hole] == 'top' and not self.isTopSlab:
+                continue
+            hole_mat = AllplanGeo.Matrix3D(hole.matrix)
+            x_axis = AllplanGeo.Transform(AllplanGeo.Vector3D(1, 0, 0), hole_mat)
+            z_axis = AllplanGeo.Transform(AllplanGeo.Vector3D(0, 0, 1), hole_mat)
+            zf = hole.con_cov
+            if isinstance(hole, RectangularHoleFree) and rect_on and rect_spec:
+                hw, hh = hole.width / 2., hole.height / 2.
+                local = [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+                spec = rect_spec
+            elif isinstance(hole, RoundHoleFree) and circle_mode != 'None' and circle_spec:
+                r = hole.diameter / 2.
+                local = [(0., 0.)] if circle_mode == 'Center' else [(-r, 0.), (r, 0.), (0., -r), (0., r)]
+                spec = circle_spec
+            else:
+                continue
+            for lx, ly in local:
+                place(spec, AllplanGeo.Transform(AllplanGeo.Point3D(lx, ly, zf), hole_mat), x_axis, z_axis)
+
+        corner_mode = _pval(build_ele, 'DimPtVaultCorners', 'None')
+        if corner_mode != 'None':
+            corner_spec = _pval(build_ele, 'DimPtCornerFixturePath', '')
+            if not corner_spec:
+                print("Vault: vault corner dimension points enabled but no fixture selected")
+            else:
+                joints = [0.] + self.part_joints() + [self.height]
+                for x, y, z in vault_corner_points(
+                        corner_mode, self.length, self.width, self.wall_thickness_long, self.wall_thickness_short,
+                        self.ledge_length_long, self.ledge_length_short, self.bottom_slab_thickness,
+                        self.top_slab_thickness, joints, bool(self.isTopSlab), bool(self.split_bottom),
+                        bool(self.split_top)):
+                    place(corner_spec, AllplanGeo.Point3D(x, y, z))
+        return elements
+
     def create_terminators(self):
         terminators = []
 
@@ -1112,54 +1421,47 @@ class PrecastVault(SectionDimensionsInterface):
             terminators.extend(self.add_lifters_to_openings(i, hole, angles))
         return terminators
 
-    def get_library_opening_element(self, placement_mat, i):
-        """Retrives library element and set it's placement matrix"""
-
-        hole_sides_data = list(self.holes_sides.values())
-
-        hole_type = self.hole_data[i].__class__.__name__
-        hole_number = getattr(self.hole_data[i], 'number')
-
-        # in terminator dictionary find terminator which matches opening number and hole type
-        for j, terminator_obj in enumerate(self.terminators_data):
-            if terminator_obj['number'] == hole_number and terminator_obj['hole_type'] == hole_type:
-                terminator_indx = j
-
+    def get_opening_terminator(self, hole):
+        """Enabled terminator data of the opening or None."""
+        if getattr(hole, 'is_enclosure', False):
+            return None
+        terminator = None
+        for terminator_obj in self.terminators_data:
+            if terminator_obj['number'] == hole.number and terminator_obj['hole_type'] == hole.__class__.__name__:
+                terminator = terminator_obj
         # if top slab is disabled there are no terminators on it
-        top_slab_check = hole_sides_data[i] == 'top' and self.isTopSlab == 0
-        # check if terminator is enabled and if hole number and terminator number match
-        enable_checkbox_check = self.terminators_data[terminator_indx]['enable'] \
-                              and self.terminators_data[terminator_indx]['number'] == hole_number
-
-        if top_slab_check or not enable_checkbox_check:
-            return
-
-        lib_ele_prop = AllplanBasisElements.LibraryElementProperties(
-            self.terminators_data[terminator_indx]['terminator_path'],
-            self.terminators_data[terminator_indx]['terminator_group'],
-            self.terminators_data[terminator_indx]['terminator_element'],
-            AllplanBasisElements.LibraryElementType.eFixture,
-            placement_mat)
-
-        return AllplanBasisElements.LibraryElement(lib_ele_prop)
+        top_slab_check = self.holes_sides[hole] == 'top' and self.isTopSlab == 0
+        if terminator is None or top_slab_check or not terminator['enable'] or not terminator['spec']:
+            return None
+        return terminator
 
     def add_lifters_to_openings(self, i, hole, angles):
-        library_ele_list = []
+        """
+        Opening fixture (terminator). The base orientation points the fixture Z into the vault on the
+        inside face; on the outside face it is turned 180 deg about the opening's in-plane vertical axis.
+        """
+        terminator = self.get_opening_terminator(hole)
+        if terminator is None:
+            return []
         angle = angles[self.holes_sides[hole]]
-        #opening_centers_list.append(
-        coords = hole.get_coord_range()
-        pnt = self.opening_centers_points(coords[0].X, coords[0].Y, coords[0].Z, coords[1].X, coords[1].Y, coords[1].Z)
+        outside = terminator['face'] == 'Outside'
+        hole_mat = AllplanGeo.Matrix3D(hole.matrix)
+        pnt = AllplanGeo.Transform(AllplanGeo.Point3D(0, 0, hole.con_cov if outside else 0.), hole_mat)
+        axis_v = AllplanGeo.Transform(AllplanGeo.Vector3D(0, 1, 0), hole_mat)
+        axis_n = AllplanGeo.Transform(AllplanGeo.Vector3D(0, 0, 1), hole_mat)
 
-        rot_angles = RotationAngles(angle[0], angle[1], angle[2])
-        placement_mat = rot_angles.get_rotation_matrix()
+        placement_mat = RotationAngles(angle[0], angle[1], angle[2]).get_rotation_matrix()
         placement_mat.Rotation(AllplanGeo.Line3D(AllplanGeo.Point3D(0, 0, 0), AllplanGeo.Point3D(0, 0, 1)), AllplanGeo.Angle(math.pi/2.))
         placement_mat.Translate(AllplanGeo.Vector3D(AllplanGeo.Point3D(), pnt))
-        hole_sides_data = list(self.holes_sides.values())
+        rot_h = terminator['rot_h'] + (180. if outside else 0.)
+        if abs(rot_h) > 1e-9:
+            placement_mat.Rotation(AllplanGeo.Line3D(pnt, pnt + axis_v), AllplanGeo.Angle(math.radians(rot_h)))
+        if abs(terminator['rot_n']) > 1e-9:
+            placement_mat.Rotation(AllplanGeo.Line3D(pnt, pnt + axis_n),
+                                   AllplanGeo.Angle(math.radians(terminator['rot_n'])))
 
-        library_el = self.get_library_opening_element(placement_mat, i)
-        if library_el:
-            library_ele_list.append(library_el)
-        return library_ele_list
+        library_el = make_library_element(terminator['spec'], placement_mat)
+        return [library_el] if library_el else []
 
     def opening_centers_points(self, x1, y1, z1, x2, y2, z2):
             center_x = x1 - (x1 - x2) / 2
@@ -1338,9 +1640,76 @@ class PrecastVault(SectionDimensionsInterface):
             last_part[1] -= self.joint_depth
             parts_len[0] = tuple(first_part)
             parts_len[-1] = tuple(last_part)
+
+        required = self.elevation_height()
+        if required is not None:
+            parts_len = self.fit_parts_to_height(parts_len, required)
+
         self.height = sum(data[0] * data[1] for data in parts_len)
         modify_element_property(self.build_ele, 'Height', self.height)
         return parts_len
+
+    def lowest_pipe_invert(self):
+        """Lowest pipe invert of round wall openings (array rows included); None if there is none."""
+        build_ele = self.build_ele
+        inverts = []
+        for i in range(1, int(_pval(build_ele, 'RoundHolesCnt', 0)) + 1):
+            member = _pval(build_ele, f'RoundHoleMember{i}') or ''
+            side = member.split()[0].lower() if member else ''
+            pipe_d = _pval(build_ele, f'RoundHolePipeD{i}', 0) or 0
+            if side not in ('front', 'back', 'left', 'right') or pipe_d <= 0:
+                continue
+            invert = _pval(build_ele, f'RoundHoleInvert{i}', 0)
+            if _pval(build_ele, f'RoundHoleArray{i}', False):
+                rows = max(1, int(_pval(build_ele, f'RoundHoleArrayCntY{i}', 1)))
+                invert += min(0., (rows - 1) * _pval(build_ele, f'RoundHoleArraySpcY{i}', 0))
+            inverts.append(invert)
+        return min(inverts) if inverts else None
+
+    def elevation_height(self):
+        """
+        Inner height required by the elevation inputs (top of bottom slab to underside of top slab,
+        or to top of wall without top slab). Sets self.bottom_elevation. None in simple height mode.
+        """
+        build_ele = self.build_ele
+        self.bottom_elevation = None
+        if _pval(build_ele, 'HeightInputMode', 'Simple height split') != 'Elevations':
+            return None
+
+        if _pval(build_ele, 'BottomElevMode', 'Bottom elevation') == 'Bottom elevation':
+            bottom = _pval(build_ele, 'BottomElevation', 0.)
+        else:
+            invert = self.lowest_pipe_invert()
+            if invert is None:
+                print("Vault: no pipe inverts on wall openings - using simple height split")
+                return None
+            bottom = invert - _pval(build_ele, 'DistBelowInvert', 152.4)
+            if _pval(build_ele, 'ComputedBottomElevation') is not None:
+                build_ele.ComputedBottomElevation.value = bottom
+
+        self.bottom_elevation = bottom
+        top_slab = build_ele.ThicknessTop.value if build_ele.AddTopSlab.value else 0.
+        required = _pval(build_ele, 'TopElevation', 0.) - top_slab - bottom
+        if required <= 0:
+            print(f"Vault: top elevation is not above the bottom elevation (height {required:.1f}) "
+                  "- using simple height split")
+            return None
+        return required
+
+    @staticmethod
+    def fit_parts_to_height(parts_len, required):
+        """Top (last) riser absorbs the difference between the height split and the required height."""
+        parts = [tuple(p) for p in parts_len]
+        count, length = parts[-1]
+        if count > 1:
+            parts[-1] = (count - 1, length)
+            parts.append((1, length))
+        residual = required - sum(n * l for n, l in parts)
+        parts[-1] = (1, parts[-1][1] + residual)
+        if parts[-1][1] <= 0:
+            print(f"Vault: height split exceeds the elevation height {required:.1f} - using one riser")
+            return [(1, required)]
+        return parts
 
     def __get_joint_type(self, type_str):
         """
@@ -1473,6 +1842,7 @@ class PrecastVault(SectionDimensionsInterface):
                 round_hole_data["depth"] = getattr(build_ele, 'RoundHoleDepth' + str(i)).value
                 round_hole_data["recess_type"] = getattr(build_ele, 'RoundAddRecessRbGroup' + str(i)).value
                 round_hole_data["concrete_cover_side"] = getattr(build_ele, 'RoundAddConcreteRbGroup' + str(i)).value
+                round_hole_data["extra"] = {name: _pval(build_ele, name + str(i)) for name in _hole_extra_params('Round')}
                 copy_from_index = i
                 break
 
@@ -1484,6 +1854,9 @@ class PrecastVault(SectionDimensionsInterface):
             getattr(build_ele, 'RoundHoleDepth' + str(i)).value = round_hole_data["depth"]
             getattr(build_ele, 'RoundAddRecessRbGroup' + str(i)).value = round_hole_data["recess_type"]
             getattr(build_ele, 'RoundAddConcreteRbGroup' + str(i)).value = round_hole_data["concrete_cover_side"]
+            for name, value in round_hole_data.get("extra", {}).items():
+                if value is not None and _pval(build_ele, name + str(i)) is not None:
+                    getattr(build_ele, name + str(i)).value = value
             getattr(build_ele, 'RoundHoleCopyFromMe' + str(i)).value = True
 
     def __make_rect_holes_copies(self, build_ele):
@@ -1500,6 +1873,7 @@ class PrecastVault(SectionDimensionsInterface):
                 rect_hole_data["depth"] = getattr(build_ele, 'RectHoleDepth' + str(i)).value
                 rect_hole_data["recess_type"] = getattr(build_ele, 'RectAddRecessRbGroup' + str(i)).value
                 rect_hole_data["concrete_cover_side"] = getattr(build_ele, 'RectAddConcreteRbGroup' + str(i)).value
+                rect_hole_data["extra"] = {name: _pval(build_ele, name + str(i)) for name in _hole_extra_params('Rect')}
                 copy_from_index = i
                 break
         for i in range(copy_from_index, self.rect_holes_count + 1):
@@ -1511,6 +1885,9 @@ class PrecastVault(SectionDimensionsInterface):
             getattr(build_ele, 'RectHoleDepth' + str(i)).value = rect_hole_data["depth"]
             getattr(build_ele, 'RectAddRecessRbGroup' + str(i)).value = rect_hole_data["recess_type"]
             getattr(build_ele, 'RectAddConcreteRbGroup' + str(i)).value = rect_hole_data["concrete_cover_side"]
+            for name, value in rect_hole_data.get("extra", {}).items():
+                if value is not None and _pval(build_ele, name + str(i)) is not None:
+                    getattr(build_ele, name + str(i)).value = value
             getattr(build_ele, 'RectHoleCopyFromMe' + str(i)).value = True
 
     def _get_parts_z_dim_points(self):
@@ -1731,6 +2108,16 @@ class HoleFactory:
         self.matrix = self.matrix_provider.get_matrix(mat_config_str)
         # Fields for GUI notifications
         self.gui_parameters_dict = {'x': None, 'y': None}
+        # Lower-left local position of the last created hole after clamping
+        self.last_xy = (0., 0.)
+
+    def max_xy(self):
+        return self.__max_x(), self.__max_y()
+
+    def fits(self, size_x, size_y, x, y, tol=1e-6):
+        """True if a size_x * size_y opening at lower-left (x, y) lies inside the current member face."""
+        max_x, max_y = self.max_xy()
+        return -tol <= x <= max_x - size_x + tol and -tol <= y <= max_y - size_y + tol
 
     def matrix_config(self, config_str):
         self.config_str = config_str
@@ -1741,6 +2128,7 @@ class HoleFactory:
         round_hole = RoundHoleFree(
             d, number, length, center_Z, 0, 0, 0, AllplanGeo.Matrix3D(self.matrix))
         x, y = self.check_XY_round(input_x, input_y, d, number)
+        self.last_xy = (x, y)
 
         # create translation vector
         vec = AllplanGeo.Vector3D(x + d / 2, y + d / 2, 0)
@@ -1755,6 +2143,7 @@ class HoleFactory:
         rect_hole = RectangularHoleFree(
             width, height, 0, number, length, center_Z, 0, 0, AllplanGeo.Matrix3D(self.matrix))
         x, y = self.check_XY_rect(input_x, input_y, width, height, number)
+        self.last_xy = (x, y)
 
         vec = AllplanGeo.Vector3D(x + width / 2, y + height / 2, 0)
         vec = AllplanGeo.Transform(vec, AllplanGeo.Matrix3D(self.matrix))

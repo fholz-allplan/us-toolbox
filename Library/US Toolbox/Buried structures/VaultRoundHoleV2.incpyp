@@ -1,0 +1,332 @@
+<Parameter>
+  <Name>Expander#</Name>
+  <Text>Round Hole #</Text>
+  <TextId>1400</TextId>
+  <ValueType>Expander</ValueType>
+  <Visible>RoundHolesCnt >= #</Visible>
+
+    <Parameter>
+        <Name>RoundHoleMember</Name>
+        <Text>Member</Text>
+        <TextId>1301</TextId>
+        <Value>Top slab</Value>
+        <ValueType>StringCombobox</ValueType>
+        <ValueList>Top slab|Bottom slab|Front wall|Back wall|Left wall|Right wall</ValueList>
+    </Parameter>
+
+    <Parameter>
+        <Name>RoundHoleCopyFromMe</Name>
+        <Text>Copy from this hole</Text>
+        <TextId>1302</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>False</Visible>
+    </Parameter>
+
+    <Parameter>
+        <Name>RoundHoleDiameter</Name>
+        <Text>Diameter</Text>
+        <TextId>1401</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+        <Visible>not (HeightInputMode == 'Elevations' and RoundHoleMember# != 'Top slab' and RoundHoleMember# != 'Bottom slab')</Visible>
+    </Parameter>
+
+    <Parameter>
+        <Name>RoundHolePipeD</Name>
+        <Text>Pipe diameter</Text>
+        <TextId>3010</TextId>
+        <Value>0</Value>
+        <MinValue>0</MinValue>
+        <ValueType>Length</ValueType>
+        <Visible>HeightInputMode == 'Elevations' and RoundHoleMember# != 'Top slab' and RoundHoleMember# != 'Bottom slab'</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleInvert</Name>
+        <Text>Invert elevation</Text>
+        <TextId>3011</TextId>
+        <Value>0</Value>
+        <MinValue>-1000000000</MinValue>
+        <MaxValue>1000000000</MaxValue>
+        <ValueType>Length</ValueType>
+        <Visible>HeightInputMode == 'Elevations' and RoundHoleMember# != 'Top slab' and RoundHoleMember# != 'Bottom slab'</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleOffset</Name>
+        <Text>Offset (annular gap)</Text>
+        <TextId>3012</TextId>
+        <Value>25.4</Value>
+        <ImperialValue>1"</ImperialValue>
+        <MinValue>0</MinValue>
+        <ValueType>Length</ValueType>
+        <Visible>HeightInputMode == 'Elevations' and RoundHoleMember# != 'Top slab' and RoundHoleMember# != 'Bottom slab'</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleX</Name>
+        <Text>X location</Text>
+        <TextId>1305</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+    </Parameter>
+
+    <Parameter>
+        <Name>RoundHoleY</Name>
+        <Text>Y location</Text>
+        <TextId>1306</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+        <Visible>not (HeightInputMode == 'Elevations' and RoundHoleMember# != 'Top slab' and RoundHoleMember# != 'Bottom slab')</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundAddConcreteRbGroup</Name>
+        <Text>Recess face</Text>
+        <TextId>1307</TextId>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>True</Visible>
+
+        <Parameter>
+            <Name>RoundInsideRadioButton</Name>
+            <Text>Exterior</Text>
+            <TextId>1308</TextId>
+            <Value>0</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+
+        <Parameter>
+            <Name>RoundOutsideRadioButton</Name>
+            <Text>Interior</Text>
+            <TextId>1309</TextId>
+            <Value>1</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+	</Parameter>
+    <Parameter>
+        <Name>RoundHoleDepth</Name>
+        <Text>Depth(0 = full)</Text>
+        <TextId>1310</TextId>
+        <Value>0</Value>
+        <ValueType>Length</ValueType>
+    </Parameter>
+    
+    <Parameter>
+        <Name>RoundAddRecessRbGroup</Name>
+        <Text>Cut reinf.</Text>
+        <TextId>1311</TextId>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>True</Visible>
+
+        <Parameter>
+            <Name>RoundNoneRadioButton</Name>
+            <Text>Never</Text>
+            <TextId>1312</TextId>
+            <Value>2</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+
+        <Parameter>
+            <Name>RoundPartialRadioButton</Name>
+            <Text>Check for projection</Text>
+            <TextId>1313</TextId>
+            <Value>1</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+        
+        <Parameter>
+            <Name>RoundFullRadioButton</Name>
+            <Text>Always</Text>
+            <TextId>1314</TextId>
+            <Value>0</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+	</Parameter>
+
+
+    <Parameter>
+        <Name>RoundHoleArray</Name>
+        <Text>Opening array</Text>
+        <TextId>3020</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleArrayCntX</Name>
+        <Text>Quantity X</Text>
+        <TextId>3021</TextId>
+        <Value>2</Value>
+        <MinValue>1</MinValue>
+        <MaxValue>50</MaxValue>
+        <ValueType>Integer</ValueType>
+        <Visible>RoundHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleArraySpcX</Name>
+        <Text>Spacing X (c/c)</Text>
+        <TextId>3022</TextId>
+        <Value>609.6</Value>
+        <ImperialValue>2'</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>RoundHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleArrayCntY</Name>
+        <Text>Quantity Y</Text>
+        <TextId>3023</TextId>
+        <Value>1</Value>
+        <MinValue>1</MinValue>
+        <MaxValue>50</MaxValue>
+        <ValueType>Integer</ValueType>
+        <Visible>RoundHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleArraySpcY</Name>
+        <Text>Spacing Y (c/c)</Text>
+        <TextId>3024</TextId>
+        <Value>609.6</Value>
+        <ImperialValue>2'</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>RoundHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleEncl</Name>
+        <Text>Add encompassing opening</Text>
+        <TextId>3025</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>RoundHoleArray# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleEnclWidth</Name>
+        <Text>Encompassing width</Text>
+        <TextId>3026</TextId>
+        <Value>1219.2</Value>
+        <ImperialValue>4'</ImperialValue>
+        <MinValue>0</MinValue>
+        <ValueType>Length</ValueType>
+        <Visible>RoundHoleArray# == True and RoundHoleEncl# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleEnclHeight</Name>
+        <Text>Encompassing height</Text>
+        <TextId>3027</TextId>
+        <Value>609.6</Value>
+        <ImperialValue>2'</ImperialValue>
+        <MinValue>0</MinValue>
+        <ValueType>Length</ValueType>
+        <Visible>RoundHoleArray# == True and RoundHoleEncl# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundEnclConcreteRbGroup</Name>
+        <Text>Encompassing recess face</Text>
+        <TextId>3028</TextId>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>RoundHoleArray# == True and RoundHoleEncl# == True</Visible>
+        <Parameter>
+            <Name>RoundEnclExteriorRadioButton</Name>
+            <Text>Exterior</Text>
+            <TextId>1308</TextId>
+            <Value>0</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>RoundEnclInteriorRadioButton</Name>
+            <Text>Interior</Text>
+            <TextId>1309</TextId>
+            <Value>1</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleEnclDepth</Name>
+        <Text>Encompassing depth(0 = full)</Text>
+        <TextId>3029</TextId>
+        <Value>50.8</Value>
+        <ImperialValue>2"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>RoundHoleArray# == True and RoundHoleEncl# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundEnclRecessRbGroup</Name>
+        <Text>Encompassing cut reinf.</Text>
+        <TextId>3030</TextId>
+        <Value>0</Value>
+        <ValueType>RadioButtonGroup</ValueType>
+        <Visible>RoundHoleArray# == True and RoundHoleEncl# == True</Visible>
+        <Parameter>
+            <Name>RoundEnclNoneRadioButton</Name>
+            <Text>Never</Text>
+            <TextId>1312</TextId>
+            <Value>2</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>RoundEnclPartialRadioButton</Name>
+            <Text>Check for projection</Text>
+            <TextId>1313</TextId>
+            <Value>1</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+        <Parameter>
+            <Name>RoundEnclFullRadioButton</Name>
+            <Text>Always</Text>
+            <TextId>1314</TextId>
+            <Value>0</Value>
+            <ValueType>RadioButton</ValueType>
+        </Parameter>
+    </Parameter>
+
+    <Parameter>
+        <Name>TerminatorRoundHole</Name>
+        <Text>Include fixture</Text>
+        <TextId>1315</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+	</Parameter>
+
+	<Parameter>
+        <Name>RoundHoleTerminatorNumber</Name>
+        <Text>RoundHoleTerminatorNumber</Text>
+        <TextId>1402</TextId>
+        <Value>#</Value>
+        <ValueType>Integer</ValueType>
+        <Visible>False</Visible>
+	</Parameter>
+
+    <Parameter>
+        <Name>RoundHoleTerminatorPath</Name>
+        <Text>Fixture</Text>
+        <TextId>1317</TextId>
+        <Value></Value>
+        <ValueType>String</ValueType>
+        <ValueDialog>FixtureDialog</ValueDialog>
+        <Visible>TerminatorRoundHole#</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleFixtureFace</Name>
+        <Text>Fixture face</Text>
+        <TextId>3031</TextId>
+        <Value>Outside</Value>
+        <ValueType>StringComboBox</ValueType>
+        <ValueList>Outside|Inside</ValueList>
+        <Visible>TerminatorRoundHole#</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleFixtureRotH</Name>
+        <Text>Horizontal rotation</Text>
+        <TextId>3032</TextId>
+        <Value>0</Value>
+        <ValueType>Angle</ValueType>
+        <Visible>TerminatorRoundHole#</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleFixtureRotN</Name>
+        <Text>Rotation normal to face</Text>
+        <TextId>3033</TextId>
+        <Value>0</Value>
+        <ValueType>Angle</ValueType>
+        <Visible>TerminatorRoundHole#</Visible>
+    </Parameter>
+
+</Parameter>
