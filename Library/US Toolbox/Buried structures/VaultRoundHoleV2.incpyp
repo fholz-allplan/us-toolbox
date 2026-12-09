@@ -278,6 +278,111 @@
     </Parameter>
 
     <Parameter>
+        <Name>RoundHoleReplBars</Name>
+        <Text>Replacement bars</Text>
+        <TextId>3060</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>CreateReinf == True and ReinforcementMode == 0</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleReplQty</Name>
+        <Text>Bars each side</Text>
+        <TextId>3061</TextId>
+        <Value>1</Value>
+        <MinValue>1</MinValue>
+        <MaxValue>20</MaxValue>
+        <ValueType>Integer</ValueType>
+        <Visible>CreateReinf == True and ReinforcementMode == 0 and RoundHoleReplBars# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleReplProj</Name>
+        <Text>Projection past opening (0 = full bar)</Text>
+        <TextId>3062</TextId>
+        <Value>0</Value>
+        <MinValue>0</MinValue>
+        <ImperialValue>0"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>CreateReinf == True and ReinforcementMode == 0 and RoundHoleReplBars# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleDiagBars</Name>
+        <Text>Diagonal supplemental bars (45°)</Text>
+        <TextId>3063</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>CreateReinf == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleDiagQty</Name>
+        <Text>Quantity</Text>
+        <TextId>3064</TextId>
+        <Value>1</Value>
+        <MinValue>1</MinValue>
+        <MaxValue>10</MaxValue>
+        <ValueType>Integer</ValueType>
+        <Visible>CreateReinf == True and RoundHoleDiagBars# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleDiagSpc</Name>
+        <Text>Spacing</Text>
+        <TextId>3065</TextId>
+        <Value>50.8</Value>
+        <MinValue>12.7</MinValue>
+        <ImperialValue>2"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>CreateReinf == True and RoundHoleDiagBars# == True and RoundHoleDiagQty# > 1</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleDiagLap</Name>
+        <Text>Overlap length</Text>
+        <TextId>3066</TextId>
+        <Value>304.8</Value>
+        <MinValue>0</MinValue>
+        <ImperialValue>1'</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>CreateReinf == True and RoundHoleDiagBars# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleAlignBars</Name>
+        <Text>Aligned supplemental bars (X/Y)</Text>
+        <TextId>3067</TextId>
+        <Value>False</Value>
+        <ValueType>CheckBox</ValueType>
+        <Visible>CreateReinf == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleAlignQty</Name>
+        <Text>Quantity</Text>
+        <TextId>3068</TextId>
+        <Value>1</Value>
+        <MinValue>1</MinValue>
+        <MaxValue>10</MaxValue>
+        <ValueType>Integer</ValueType>
+        <Visible>CreateReinf == True and RoundHoleAlignBars# == True</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleAlignSpc</Name>
+        <Text>Spacing</Text>
+        <TextId>3069</TextId>
+        <Value>50.8</Value>
+        <MinValue>12.7</MinValue>
+        <ImperialValue>2"</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>CreateReinf == True and RoundHoleAlignBars# == True and RoundHoleAlignQty# > 1</Visible>
+    </Parameter>
+    <Parameter>
+        <Name>RoundHoleAlignLap</Name>
+        <Text>Overlap length</Text>
+        <TextId>3070</TextId>
+        <Value>304.8</Value>
+        <MinValue>0</MinValue>
+        <ImperialValue>1'</ImperialValue>
+        <ValueType>Length</ValueType>
+        <Visible>CreateReinf == True and RoundHoleAlignBars# == True</Visible>
+    </Parameter>
+
+    <Parameter>
         <Name>TerminatorRoundHole</Name>
         <Text>Include fixture</Text>
         <TextId>1315</TextId>

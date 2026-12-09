@@ -801,7 +801,7 @@ class PrecastVaultTopPart(VaultPartReinforcement):
                 self._suppl_surf = result_surf
         return self._suppl_surf
 
-    def supplemental_bar_move_vec(self, side, hole, line_number):
+    def supplemental_bar_move_vec(self, side, hole, layer):
         if side == 'top':
             vectors = list()
 
@@ -809,21 +809,19 @@ class PrecastVaultTopPart(VaultPartReinforcement):
             thickness = self.top_slab_thickness
             first_pos = thickness - self.z_cover_s - self.d[0] - \
                         self.d[0] - 0.5 * self.sup_bars_dia
-            if line_number % 2 > 0 and isinstance(hole, RoundHoleFree):  # odd number
-                first_pos -= self.sup_bars_dia
+            first_pos -= layer * self.sup_bars_dia
             vectors.append(AllplanGeo.Vector3D(0, 0, first_pos))
 
             # for outer reinf mat
             if self.has_top_mat:
                 second_pos = self.z_cover_s + \
                             self.d_s[0] + self.d_s[1] + 0.5 * self.sup_bars_dia
-                if line_number % 2 > 0 and isinstance(hole, RoundHoleFree):  # odd number
-                    second_pos += self.sup_bars_dia
+                second_pos += layer * self.sup_bars_dia
                 vectors.append(AllplanGeo.Vector3D(0, 0, second_pos))
 
             return vectors
         else:
-            return super().supplemental_bar_move_vec(side, hole, line_number)
+            return super().supplemental_bar_move_vec(side, hole, layer)
 
     def _vert_bar_center_surf(self, direction):
         length = self.length + 2 * self.wall_thickness_short

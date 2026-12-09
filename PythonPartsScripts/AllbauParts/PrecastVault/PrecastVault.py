@@ -231,7 +231,10 @@ def _hole_extra_params(prefix):
     names = [f'{prefix}HoleArray', f'{prefix}HoleArrayCntX', f'{prefix}HoleArraySpcX',
              f'{prefix}HoleArrayCntY', f'{prefix}HoleArraySpcY', f'{prefix}HoleEncl',
              f'{prefix}HoleEnclWidth', f'{prefix}HoleEnclHeight', f'{prefix}HoleEnclDepth',
-             f'{prefix}EnclConcreteRbGroup', f'{prefix}EnclRecessRbGroup']
+             f'{prefix}EnclConcreteRbGroup', f'{prefix}EnclRecessRbGroup',
+             f'{prefix}HoleReplBars', f'{prefix}HoleReplQty', f'{prefix}HoleReplProj',
+             f'{prefix}HoleDiagBars', f'{prefix}HoleDiagQty', f'{prefix}HoleDiagSpc', f'{prefix}HoleDiagLap',
+             f'{prefix}HoleAlignBars', f'{prefix}HoleAlignQty', f'{prefix}HoleAlignSpc', f'{prefix}HoleAlignLap']
     if prefix == 'Round':
         names += ['RoundHolePipeD', 'RoundHoleInvert', 'RoundHoleOffset']
     return names
@@ -578,15 +581,14 @@ class PrecastVault(SectionDimensionsInterface):
             self.bot_slab_reinf_input = self.read_bot_slab_reinforcement_input()
             self.hole_cover = self.build_ele.HoleCover.value
             self.min_rebar_segment = self.build_ele.MinRebarSegment.value
-            self.with_replacement_bars = self.build_ele.AddReplacementBars.value
-            self.replacement_bars_multiplier = self.build_ele.ReplacementBarsMultiplier.value
-            self.with_supplemental_bars = self.build_ele.AddSupplementalBars.value
-            self.sup_bars_count = self.build_ele.C_Sup.value
-            self.sup_bars_step = self.build_ele.Sup_step.value
-            self.sup_bars_dia = self.build_ele.D_Sup.value
-            self.sup_bars_min_segment = self.build_ele.MinSupplSegment.value
-            self.sup_bars_overlap = self.build_ele.RoundHolesSupplBarsOverlap.value
-            self.sup_bars_rect_hole_length = self.build_ele.RectHolesSupplBarsLength.value
+            # Replacement / supplemental bars are configured per opening (see read_holes_input)
+            self.with_replacement_bars = self.reinforcement_mode == 0 and any(h.repl for h in self.hole_data)
+            self.replacement_bars_multiplier = 1
+            self.with_supplemental_bars = any(h.sup_diag or h.sup_align for h in self.hole_data)
+            self.sup_bars_count = 1
+            self.sup_bars_step = 0.
+            self.sup_bars_dia = _pval(build_ele, 'D_Sup', 16.0)
+            self.sup_bars_min_segment = _pval(build_ele, 'MinSupplSegment', 304.8)
             # Baffles reinforcement
             self.baffle_d = build_ele.D_Baffle.value
             self.baffle_step = build_ele.StepBaffle.value
@@ -748,8 +750,30 @@ class PrecastVault(SectionDimensionsInterface):
                 raise Exception("No such Concrete radio button!")
             return con_cov, depth, con_cov - depth, center_Z
 
-        def register(hole, side, dv, recess_type, concrete_cover_side, is_enclosure=False):
+        with_reinf = bool(_pval(build_ele, 'CreateReinf', False))
+        bars_mode = _pval(build_ele, 'ReinforcementMode', 0) == 0
+
+        def reinf_settings(prefix, i):
+            """Per-opening (replacement, diagonal supplemental, aligned supplemental) settings or None."""
+            if not with_reinf:
+                return None, None, None
+            repl = None
+            if bars_mode and _pval(build_ele, f'{prefix}HoleReplBars{i}', False):
+                repl = {'qty': max(1, int(_pval(build_ele, f'{prefix}HoleReplQty{i}', 1))),
+                        'proj': max(0., _pval(build_ele, f'{prefix}HoleReplProj{i}', 0.))}
+
+            def sup(kind):
+                if not _pval(build_ele, f'{prefix}Hole{kind}Bars{i}', False):
+                    return None
+                return {'qty': max(1, int(_pval(build_ele, f'{prefix}Hole{kind}Qty{i}', 1))),
+                        'step': max(0., _pval(build_ele, f'{prefix}Hole{kind}Spc{i}', 50.8)),
+                        'overlap': max(0., _pval(build_ele, f'{prefix}Hole{kind}Lap{i}', 304.8))}
+
+            return repl, sup('Diag'), sup('Align')
+
+        def register(hole, side, dv, recess_type, concrete_cover_side, is_enclosure=False, reinf=(None, None, None)):
             con_cov, depth = dv[0], dv[1]
+            hole.repl, hole.sup_diag, hole.sup_align = reinf
             hole.recess_type = recess_type
             hole.concrete_cover_side = concrete_cover_side
             hole.side = side
@@ -778,10 +802,12 @@ class PrecastVault(SectionDimensionsInterface):
             factory.matrix_config(side)
             factory.gui_parameters_dict['x'] = x
             factory.gui_parameters_dict['y'] = y if gui_y else None
+            reinf = reinf_settings(prefix, i)
             parent = make_hole(x, y)
-            register(parent, side, depth_vals, recess_type, concrete_cover_side)
+            register(parent, side, depth_vals, recess_type, concrete_cover_side, reinf=reinf)
             if not parent.is_valid():
                 return
+            members = [parent]
             base_x, base_y = factory.last_xy
 
             cnt_x, cnt_y, spc_x, spc_y = array_input(prefix, i)
@@ -795,7 +821,9 @@ class PrecastVault(SectionDimensionsInterface):
                         print(f"Vault: {prefix.lower()} opening {i} array copy ({ix + 1}, {iy + 1}) "
                               "is outside of the member - skipped")
                         continue
-                    register(make_hole(px, py), side, depth_vals, recess_type, concrete_cover_side)
+                    copy = make_hole(px, py)
+                    register(copy, side, depth_vals, recess_type, concrete_cover_side, reinf=reinf)
+                    members.append(copy)
 
             if _pval(build_ele, f'{prefix}HoleArray{i}', False) and _pval(build_ele, f'{prefix}HoleEncl{i}', False):
                 enc_w = _pval(build_ele, f'{prefix}HoleEnclWidth{i}', 0.)
@@ -816,7 +844,11 @@ class PrecastVault(SectionDimensionsInterface):
                     return
                 enclosure = factory.rect_hole(enc_w, enc_h, ex, ey, i, enc_dv[2], enc_dv[3])
                 register(enclosure, side, enc_dv, _pval(build_ele, f'{prefix}EnclRecessRbGroup{i}', 0),
-                         enc_ccs, is_enclosure=True)
+                         enc_ccs, is_enclosure=True, reinf=reinf)
+                if enclosure.is_valid():
+                    # Supplemental bars go around the encompassing opening only
+                    for hole in members:
+                        hole.sup_diag = hole.sup_align = None
 
         for i in range(1, self.round_holes_count + 1):
             side = getattr(build_ele, f'RoundHoleMember{i}').value.split()[0].lower()

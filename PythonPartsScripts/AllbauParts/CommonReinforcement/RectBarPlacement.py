@@ -444,6 +444,9 @@ class RectBarPlacementWithHoles(RectBarPlacement):
         replacements_list = []
 
         hole_cuts = self.get_cut_bars_by_holes(direction)
+        if all(hasattr(hole, 'repl') for hole in self.hole_list):
+            return self._add_per_hole_replacement_steel(direction, hole_cuts)
+
         holes_ranges = list()
         for hole in hole_cuts.keys():
             holes_ranges.append(self.get_hole_coord_range(hole, direction))
@@ -459,7 +462,60 @@ class RectBarPlacementWithHoles(RectBarPlacement):
 
         return replacements_list
 
-    def insert_replacement_bar(self, direction, coord):
+    def _hole_extent(self, hole, direction):
+        """Sorted (min, max) of the opening itself (no cover) along `direction` in placement coordinates."""
+        ps, pe = hole.get_coord_range(cover=0)
+        ps = AllplanGeo.Transform(ps, self.placement_polygon.re_matrix)
+        pe = AllplanGeo.Transform(pe, self.placement_polygon.re_matrix)
+        values = (ps.GetCoords()[direction], pe.GetCoords()[direction])
+        return min(values), max(values)
+
+    def _add_per_hole_replacement_steel(self, direction, hole_cuts):
+        """
+        Replacement bars from each opening's own settings: `qty` bars on each side of the opening,
+        midway between main bars, full length or limited to the opening plus `proj` at each end.
+        """
+        along = eDir.invert(direction)
+        poly = self.placement_polygon
+        along_min, along_max = (poly.min_y, poly.max_y) if direction == eDir.X else (poly.min_x, poly.max_x)
+        bar_start = along_min + self._bar_cover[direction][0]
+        bar_end = along_max - self._bar_cover[direction][1]
+
+        ranges = {hole: tuple(sorted(self.get_hole_coord_range(hole, direction))) for hole in self.hole_list}
+        along_ranges = {hole: tuple(sorted(self.get_hole_coord_range(hole, along))) for hole in self.hole_list}
+        used = set()
+        result = []
+        for hole, cut_indexes in hole_cuts.items():
+            repl = getattr(hole, 'repl', None)
+            if not cut_indexes or not repl or repl['qty'] < 1:
+                continue
+            if repl['proj'] > 0:
+                lo, hi = self._hole_extent(hole, along)
+                seg = (max(bar_start, lo - repl['proj']), min(bar_end, hi + repl['proj']))
+            else:
+                seg = (bar_start, bar_end)
+
+            def is_blocked(coord, seg=seg):
+                return any(r[0] <= coord <= r[1] and along_ranges[h][0] < seg[1] and along_ranges[h][1] > seg[0]
+                           for h, r in ranges.items())
+
+            coords = side_replacement_positions(self.get_bar_coords(direction), ranges[hole],
+                                                repl['qty'], is_blocked, used)
+            for coord in coords:
+                placement = self.insert_replacement_bar(direction, coord, seg if repl['proj'] > 0 else None)
+                if placement is not None:
+                    result.append(placement)
+        return result
+
+    def insert_replacement_bar(self, direction, coord, seg=None):
+        if seg is not None:
+            if direction == eDir.X:
+                ps_coords, pe_coords = [coord, seg[0], 0], [coord, seg[1], 0]
+            else:
+                ps_coords, pe_coords = [seg[0], coord, 0], [seg[1], coord, 0]
+            shape_line = AllplanGeo.Line3D(AllplanGeo.Point3D(*ps_coords), AllplanGeo.Point3D(*pe_coords))
+            return self.create_placement_from_data(placement_data(direction, 1, shape_line, coord), direction)
+
         ps_coords, pe_coords = self.placement_polygon.get_base_line_coords(direction, coord)
         shape_line = AllplanGeo.Line3D(AllplanGeo.Point3D(*ps_coords),
                                        AllplanGeo.Point3D(*pe_coords))
@@ -1299,3 +1355,175 @@ def get_hole_cuts_params(rplacer, direction):
         holes_ranges.append(coord_range)
 
     return holes_ranges
+
+
+def side_replacement_positions(bar_coords, hole_range, qty, is_blocked=None, used=None):
+    """
+    Coordinates for `qty` replacement bars on each side of an opening, midway between
+    adjacent main bars, searching outward from the opening.
+    :param bar_coords:  main bar coordinates (placement direction)
+    :param hole_range:  (min, max) of the opening incl. cover in the same coordinates
+    :param qty:         bars per side
+    :param is_blocked:  callable(coord) -> True if the position is unusable (e.g. inside another opening)
+    :param used:        set of already used rounded coordinates, updated in place
+    :return:            list of coordinates
+    """
+    used = set() if used is None else used
+    coords = sorted(bar_coords)
+    mids = [(coords[k] + coords[k + 1]) / 2 for k in range(len(coords) - 1)]
+    lo, hi = min(hole_range), max(hole_range)
+    result = []
+    for side_name, candidates in (('left', [m for m in reversed(mids) if m < lo]),
+                                  ('right', [m for m in mids if m > hi])):
+        placed = 0
+        for coord in candidates:
+            if placed >= qty:
+                break
+            key = round(coord, 3)
+            if key in used or (is_blocked is not None and is_blocked(coord)):
+                continue
+            used.add(key)
+            result.append(coord)
+            placed += 1
+        if placed < qty:
+            print(f"Replacement bars: only {placed} of {qty} bars fit on the {side_name} side of an opening")
+    return result
+
+
+def clip_points_to_box(points, box_min, box_max):
+    """
+    Clip a polyline (list of (x, y, z)) to an axis aligned box.
+    :return: list of polylines (lists of (x, y, z)) inside the box
+    """
+    pieces = []
+    current = []
+    for p0, p1 in zip(points[:-1], points[1:]):
+        t0, t1 = 0.0, 1.0
+        d = [p1[k] - p0[k] for k in range(3)]
+        inside = True
+        for k in range(3):
+            if abs(d[k]) < 1e-12:
+                if p0[k] < box_min[k] or p0[k] > box_max[k]:
+                    inside = False
+                    break
+                continue
+            ta = (box_min[k] - p0[k]) / d[k]
+            tb = (box_max[k] - p0[k]) / d[k]
+            t0, t1 = max(t0, min(ta, tb)), min(t1, max(ta, tb))
+            if t0 > t1:
+                inside = False
+                break
+        if not inside or t1 - t0 < 1e-9:
+            if current:
+                pieces.append(current)
+                current = []
+            continue
+        a = tuple(p0[k] + d[k] * t0 for k in range(3))
+        b = tuple(p0[k] + d[k] * t1 for k in range(3))
+        if current and max(abs(current[-1][k] - a[k]) for k in range(3)) < 1e-6:
+            current.append(b)
+        else:
+            if current:
+                pieces.append(current)
+            current = [a, b]
+    if current:
+        pieces.append(current)
+    return pieces
+
+
+def clip_bar_to_hole_projection(bar_poly, hole, proj):
+    """
+    Part of a bar polyline lying within the opening extent plus `proj` along the bar,
+    limited to the opening's member (local Z within the member thickness).
+    :return: list of NemAll_Python_Geometry.Polyline3D
+    """
+    re_mat = AllplanGeo.Matrix3D(hole.matrix)
+    re_mat.Reverse()
+    local = [AllplanGeo.Transform(pnt, re_mat) for pnt in bar_poly.Points]
+    pts = [(p.X, p.Y, p.Z) for p in local]
+    if len(pts) < 2:
+        return []
+
+    # Bar direction near the opening: segment closest to the opening axis inside the member
+    thickness = hole.con_cov if hole.con_cov else 1000.
+    best, best_dist = None, None
+    for p0, p1 in zip(pts[:-1], pts[1:]):
+        if abs(p1[0] - p0[0]) < 1e-9 and abs(p1[1] - p0[1]) < 1e-9:
+            continue
+        mid_z = 0.5 * (p0[2] + p1[2])
+        if mid_z < -0.5 * thickness or mid_z > 1.5 * thickness:
+            continue
+        dist = _seg_point_dist_2d(p0, p1)
+        if best_dist is None or dist < best_dist:
+            best, best_dist = (p0, p1), dist
+    if best is None:
+        return []
+    along = 0 if abs(best[1][0] - best[0][0]) >= abs(best[1][1] - best[0][1]) else 1
+    half = hole.half_extents()[along]
+
+    big = 1.0e7
+    box_min = [-big, -big, -0.5 * thickness]
+    box_max = [big, big, 1.5 * thickness]
+    box_min[along], box_max[along] = -(half + proj), half + proj
+
+    result = []
+    for piece in clip_points_to_box(pts, box_min, box_max):
+        poly = AllplanGeo.Polyline3D()
+        for p in piece:
+            poly += AllplanGeo.Transform(AllplanGeo.Point3D(*p), hole.matrix)
+        result.append(poly)
+    return result
+
+
+def _seg_point_dist_2d(p0, p1):
+    """Distance in local XY from the origin to segment p0-p1."""
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    t = max(0., min(1., -(p0[0] * dx + p0[1] * dy) / (dx * dx + dy * dy)))
+    x, y = p0[0] + t * dx, p0[1] + t * dy
+    return (x * x + y * y) ** 0.5
+
+
+def calc_per_hole_surf_replacement_bars(bar_vecs, hole_cuts_dict, bar_base, holes, is_cut_by_holes):
+    """
+    Replacement bars for surface based placements (e.g. wrapped wall bars) from each opening's
+    own settings: `qty` bars each side, midway between main bars, full length or limited to the
+    opening plus `proj` at each end.
+    :param bar_vecs:          move vectors of the main bars (ordered along the placement)
+    :param hole_cuts_dict:    {hole: [indexes of bars cut by the hole]}
+    :param bar_base:          Polyline3D of the first main bar
+    :param holes:             all openings of the member
+    :param is_cut_by_holes:   callable(Polyline3D) -> True if the bar is cut by an opening
+    :return:                  list of Polyline3D
+    """
+    result = []
+    used = set()
+    count = len(bar_vecs)
+    for hole, cut_indexes in hole_cuts_dict.items():
+        repl = getattr(hole, 'repl', None)
+        if not cut_indexes or not repl or repl['qty'] < 1:
+            continue
+        lo_idx, hi_idx = min(cut_indexes), max(cut_indexes)
+        sides = (('left', [(k, k + 1) for k in range(lo_idx - 1, -1, -1)]),
+                 ('right', [(k, k + 1) for k in range(hi_idx, count - 1)]))
+        for side_name, pairs in sides:
+            placed = 0
+            for k0, k1 in pairs:
+                if placed >= repl['qty']:
+                    break
+                if k0 in cut_indexes and k1 in cut_indexes:
+                    continue
+                vec = bar_vecs[k0] + (bar_vecs[k1] - bar_vecs[k0]) / 2
+                key = (round(vec.X, 3), round(vec.Y, 3), round(vec.Z, 3))
+                if key in used:
+                    continue
+                full_bar = AllplanGeo.Move(bar_base, vec)
+                bars = clip_bar_to_hole_projection(full_bar, hole, repl['proj']) if repl['proj'] > 0 else [full_bar]
+                bars = [bar for bar in bars if bar.Count() > 1]
+                if not bars or any(is_cut_by_holes(bar) for bar in bars):
+                    continue
+                used.add(key)
+                result.extend(bars)
+                placed += 1
+            if placed < repl['qty']:
+                print(f"Replacement bars: only {placed} of {repl['qty']} bars fit on the {side_name} side of an opening")
+    return result

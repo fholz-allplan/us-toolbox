@@ -1038,62 +1038,13 @@
 		</Parameter>
 
 		<Parameter>
-			<Name>AddReplacementBars</Name>
-			<Text>Create Replacement bars</Text>
-			<TextId>1081</TextId>
-			<Value>False</Value>
-			<ValueType>CheckBox</ValueType>
-			<Visible>(CreateReinf == True) and (ReinforcementMode == 0)</Visible>
-		</Parameter>
-
-		<Parameter>
-			<Name>ReplacementBarsMultiplier</Name>
-			<Text>Replacement bar multiplier 1x:</Text>
-			<TextId>1082</TextId>
-			<Value>1</Value>
-			<ValueType>Integer</ValueType>
-			<MinValue>1</MinValue>
-			<Visible> CreateReinf == True and ReinforcementMode == 0 and AddReplacementBars == True </Visible>
-		</Parameter>
-
-		<Parameter>
-			<Name>AddSupplementalBars</Name>
-			<Text>Create Supplemental bars</Text>
-			<TextId>1083</TextId>
-			<Value>False</Value>
-			<ValueType>CheckBox</ValueType>
-			<Visible> CreateReinf == True </Visible>
-		</Parameter>
-
-		<Parameter>
-			<Name>C_Sup</Name>
-			<Text>Supplemental bar count</Text>
-			<TextId>1084</TextId>
-			<Value>1</Value>
-			<ValueType>Integer</ValueType>
-			<MinValue>1</MinValue>
-			<MaxValue>10</MaxValue>
-			<Visible> CreateReinf == True and AddSupplementalBars == True </Visible>
-		</Parameter>
-
-		<Parameter>
-			<Name>Sup_step</Name>
-			<Text>Supplemental bar step</Text>
-			<TextId>1085</TextId>
-			<Value>50.8</Value>
-			<ValueType>Length</ValueType>
-			<MinValue>12.7</MinValue>
-			<Visible> CreateReinf == True and AddSupplementalBars == True and C_Sup > 1 </Visible>
-		</Parameter>
-
-		<Parameter>
 			<Name>D_Sup</Name>
 			<Text>Supplemental bar size</Text>
 			<TextId>1086</TextId>
 			<Value>16.0</Value>
 			<ValueType>ReinfBarDiameter</ValueType>
 			<!--ValueList>3.0|4.0|5.0|6.0|8.0|10.0|12.0|14.0|16.0|18.0|20.0|22.0|25.0|28.0|32.0|36.0|40.00</ValueList-->
-			<Visible> CreateReinf == True and AddSupplementalBars == True </Visible>
+			<Visible>CreateReinf == True</Visible>
 		</Parameter>
 
 		<Parameter>
@@ -1104,45 +1055,7 @@
 			<MinValue>304.8</MinValue>
 			<ImperialValue>12"</ImperialValue>
 			<ValueType>Length</ValueType>
-			<Visible> CreateReinf == True and AddSupplementalBars == True </Visible>
-		</Parameter>
-
-		<Parameter>
-			<Name>Expander20</Name>
-			<Text>Reinforcement for round holes</Text>
-			<TextId>1088</TextId>
-			<Value>False</Value>
-			<Visible>CreateReinf == True and AddSupplementalBars == True</Visible>
-			<ValueType>Expander</ValueType>
-
-			<Parameter>
-				<Name>RoundHolesSupplBarsOverlap</Name>
-				<Text>Overlap</Text>
-				<TextId>1089</TextId>
-				<Value>127</Value>
-				<MinValue>0</MinValue>
-				<ImperialValue>5"</ImperialValue>
-				<ValueType>Length</ValueType>
-			</Parameter>
-		</Parameter>
-
-		<Parameter>
-			<Name>Expander21</Name>
-			<Text>Reinforcement for rectangular holes</Text>
-			<TextId>1090</TextId>
-			<Value>False</Value>
-			<Visible>CreateReinf == True and AddSupplementalBars == True</Visible>
-			<ValueType>Expander</ValueType>
-
-			<Parameter>
-				<Name>RectHolesSupplBarsLength</Name>
-				<Text>Bar length</Text>
-				<TextId>1091</TextId>
-				<Value>800</Value>
-				<MinValue>304.8</MinValue>
-				<ImperialValue>12"</ImperialValue>
-				<ValueType>Length</ValueType>
-			</Parameter>
+			<Visible>CreateReinf == True</Visible>
 		</Parameter>
 	</Page>
 

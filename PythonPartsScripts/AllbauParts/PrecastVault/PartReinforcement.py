@@ -14,7 +14,9 @@ from ..CommonGeometry.GeometryConversionTools import get_3d_ele
 from ..CommonReinforcement.RectBarPlacement import RectBarPlacementWithHoles
 from ..CommonReinforcement.RectBarPlacement import eDir
 from ..CommonReinforcement.RectBarPlacement import calc_surf_replacement_vectors
+from ..CommonReinforcement.RectBarPlacement import calc_per_hole_surf_replacement_bars
 from ..CommonReinforcement.ShapeTools import ShapePosGenerator, shape_by_segments_comp, shape_by_len_comp
+from ..CommonReinforcement.ShapeTools import check_poly_segment_length
 from ..CommonReinforcement.MeshPlacements import create_mesh_placement_by_mesh_dimensions
 from StdReinfShapeBuilder.ConcreteCoverProperties import ConcreteCoverProperties
 
@@ -392,18 +394,13 @@ class VaultPartReinforcement(PrecastVaultPart):
         placements_list = []
 
         if len(cut_bar_indexes) > 0 and self.with_replacement_bars:
-            # Получаем координты векторов для замещающих стержней
-            repl_vecs = calc_surf_replacement_vectors(
-                bar_vectors, cut_bar_indexes, cuted_by_hole, surf, bar_base, self.vault.replacement_bars_multiplier)
-            # Вставляем замещающие стержни
-            for i in range(len(repl_vecs)):
+            for repl_poly in self.per_hole_surf_replacement_bars(bar_vectors, cuted_by_hole, bar_base):
                 placement = create_placement_from_polylines(
-                    [AllplanGeo.Move(bar_base, repl_vecs[i])],
+                    [repl_poly],
                     self.d[dir_y],
                     self.steel_grade,
                     self.concrete_grade,
                     dist_vec)
-
                 placement = self.set_common_property([placement], self.main_reinf_layer)
 
                 placements_list.extend(placement)
@@ -411,6 +408,26 @@ class VaultPartReinforcement(PrecastVaultPart):
 
         # return bar_vectors, cut_bar_indexes, cuted_by_hole, standart_bar_pos_num,
         return standart_bar_pos_num, placements_list
+
+    def per_hole_surf_replacement_bars(self, bar_vectors, cuted_by_hole, bar_base):
+        """Replacement bar polylines for surface based placements from the per-opening settings."""
+        def is_cut_by_holes(poly):
+            curve = AllplanGeo.BSpline3D.CreatePolyline3D(poly)
+            for hole in self.holes:
+                if hole.recess_type == 1 and AllplanGeo.Intersecting(curve, hole.get_hole_geo_with_cover(self.hole_cover)):
+                    return True
+                if hole.recess_type == 0 and AllplanGeo.Intersecting(
+                        curve, hole.get_hole_geo_with_cover_full_depth(self.hole_cover)):
+                    return True
+            return False
+
+        result = []
+        for poly in calc_per_hole_surf_replacement_bars(bar_vectors, cuted_by_hole, bar_base, self.holes,
+                                                        is_cut_by_holes):
+            poly = check_poly_segment_length(poly, self.min_rebar_segment)
+            if poly is not None and poly.Count() > 1:
+                result.append(poly)
+        return result
 
     def create_wrapped_wall_bars(self, height, side, z_bot, hook_len, face, bar_z_shift=0, layer = None):
         if layer == None:
@@ -495,18 +512,13 @@ class VaultPartReinforcement(PrecastVaultPart):
         placements_list = []
 
         if len(cut_bar_indexes) > 0 and self.with_replacement_bars:
-            # Получаем координты векторов для замещающих стержней
-            repl_vecs = calc_surf_replacement_vectors(
-                bar_vectors, cut_bar_indexes, cuted_by_hole, surf, bar_base, self.vault.replacement_bars_multiplier)
-            # Вставляем замещающие стержни
-            for i in range(len(repl_vecs)):
+            for repl_poly in self.per_hole_surf_replacement_bars(bar_vectors, cuted_by_hole, bar_base):
                 placement = create_placement_from_polylines(
-                    [AllplanGeo.Move(bar_base, repl_vecs[i])],
+                    [repl_poly],
                     self.d[dir_y],
                     self.steel_grade,
                     self.concrete_grade,
                     dist_vec)
-
                 placement = self.set_common_property([placement], layer)
 
                 placements_list.extend(placement)
@@ -521,51 +533,49 @@ class VaultPartReinforcement(PrecastVaultPart):
                                                          self.vault.bottom_slab_thickness,
                                                          self.vault.top_slab_thickness))
         for hole in self.holes:
-
-            if isinstance(hole, RoundHoleFree):
-                lines = hole.get_supplemental_geo(
-                    50, math.pi / 4, self.vault.sup_bars_overlap, self.vault.sup_bars_count, self.vault.sup_bars_step)
-            else:
-                lines = hole.get_supplemental_geo(
-                    50, math.pi / 4, self.vault.sup_bars_rect_hole_length, self.vault.sup_bars_count,
-                    self.vault.sup_bars_step)
-
+            if not (getattr(hole, 'sup_diag', None) or getattr(hole, 'sup_align', None)):
+                continue
+            if hole not in self.vault.holes_sides:
+                continue
+            lines = hole.get_per_hole_supplemental_geo(self.hole_cover)
             if not lines:
                 continue
 
             extrude_vec = AllplanGeo.Transform(base_extrude_vec, hole.matrix)
             side = self.vault.holes_sides[hole]
-            i = 0
-            for line in lines:
-                i += 1
+            side_surf = self.supplemental_bar_surf(20)[side]
+            reinf_layer = self.__get_wall_side_reinf_layer(side)
+            dropped = 0
+            for line, layer in lines:
                 path = AllplanGeo.Line3D(line.StartPoint, extrude_vec)
                 err, bar_surf = AllplanGeo.CreateSweptBRep3D(
                     [line], path, False, False, None, 0)
                 if err:
                     continue
-                side_surf = self.supplemental_bar_surf(
-                    20)[side]  # TODO <-- Resolve this later
                 err, cut_result = AllplanGeo.MakeIntersection(
                     side_surf, bar_surf)
                 if err:
                     continue
 
-                reinf_layer = self.__get_wall_side_reinf_layer(side)
-
                 for shape in get_shapes_from_brep(cut_result, self.sup_bars_dia, self.steel_grade, self.concrete_grade):
-                    if check_rebar_segment_length(shape, self.vault.sup_bars_min_segment):
-                        for vec in self.supplemental_bar_move_vec(side, hole, i):
-                            placement = single_placement(
-                                shape, ShapePosGenerator(self.vault.pm, shape_by_len_comp))
+                    if not check_rebar_segment_length(shape, self.vault.sup_bars_min_segment):
+                        dropped += 1
+                        continue
+                    for vec in self.supplemental_bar_move_vec(side, hole, layer):
+                        placement = single_placement(
+                            shape, ShapePosGenerator(self.vault.pm, shape_by_len_comp))
 
-                            placement.Move(
-                                AllplanGeo.Transform(vec, hole.matrix))
+                        placement.Move(
+                            AllplanGeo.Transform(vec, hole.matrix))
 
-                            placement = self.set_common_property([placement], reinf_layer)
+                        placement = self.set_common_property([placement], reinf_layer)
 
-                            self.reinf_ele_list.extend(placement)
+                        self.reinf_ele_list.extend(placement)
+            if dropped:
+                print(f"Supplemental bars: {dropped} bar piece(s) at an opening on side '{side}' "
+                      f"shorter than the minimum segment were omitted")
 
-    def supplemental_bar_move_vec(self, side, hole, line_number):
+    def supplemental_bar_move_vec(self, side, hole, layer):
         wall_thickness = self.wall_thickness_long
         vectors = list()
         if side in ('left', 'right'):
@@ -574,16 +584,14 @@ class VaultPartReinforcement(PrecastVaultPart):
         # for outer reinf mat
         first_pos = wall_thickness - self.z_cover - \
                     self.d[0] - self.d[1] - 0.5 * self.sup_bars_dia
-        if line_number % 2 > 0 and isinstance(hole, RoundHoleFree):  # odd number
-            first_pos -= self.sup_bars_dia
+        first_pos -= layer * self.sup_bars_dia
         vectors.append(AllplanGeo.Vector3D(0, 0, first_pos))
 
         # for inner reinf mat
         if not self.single_mat_mode:
             second_pos = self.z_cover + \
                          self.d[0] + self.d[1] + 0.5 * self.sup_bars_dia
-            if line_number % 2 > 0 and isinstance(hole, RoundHoleFree):  # odd number
-                second_pos += self.sup_bars_dia
+            second_pos += layer * self.sup_bars_dia
             vectors.append(AllplanGeo.Vector3D(0, 0, second_pos))
 
         return vectors
@@ -649,14 +657,10 @@ class VaultPartReinforcement(PrecastVaultPart):
         # Fill dict of number positions of basic bars
         self.base_bar_pos[position_key] = base_ver_pos
 
-        if len(cut_bar_indexes) and self.with_replacement_bars:
-            # Получаем вектора для вставки для замещающих стержней
-            repl_vecs = calc_surf_replacement_vectors(bar_vectors, cut_bar_indexes, cuted_by_hole,
-                                                      inner_surf, bar_base, self.vault.replacement_bars_multiplier)
-            # Вставляем замещающие стержни
-            for i in range(len(repl_vecs)):
+        if len(cut_bar_indexes) > 0 and self.with_replacement_bars:
+            for repl_poly in self.per_hole_surf_replacement_bars(bar_vectors, cuted_by_hole, bar_base):
                 placement = create_placement_from_polylines(
-                    [AllplanGeo.Move(bar_base, repl_vecs[i])],
+                    [repl_poly],
                     d,
                     self.steel_grade,
                     self.concrete_grade,
