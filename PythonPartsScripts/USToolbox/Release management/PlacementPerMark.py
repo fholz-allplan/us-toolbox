@@ -103,6 +103,22 @@ def _location(ele: AllplanEleAdapter.BaseElementAdapter) -> str:
     return f"drawing file {drawing_file}, layer {layer}"
 
 
+def _file_and_layer(ele: AllplanEleAdapter.BaseElementAdapter) -> tuple[int, int]:
+    """ drawing file number and layer ID of an element, 0 when not readable """
+
+    try:
+        drawing_file = ele.GetDrawingfileNumber()
+    except Exception:                                   # pylint: disable=broad-except
+        drawing_file = 0
+
+    try:
+        layer = ele.GetCommonProperties().Layer
+    except Exception:                                   # pylint: disable=broad-except
+        layer = 0
+
+    return drawing_file, layer
+
+
 def _inside_pythonpart(ele: AllplanEleAdapter.BaseElementAdapter) -> bool:
     current = ele
 
@@ -229,6 +245,8 @@ class PlacementInfo:
     mark         : int
     sort_key     : tuple[float, float, float]
     in_pythonpart: bool = False
+    drawing_file : int  = 0
+    layer        : int  = 0
 
 
 @dataclass
@@ -238,6 +256,7 @@ class RenumberResult:
     changed           : list[tuple[int, int]]      = field(default_factory = list)
     failed            : list[tuple[int, int, str]] = field(default_factory = list)
     attribute_problems: list[tuple[int, int, str]] = field(default_factory = list)
+    location_problems : list[tuple[int, int, str]] = field(default_factory = list)
 
 
 @dataclass
@@ -395,7 +414,7 @@ class PlacementPerMark(BaseScriptObject):
 
             route_counts[route] += 1
             placements[uuid] = PlacementInfo(placement, uuid, mark, self._sort_key(placement),
-                                             _inside_pythonpart(placement))
+                                             _inside_pythonpart(placement), *_file_and_layer(placement))
 
         self.log(f"Elements scanned: {len(candidates)}")
         self.log("Types: " + ", ".join(f"{name}={count}" for name, count in type_counts.most_common()))
@@ -522,11 +541,14 @@ class PlacementPerMark(BaseScriptObject):
         lines  = [f"Mark {old} -> {new}" for old, new in result.changed]
         lines += [f"FAILED mark {old} -> {new}: {reason}" for old, new, reason in result.failed]
         lines += [f"ATTRIBUTES mark {old} -> {new}: {note}" for old, new, note in result.attribute_problems]
+        lines += [f"LOCATION mark {old} -> {new}: {note}" for old, new, note in result.location_problems]
 
         box  = [f"Mark {line}" for line in self._compact(result.changed)]
         box += [f"FAILED {line}" for line in self._compact([(old, new) for old, new, _ in result.failed])]
         box += [f"Attributes incomplete: {line}" for line in
                 self._compact([(old, new) for old, new, _ in result.attribute_problems])]
+        box += [f"Wrong drawing file/layer: {line}" for line in
+                self._compact([(old, new) for old, new, _ in result.location_problems])]
 
         header = f"{len(result.changed)} of {len(plan.changes)} placement(s) recreated with a new mark"
 
@@ -844,7 +866,15 @@ class PlacementPerMark(BaseScriptObject):
                 if not isinstance(original, AllplanReinf.BarPlacement):
                     raise TypeError(f"{_type_name(info.adapter)} is not readable as bar placement ({type(original).__name__})")
 
-                pending[new_mark] = (info, original, self._candidates(original, new_mark))
+                candidates = self._candidates(original, new_mark)
+
+                if info.layer:
+                    for _, candidate in candidates:
+                        props       = candidate.GetCommonProperties()
+                        props.Layer = info.layer
+                        candidate.SetCommonProperties(props)
+
+                pending[new_mark] = (info, original, candidates)
                 reasons[new_mark] = []
             except Exception as ex:                     # pylint: disable=broad-except
                 result.failed.append((info.mark, new_mark, f"original kept - {ex}"))
@@ -980,8 +1010,7 @@ class PlacementPerMark(BaseScriptObject):
 
         self.lap("originals deleted")
 
-        created = AllplanBaseEle.CreateElements(self.document, AllplanGeo.Matrix3D(), [bar for _, _, bar in approved], [], None,  # pyright: ignore[reportAttributeAccessIssue]
-                                                False, False)
+        created = self._create_on_drawing_files(approved)
 
         undo_service.CollectElementsForMultipleTransactions()
 
@@ -994,6 +1023,8 @@ class PlacementPerMark(BaseScriptObject):
             new_by_mark.setdefault(mark, placement)
 
         self.lap("new placements identified")
+
+        location_notes = self._restore_layers(approved, new_by_mark)
 
         notes = self._write_attributes(attributes, new_by_mark)
 
@@ -1011,7 +1042,105 @@ class PlacementPerMark(BaseScriptObject):
             if "NOT" in note or "not copied" in note:
                 result.attribute_problems.append((info.mark, new_mark, note))
 
+            if location_note := location_notes.get(new_mark):
+                self.log(f"Mark {info.mark} -> {new_mark}: {location_note}")
+                result.location_problems.append((info.mark, new_mark, location_note))
+
         return result
+
+    def _create_on_drawing_files(self, approved: list[tuple[PlacementInfo, int, Any]]) -> list[Any]:
+        """ create every new placement on the drawing file of its original
+
+        The target drawing file is made the active one for the creation; the load states of all
+        drawing files are restored afterwards.
+        """
+
+        file_service = AllplanBaseEle.DrawingFileService()
+        active_file  = AllplanBaseEle.DrawingFileService.GetActiveFileNumber()
+
+        try:
+            states_before = dict(file_service.GetFileState())
+        except Exception:                               # pylint: disable=broad-except
+            states_before = {}
+
+        by_file: dict[int, list[Any]] = {}
+
+        for info, _, bar in approved:
+            target = info.drawing_file if info.drawing_file in states_before else active_file
+            by_file.setdefault(target, []).append(bar)
+
+        created: list[Any] = []
+
+        try:
+            # the active file last, so it is the foreground file again at the end
+            for drawing_file in sorted(by_file, key = lambda number: number == active_file):
+                if drawing_file != AllplanBaseEle.DrawingFileService.GetActiveFileNumber():
+                    file_service.LoadFile(self.document, drawing_file, AllplanBaseEle.DrawingFileLoadState.ActiveForeground)
+
+                self.lap(f"drawing file {drawing_file} activated")
+
+                created.extend(AllplanBaseEle.CreateElements(self.document, AllplanGeo.Matrix3D(), by_file[drawing_file],  # pyright: ignore[reportAttributeAccessIssue]
+                                                             [], None, False, False))
+        finally:
+            self._restore_file_states(file_service, states_before, active_file)
+
+        return created
+
+    def _restore_file_states(self, file_service: Any, states_before: dict[int, Any], active_file: int):
+        """ put the drawing files back into the load states they had before the run """
+
+        try:
+            if AllplanBaseEle.DrawingFileService.GetActiveFileNumber() != active_file:
+                file_service.LoadFile(self.document, active_file, AllplanBaseEle.DrawingFileLoadState.ActiveForeground)
+
+            for drawing_file, state in file_service.GetFileState():
+                if drawing_file != active_file and drawing_file in states_before and state != states_before[drawing_file]:
+                    file_service.LoadFile(self.document, drawing_file, states_before[drawing_file])
+        except Exception as ex:                         # pylint: disable=broad-except
+            self.log(f"Restoring the drawing file states failed: {ex!r}")
+
+        self.lap("drawing file states restored")
+
+    def _restore_layers(self, approved   : list[tuple[PlacementInfo, int, Any]],
+                        new_by_mark: dict[int, AllplanEleAdapter.BaseElementAdapter]) -> dict[int, str]:
+        """ put new placements whose layer differs from the original back onto the original layer,
+        and check the drawing file
+
+        Returns:
+            new mark -> problem description
+        """
+
+        notes   : dict[int, str]                                     = {}
+        by_layer: dict[int, AllplanEleAdapter.BaseElementAdapterList] = {}
+
+        for info, new_mark, _ in approved:
+            if (placement := new_by_mark.get(new_mark)) is None:
+                continue
+
+            drawing_file, layer = _file_and_layer(placement)
+
+            if info.drawing_file and drawing_file != info.drawing_file:
+                notes[new_mark] = f"created on drawing file {drawing_file} instead of {info.drawing_file}"
+
+            if info.layer and layer != info.layer:
+                by_layer.setdefault(info.layer, AllplanEleAdapter.BaseElementAdapterList()).append(placement)
+
+        document_id = self.document.GetDocumentID()
+
+        for layer, placements in by_layer.items():
+            try:
+                AllplanBaseEle.ElementsLayerService.ChangeLayer(placements, AllplanBaseEle.LayerService.GetShortNameByID(layer, document_id))  # pyright: ignore[reportAttributeAccessIssue]
+            except Exception as ex:                     # pylint: disable=broad-except
+                self.log(f"Changing the layer to {layer} failed: {ex!r}")
+
+        for info, new_mark, _ in approved:
+            if info.layer and (placement := new_by_mark.get(new_mark)) is not None and \
+                    (layer := _file_and_layer(placement)[1]) != info.layer:
+                notes[new_mark] = "; ".join(filter(None, [notes.get(new_mark), f"layer {layer} instead of {info.layer}"]))
+
+        self.lap(f"layers checked, {sum(len(items) for items in by_layer.values())} placement(s) moved to their layer")
+
+        return notes
 
     # ------------------------------------------------------------------ attributes
 

@@ -3,7 +3,7 @@
     <Script>
         <Name>USToolbox\Release management\PlacementPerMark.py</Name>
         <Title>Separate marks</Title>
-        <Version>13.0</Version>
+        <Version>14.0</Version>
         <ReadLastInput>True</ReadLastInput>
         <ShowFavoriteButtons>False</ShowFavoriteButtons>
     </Script>
