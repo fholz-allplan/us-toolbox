@@ -285,6 +285,7 @@ class PlacementPerMark(BaseScriptObject):
 
         self.build_ele = build_ele
         self.log_lines: list[str] = []
+        self.known_uuids: set[str] = set()
         self.start_time = time.perf_counter()
         self.last_time  = self.start_time
 
@@ -374,6 +375,20 @@ class PlacementPerMark(BaseScriptObject):
         except Exception:                               # pylint: disable=broad-except
             return (0.0, 0.0, 0.0)
 
+    def _all_placement_uuids(self) -> set[str]:
+        """ UUIDs of all bar placements in the open drawing files """
+
+        uuids: set[str] = set()
+
+        for ele in AllplanBaseEle.ElementsSelectService.SelectAllElements(self.document):
+            for item in [ele, *AllplanEleAdapter.BaseElementAdapterChildElementsService.GetChildModelElementsFromTree(ele)]:
+                placement, _ = resolve(item)
+
+                if placement is not None:
+                    uuids.add(str(placement.GetElementUUID()))
+
+        return uuids
+
     def collect_groups(self) -> dict[int, list[PlacementInfo]]:
         """ collect all bar placements of the open drawing files, grouped by mark
 
@@ -417,6 +432,8 @@ class PlacementPerMark(BaseScriptObject):
                                              _inside_pythonpart(placement), *_file_and_layer(placement))
 
         self.log(f"Elements scanned: {len(candidates)}")
+
+        self.known_uuids = set(placements)
         self.log("Types: " + ", ".join(f"{name}={count}" for name, count in type_counts.most_common()))
         self.log(f"Placements with mark: {len(placements)}; mark read via: {dict(route_counts)}")
 
@@ -532,7 +549,12 @@ class PlacementPerMark(BaseScriptObject):
         after = self.collect_groups()
         lost  = [(old, new) for old, new in result.changed if new not in after]
 
+        total_after = sum(len(members) for members in after.values())
+
         self.lap("rescan")
+
+        if total_after < total:
+            self.log(f"{total - total_after} placement(s) missing after the run ({total} before, {total_after} after)")
 
         if lost:
             result.failed.extend((old, new, "copy missing after the run") for old, new in lost)
@@ -558,8 +580,9 @@ class PlacementPerMark(BaseScriptObject):
         if plan.skipped:
             header += f", {len(plan.skipped)} skipped"
 
-        if lost:
-            header += ".\nBARS ARE MISSING - press Undo (Ctrl+Z) once to restore the original placements"
+        if lost or total_after < total:
+            header += f".\nBARS ARE MISSING ({total} placements before, {total_after} after) - " \
+                      "press Undo (Ctrl+Z) twice to restore the original placements"
         elif result.changed:
             header += ". Attributes were copied" + (" with problems" if result.attribute_problems else "") + \
                       ". Labels of recreated placements must be placed again"
@@ -618,7 +641,7 @@ class PlacementPerMark(BaseScriptObject):
             return len(points_1) != len(points_2) or any(pnt_1.GetDistance(pnt_2) > GEOMETRY_TOLERANCE
                                                          for pnt_1, pnt_2 in zip(points_1, points_2))
 
-        if count_1 != count_2:
+        if max(count_1, 1) != max(count_2, 1):
             return f"bar count {count_2} instead of {count_1}"
 
         if abs(dia_1 - dia_2) > 0.01:
@@ -790,7 +813,7 @@ class PlacementPerMark(BaseScriptObject):
 
         matrix  = original.GetPlacementMatrix()
         shape   = AllplanReinf.BendingShape(original.GetBendingShape())
-        count   = original.GetBarCount()
+        count   = max(original.GetBarCount(), 1)        # single bars can report 0 bars
         start   = AllplanGeo.Point3D() * matrix
         props   = original.GetCommonProperties()
 
@@ -885,6 +908,11 @@ class PlacementPerMark(BaseScriptObject):
             return approved
 
         undo_service = AllplanIFW.UndoRedoService(self.document, True, True, True)
+        known_uuids  = self.known_uuids
+
+        if DEBUG:
+            for new_mark, (info, original, _) in pending.items():
+                self.log(f"Mark {info.mark} -> {new_mark}: {original.GetBarCount()} bar(s), {_location(info.adapter)}")
 
         round_index = -1
 
@@ -897,15 +925,18 @@ class PlacementPerMark(BaseScriptObject):
 
             self.lap(f"probe round {round_index + 1}: start, {len(batch)} candidate(s)")
 
-            created = AllplanBaseEle.CreateElements(self.document, AllplanGeo.Matrix3D(),  # pyright: ignore[reportAttributeAccessIssue]
-                                                    [item[2][round_index][1] for item in batch.values()], [], None,
-                                                    False, False)
+            existing = self._all_placement_uuids()
+            created  = self._create_on_drawing_files([(item[0], new_mark, item[2][round_index][1]) for new_mark, item in batch.items()])
 
             undo_service.CollectElementsForMultipleTransactions()
 
             self.lap(f"probe round {round_index + 1}: test copies created")
 
-            test_placements = self._created_placements(created)
+            # Allplan can also return existing placements (e.g. when the target drawing file is
+            # switched); only placements that did not exist before the creation are test copies
+            test_placements = [placement for placement in self._created_placements(created)
+                               if str(placement.GetElementUUID()) not in existing
+                               and str(placement.GetElementUUID()) not in known_uuids]
             found           : dict[int, AllplanEleAdapter.BaseElementAdapter] = {}
 
             for placement in test_placements:
@@ -913,6 +944,11 @@ class PlacementPerMark(BaseScriptObject):
 
                 if mark in batch:
                     found.setdefault(mark, placement)
+
+            if DEBUG and len(found) < len(batch):
+                self.log(f"probe round {round_index + 1}: {len(created)} element(s) returned, "
+                         f"{len(test_placements)} placement(s): " +
+                         ", ".join(f"mark {read_mark(p, resolve(p)[1], p)[0]} ({_location(p)})" for p in test_placements))
 
             for new_mark, (info, original, candidates) in batch.items():
                 name, candidate = candidates[round_index]
@@ -933,6 +969,13 @@ class PlacementPerMark(BaseScriptObject):
                         if original.GetBarCount() == created_bar.GetBarCount() and self._same_drawn_bars(info.adapter, placement):
                             difference = ""
                             name      += " (matched by the drawn bars)"
+
+                if not difference and original.GetBarCount() == 0 and not self._same_drawn_bars(info.adapter, placement):
+                    difference = "single bar is drawn differently"
+
+                    if DEBUG:
+                        self.log(f"Mark {info.mark} -> {new_mark}, '{name}': drawn original {self._drawn_boxes(info.adapter)}, "
+                                 f"copy {self._drawn_boxes(placement)}")
 
                 if difference:
                     reasons[new_mark].append(f"{name}: {difference}")
